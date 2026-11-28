@@ -35,44 +35,49 @@ const AdminDashboardPage: React.FC = () => {
       setIsLoading(true);
       try {
         // 1. Fetch total revenue (accepted invoices)
-        const { data: revenueData } = await supabase
+        const { data: revenueData, error: revenueError } = await supabase
           .from('invoices')
           .select('total_amount')
           .not('accepted_at', 'is', null);
-        
+        if (revenueError) throw revenueError;
+
         const sumRevenue = revenueData?.reduce((sum, inv) => sum + (inv.total_amount || 0), 0) || 0;
         setTotalRevenue(sumRevenue);
 
         // 2. Fetch pipeline value (leads)
-        const { data: leadsData } = await supabase
+        const { data: leadsData, error: leadsError } = await supabase
           .from('leads')
           .select('estimated_value')
           .not('status', 'eq', 'Lost');
-        
+        if (leadsError) throw leadsError;
+
         const sumPipeline = leadsData?.reduce((sum, lead) => sum + (lead.estimated_value || 0), 0) || 0;
         setPipelineValue(sumPipeline);
 
         // 3. Fetch total invoices count
-        const { count } = await supabase
+        const { count, error: countError } = await supabase
           .from('invoices')
           .select('*', { count: 'exact', head: true });
+        if (countError) throw countError;
         setTotalInvoices(count || 0);
 
         // 4. Fetch recent accepted quotes
-        const { data: quotes } = await supabase
+        const { data: quotes, error: quotesError } = await supabase
           .from('invoices')
           .select('id, client_name, invoice_type, event_title, event_date, total_amount, accepted_at')
           .not('accepted_at', 'is', null)
           .order('accepted_at', { ascending: false })
           .limit(5);
+        if (quotesError) throw quotesError;
         setRecentQuotes(quotes || []);
 
         // 5. Fetch Store Revenue (Gift Cards + Arrangements)
-        const { data: giftCardData } = await supabase
+        const { data: giftCardData, error: giftCardError } = await supabase
           .from('gift_cards')
           .select('value')
           .eq('payment_status', 'paid');
-        
+        if (giftCardError) throw giftCardError;
+
         const sumStore = giftCardData?.reduce((sum, card) => sum + (Number(card.value) || 0), 0) || 0;
         setStoreRevenue(sumStore);
 

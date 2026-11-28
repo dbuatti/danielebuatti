@@ -1,5 +1,5 @@
 import React, { Suspense, useState } from 'react';
-import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useSession } from '@/components/SessionContextProvider';
 import { Button } from '@/components/ui/button';
 import { LogOut, LayoutDashboard, FileText, Home, Music, MailOpen, Gift, ClipboardList, Users, ShoppingBag, Globe, Menu } from 'lucide-react';
@@ -69,10 +69,7 @@ const AdminLayout: React.FC = () => {
 
   if (isLoading) return null;
 
-  if (!user) {
-    navigate('/login');
-    return null;
-  }
+  if (!user) return <Navigate to="/login" replace />;
 
   const handleLogout = async () => {
     await supabase.auth.signOut();

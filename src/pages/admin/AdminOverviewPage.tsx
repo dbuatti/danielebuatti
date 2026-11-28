@@ -390,7 +390,7 @@ const AdminOverviewPage: React.FC = () => {
           <h2 className="text-4xl font-bold text-brand-dark dark:text-brand-light tracking-tight">All Businesses</h2>
           <p className={cn('text-lg', mutedClass)}>
             Every site in one place.
-            {data && <> Updated {formatDistanceToNow(new Date(data.generatedAt), { addSuffix: true })}.</>}
+            {data && safeDate(data.generatedAt) && <> Updated {formatDistanceToNow(new Date(data.generatedAt), { addSuffix: true })}.</>}
           </p>
         </div>
         <Button onClick={() => refetch()} disabled={isFetching} className="bg-brand-primary hover:bg-brand-primary/90 text-brand-light rounded-full px-6">
