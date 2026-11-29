@@ -115,6 +115,11 @@ export const pageMeta = {
     description: pianoByHeartDescription(getUpcomingEvening()),
     image: "/og/piano-by-heart.jpg",
   },
+  "/what-im-up-to": {
+    title: "What I'm up to | Daniele Buatti",
+    description: "Kinesiology, Resonance Choir and Piano by Heart. A single place to see what Daniele Buatti is currently involved in.",
+    image: "/og/home.jpg",
+  },
 } satisfies Record<string, PageMeta>;
 
 export type PagePath = keyof typeof pageMeta;

@@ -41,6 +41,7 @@ const MediaPage = lazy(() => import('./pages/MediaPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const PianoByHeartPage = lazy(() => import('./pages/PianoByHeartPage'));
+const WhatImUpToPage = lazy(() => import('./pages/WhatImUpToPage'));
 
 // Admin Pages
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
@@ -85,6 +86,7 @@ function App() {
               <Route path="music-director-pianist" element={<MusicDirectorPianistPage />} />
               <Route path="archive" element={<ArchivePage />} />
               <Route path="about" element={<AboutPage />} />
+              <Route path="what-im-up-to" element={<WhatImUpToPage />} />
               <Route path="voice-piano-services" element={<VoicePianoServicesPage />} />
               <Route path="book-voice-piano" element={<VoicePianoBookingPage />} />
               <Route path="quotes/:slug" element={<DynamicQuotePage />} />
