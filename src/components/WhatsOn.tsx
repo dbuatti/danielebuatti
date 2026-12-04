@@ -74,6 +74,10 @@ const JOIN_CARDS: JoinCard[] = [
     where: "St Peter's Eastern Hill, 15 Gisborne Street, East Melbourne",
     href: "https://events.humanitix.com/cosmic-mass-ii-a-collective-vocal-experience",
     cta: "Register",
+    image: {
+      src: "/events/cosmic-mass.jpg",
+      alt: "Cosmic Mass II: A Collective Vocal Experience poster",
+    },
     placeholder: "from-brand-blue/70 via-brand-dark to-brand-dark-alt",
   },
   {
@@ -87,6 +91,10 @@ const JOIN_CARDS: JoinCard[] = [
     where: "Chapel Off Chapel, Prahran",
     href: "https://chapeloffchapel.com.au/show/the-15th-annual-mama-alto-holiday-special/",
     cta: "Tickets",
+    image: {
+      src: "/events/mama-alto.jpg",
+      alt: "The 15th Annual Mama Alto Holiday Special artwork",
+    },
     placeholder: "from-brand-magenta/60 via-brand-dark to-brand-dark-alt",
   },
   {
