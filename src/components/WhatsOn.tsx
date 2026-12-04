@@ -1,0 +1,371 @@
+"use client";
+
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+
+/**
+ * "What I'm up to" (homepage #whats-on).
+ *
+ * Two parts: a few big cards for the gatherings you can join, then the full
+ * December list in date order. Each event carries an ISO date; anything whose
+ * day has passed drops out on its own. Once 19 December 2026 is behind us the
+ * whole section becomes a short "see you in 2027" note.
+ *
+ * No new dependencies: the date maths is a couple of local helpers.
+ */
+
+type Artwork = { src: string; alt: string };
+
+type JoinCard = {
+  id: string;
+  date: string; // ISO, Melbourne local day
+  eyebrow: string;
+  title: string;
+  description: string;
+  when: string;
+  where: string;
+  href: string;
+  cta: string;
+  image?: Artwork;
+  placeholder: string; // tailwind gradient, used when there is no artwork file
+};
+
+type ListEvent = {
+  id: string;
+  date: string; // ISO
+  day: string; // "04"
+  weekday: string; // "Fri"
+  time: string;
+  title: string;
+  detail: string; // venue, or "Private event"
+  note?: string; // role, price, free, and so on
+  href?: string; // public events link out; private events never do
+};
+
+const JOIN_CARDS: JoinCard[] = [
+  {
+    id: "resonance",
+    date: "2026-12-05",
+    eyebrow: "Resonance Pop-Up Choir",
+    title: "Somewhere Only We Know",
+    description:
+      "A morning of singing together. We learn Somewhere Only We Know by Keane in four parts, no experience needed, I teach each part at the piano.",
+    when: "Saturday 5 December 2026, 10am to 1pm",
+    where: "Armadale Baptist Church, Auditorium, 88 Kooyong Road, Armadale",
+    href: "https://events.humanitix.com/resonance-choir-dec",
+    cta: "Book",
+    image: {
+      src: "/events/resonance-choir-dec.png",
+      alt: "Resonance Pop-Up Choir: Somewhere Only We Know artwork",
+    },
+    placeholder: "from-brand-dark-alt via-brand-dark to-brand-primary/60",
+  },
+  {
+    id: "cosmic-mass",
+    date: "2026-12-11",
+    eyebrow: "Cosmic Mass II",
+    title: "A collective vocal experience",
+    description:
+      "A free evening of humming, harmony and silence at St Peter's Eastern Hill. I'm the special guest at the piano.",
+    when: "Friday 11 December 2026, 6:30 to 8pm",
+    where: "St Peter's Eastern Hill, 15 Gisborne Street, East Melbourne",
+    href: "https://events.humanitix.com/cosmic-mass-ii-a-collective-vocal-experience",
+    cta: "Register",
+    placeholder: "from-brand-blue/70 via-brand-dark to-brand-dark-alt",
+  },
+  {
+    id: "mama-alto",
+    date: "2026-12-12",
+    eyebrow: "Mama Alto",
+    title: "The 15th Annual Holiday Special",
+    description:
+      "Mama Alto's much-loved holiday cabaret, back for its fifteenth year. I'm at the piano.",
+    when: "Saturday 12 December 2026, 7pm",
+    where: "Chapel Off Chapel, Prahran",
+    href: "https://chapeloffchapel.com.au/show/the-15th-annual-mama-alto-holiday-special/",
+    cta: "Tickets",
+    placeholder: "from-brand-magenta/60 via-brand-dark to-brand-dark-alt",
+  },
+  {
+    id: "piano-by-heart",
+    date: "2026-12-19",
+    eyebrow: "Piano by Heart",
+    title: "An hour of improvised piano",
+    description:
+      "A dim room with soft visuals, then tea to close. A place to rest and restore. December's theme is REST.",
+    when: "Saturday 19 December 2026, 5:00 to 6:30pm",
+    where: "Inner HUMM, 144 St Kilda Rd, St Kilda",
+    href: "https://events.humanitix.com/piano-by-heart-19-dec-2026",
+    cta: "Book",
+    image: {
+      src: "/events/piano-by-heart-19-dec.png",
+      alt: "Piano by Heart artwork",
+    },
+    placeholder: "from-brand-dark-alt via-brand-dark to-brand-primary/60",
+  },
+];
+
+const LIST_EVENTS: ListEvent[] = [
+  {
+    id: "boroondara",
+    date: "2026-12-04",
+    day: "04",
+    weekday: "Fri",
+    time: "6-8pm",
+    title: "Boroondara Summer Series, festive cafe activation",
+    detail: "Burwood Village, 1393-1395 Toorak Rd, Camberwell",
+    note: "Solo keys and vocals, free, walk past",
+  },
+  {
+    id: "resonance-list",
+    date: "2026-12-05",
+    day: "05",
+    weekday: "Sat",
+    time: "10am-1pm",
+    title: "Resonance Pop-Up Choir: Somewhere Only We Know",
+    detail: "Armadale Baptist Church Auditorium, 88 Kooyong Rd, Armadale",
+    note: "I run it",
+    href: "https://events.humanitix.com/resonance-choir-dec",
+  },
+  {
+    id: "pbh-private",
+    date: "2026-12-07",
+    day: "07",
+    weekday: "Mon",
+    time: "",
+    title: "Piano by Heart, private session",
+    detail: "Private event",
+  },
+  {
+    id: "insight-timer",
+    date: "2026-12-11",
+    day: "11",
+    weekday: "Fri",
+    time: "11am AEDT",
+    title: "Insight Timer Live: end-of-year celebration",
+    detail: "Online",
+    note: "Performing",
+    href: "https://insighttimer.com/live/a3b636a6-0053-42fd-84d0-4b86ae139789",
+  },
+  {
+    id: "cosmic-mass-list",
+    date: "2026-12-11",
+    day: "11",
+    weekday: "Fri",
+    time: "6:30-8pm",
+    title: "Cosmic Mass II: A Collective Vocal Experience (HeartBeats x Lala Witika)",
+    detail: "St Peter's Eastern Hill, 15 Gisborne St, East Melbourne",
+    note: "Special guest, improvised piano, free, registration required",
+    href: "https://events.humanitix.com/cosmic-mass-ii-a-collective-vocal-experience",
+  },
+  {
+    id: "mama-alto-list",
+    date: "2026-12-12",
+    day: "12",
+    weekday: "Sat",
+    time: "7pm",
+    title: "The 15th Annual Mama Alto Holiday Special",
+    detail: "Chapel Off Chapel (The Chapel), Prahran",
+    note: "Music director and piano, $30, $25 conc",
+    href: "https://chapeloffchapel.com.au/show/the-15th-annual-mama-alto-holiday-special/",
+  },
+  {
+    id: "ben-clark",
+    date: "2026-12-15",
+    day: "15",
+    weekday: "Tue",
+    time: "",
+    title: "Carols and cabaret with Ben Clark",
+    detail: "Private event",
+  },
+  {
+    id: "pbh-session-2",
+    date: "2026-12-19",
+    day: "19",
+    weekday: "Sat",
+    time: "5-6:30pm",
+    title: "Piano by Heart, session 2 (theme: REST)",
+    detail: "Inner HUMM, 144 St Kilda Rd, St Kilda",
+    note: "I run it",
+    href: "https://events.humanitix.com/piano-by-heart-19-dec-2026",
+  },
+];
+
+// The last day of the December run. From the 20th onward the section becomes
+// the "see you in 2027" note.
+const SEASON_END = "2026-12-19";
+
+function startOfDay(date: Date): number {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+}
+
+function parseISODay(iso: string): number {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Date(year, month - 1, day).getTime();
+}
+
+// True when the given ISO day is earlier than today (local time).
+function isPastDay(iso: string, now: Date): boolean {
+  return parseISODay(iso) < startOfDay(now);
+}
+
+const JoinCardView: React.FC<{ card: JoinCard }> = ({ card }) => (
+  <li className="group relative overflow-hidden rounded-2xl border border-border bg-brand-dark">
+    <a
+      href={card.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-inset"
+      aria-label={`${card.cta} for ${card.eyebrow}: ${card.title}`}
+    >
+      {card.image ? (
+        <img
+          src={card.image.src}
+          alt={card.image.alt}
+          className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div
+          className={`aspect-[16/9] w-full bg-gradient-to-br ${card.placeholder}`}
+          aria-hidden="true"
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 text-white">
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/80">{card.eyebrow}</p>
+        <h3 className="mt-2 font-serif text-2xl md:text-3xl font-light leading-tight">{card.title}</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-white/85">{card.description}</p>
+        <dl className="mt-4 space-y-1 text-[14px] text-white/80">
+          <div className="flex gap-3">
+            <dt className="w-14 shrink-0 text-xs font-medium uppercase tracking-[0.18em] text-white/60">When</dt>
+            <dd>{card.when}</dd>
+          </div>
+          <div className="flex gap-3">
+            <dt className="w-14 shrink-0 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Where</dt>
+            <dd>{card.where}</dd>
+          </div>
+        </dl>
+      </div>
+      <span className="absolute bottom-6 right-6 md:bottom-8 md:right-8 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-colors group-hover:bg-white/25">
+        {card.cta}
+        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+      </span>
+    </a>
+  </li>
+);
+
+const ListRow: React.FC<{ event: ListEvent }> = ({ event }) => {
+  const inner = (
+    <>
+      <div className="flex w-14 shrink-0 flex-col items-center pt-0.5">
+        <span className="font-serif text-3xl leading-none text-brand-dark">{event.day}</span>
+        <span className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          {event.weekday}
+        </span>
+      </div>
+      <div className="min-w-0 flex-1">
+        <h3 className="font-serif text-lg md:text-xl font-light leading-snug text-brand-dark">{event.title}</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {event.time ? <span>{event.time} &middot; </span> : null}
+          <span>{event.detail}</span>
+          {event.note ? <span> &middot; {event.note}</span> : null}
+        </p>
+      </div>
+      {event.href ? (
+        <ArrowUpRight
+          className="mt-1 h-5 w-5 shrink-0 text-brand-dark/30 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-primary"
+          aria-hidden="true"
+        />
+      ) : null}
+    </>
+  );
+
+  if (event.href) {
+    return (
+      <li>
+        <a
+          href={event.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-start gap-4 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40 focus-visible:ring-inset md:gap-6"
+        >
+          {inner}
+        </a>
+      </li>
+    );
+  }
+
+  return <li className="flex items-start gap-4 py-5 md:gap-6">{inner}</li>;
+};
+
+const WhatsOn: React.FC = () => {
+  const now = new Date();
+  const afterSeason = isPastDay(SEASON_END, now);
+
+  const cards = JOIN_CARDS.filter((card) => !isPastDay(card.date, now));
+  const events = LIST_EVENTS.filter((event) => !isPastDay(event.date, now));
+
+  return (
+    <section id="whats-on" className="border-y border-border bg-card/40">
+      <div className="container py-20 lg:py-28">
+        <div className="max-w-2xl">
+          <p className="eyebrow">What I&rsquo;m up to</p>
+          <h2 className="mt-4 text-4xl md:text-5xl font-light leading-[1.08] text-brand-dark">This December</h2>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            Choirs, cabaret, carols and a lot of piano. Here&rsquo;s where you&rsquo;ll find me before the year closes.
+          </p>
+        </div>
+
+        {afterSeason ? (
+          <div className="mt-12 rounded-2xl border border-border bg-card p-8 md:p-12">
+            <p className="eyebrow">See you in 2027</p>
+            <h3 className="mt-3 font-serif text-3xl md:text-4xl font-light leading-tight text-brand-dark">
+              That&rsquo;s a wrap for December
+            </h3>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Thank you for a lovely year of music. The next Piano by Heart is Saturday 30 January, and I would love to
+              see you there.
+            </p>
+            <Link
+              to="/pianobyheart"
+              className="group mt-7 inline-flex items-center gap-2 font-medium text-brand-dark"
+            >
+              Find out about Piano by Heart
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+          </div>
+        ) : (
+          <>
+            {cards.length > 0 ? (
+              <div className="mt-14">
+                <h3 className="font-serif text-2xl md:text-3xl font-light text-brand-dark">Come and join me</h3>
+                <ul className="mt-8 grid gap-6 md:grid-cols-2">
+                  {cards.map((card) => (
+                    <JoinCardView key={card.id} card={card} />
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {events.length > 0 ? (
+              <div className="mt-16">
+                <h3 className="font-serif text-2xl md:text-3xl font-light text-brand-dark">The full list</h3>
+                <ul className="mt-6 divide-y divide-border border-t border-border">
+                  {events.map((event) => (
+                    <ListRow key={event.id} event={event} />
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs text-muted-foreground">Cosmic Mass poster by Jessie Sanbrook.</p>
+              </div>
+            ) : null}
+          </>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default WhatsOn;
