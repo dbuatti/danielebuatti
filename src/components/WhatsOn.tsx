@@ -7,10 +7,12 @@ import { ArrowUpRight } from "lucide-react";
 /**
  * "What I'm up to" (homepage #whats-on).
  *
- * Two parts: a few big cards for the gatherings you can join, then the full
- * December list in date order. Each event carries an ISO date; anything whose
- * day has passed drops out on its own. Once 19 December 2026 is behind us the
- * whole section becomes a short "see you in 2027" note.
+ * Two modes. "full" shows a few big cards for the gatherings you can join,
+ * then the December list in date order. "preview" shows only the next few
+ * upcoming events and a link through to the full page. Each event carries an
+ * ISO date; anything whose day has passed drops out on its own. Once 19
+ * December 2026 is behind us the section becomes a short "see you in 2027"
+ * note.
  *
  * No new dependencies: the date maths is a couple of local helpers.
  */
@@ -176,7 +178,7 @@ const LIST_EVENTS: ListEvent[] = [
     day: "15",
     weekday: "Tue",
     time: "",
-    title: "Carols and cabaret with Ben Clark",
+    title: "Carols and cabaret, private session",
     detail: "Private event",
   },
   {
@@ -301,12 +303,15 @@ const ListRow: React.FC<{ event: ListEvent }> = ({ event }) => {
   return <li className="flex items-start gap-4 py-5 md:gap-6">{inner}</li>;
 };
 
-const WhatsOn: React.FC = () => {
+const WhatsOn: React.FC<{ variant?: "full" | "preview" }> = ({ variant = "full" }) => {
   const now = new Date();
   const afterSeason = isPastDay(SEASON_END, now);
+  const isPreview = variant === "preview";
 
   const cards = JOIN_CARDS.filter((card) => !isPastDay(card.date, now));
   const events = LIST_EVENTS.filter((event) => !isPastDay(event.date, now));
+  // LIST_EVENTS is already in date order. The preview takes only the soonest few.
+  const previewEvents = events.slice(0, 3);
 
   return (
     <section id="whats-on" className="border-y border-border bg-card/40">
@@ -329,17 +334,28 @@ const WhatsOn: React.FC = () => {
               Thank you for a lovely year of music. The next Piano by Heart is Saturday 30 January, and I would love to
               see you there.
             </p>
-            <Link
-              to="/pianobyheart"
-              className="group mt-7 inline-flex items-center gap-2 font-medium text-brand-dark"
-            >
-              Find out about Piano by Heart
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link
+                to="/pianobyheart"
+                className="group inline-flex items-center gap-2 font-medium text-brand-dark"
+              >
+                Find out about Piano by Heart
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+              {isPreview ? (
+                <Link
+                  to="/what-im-up-to"
+                  className="group inline-flex items-center gap-2 font-medium text-brand-dark"
+                >
+                  See everything I&rsquo;m up to
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              ) : null}
+            </div>
           </div>
         ) : (
           <>
-            {cards.length > 0 ? (
+            {!isPreview && cards.length > 0 ? (
               <div className="mt-14">
                 <h3 className="font-serif text-2xl md:text-3xl font-light text-brand-dark">Come and join me</h3>
                 <ul className="mt-8 grid gap-6 md:grid-cols-2">
@@ -350,16 +366,30 @@ const WhatsOn: React.FC = () => {
               </div>
             ) : null}
 
-            {events.length > 0 ? (
-              <div className="mt-16">
-                <h3 className="font-serif text-2xl md:text-3xl font-light text-brand-dark">The full list</h3>
+            {(isPreview ? previewEvents : events).length > 0 ? (
+              <div className={isPreview ? "mt-12" : "mt-16"}>
+                <h3 className="font-serif text-2xl md:text-3xl font-light text-brand-dark">
+                  {isPreview ? "Coming up" : "The full list"}
+                </h3>
                 <ul className="mt-6 divide-y divide-border border-t border-border">
-                  {events.map((event) => (
+                  {(isPreview ? previewEvents : events).map((event) => (
                     <ListRow key={event.id} event={event} />
                   ))}
                 </ul>
-                <p className="mt-4 text-xs text-muted-foreground">Cosmic Mass poster by Jessie Sanbrook.</p>
+                {!isPreview ? (
+                  <p className="mt-4 text-xs text-muted-foreground">Cosmic Mass poster by Jessie Sanbrook.</p>
+                ) : null}
               </div>
+            ) : null}
+
+            {isPreview ? (
+              <Link
+                to="/what-im-up-to"
+                className="group mt-9 inline-flex items-center gap-2 font-medium text-brand-dark"
+              >
+                See everything I&rsquo;m up to
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
             ) : null}
           </>
         )}

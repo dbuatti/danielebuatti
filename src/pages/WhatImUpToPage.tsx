@@ -3,6 +3,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail } from "lucide-react";
+import WhatsOn from "@/components/WhatsOn";
 import SeoStructuredData from "@/components/SeoStructuredData";
 import { useRouteMeta } from "@/hooks/use-page-meta";
 import { cn } from "@/lib/utils";
@@ -92,40 +93,18 @@ const WhatImUpToPage: React.FC = () => {
         </p>
       </section>
 
+      <WhatsOn variant="full" />
+
       <section className="border-y border-border bg-card/40">
         <div className="container py-14 lg:py-20">
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <p className="eyebrow">Ongoing</p>
+          <h2 className="mt-3 font-serif text-2xl md:text-3xl font-light text-brand-dark">Also available</h2>
+          <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <WhatCard
               eyebrow="Kinesiology"
               title="One on one sessions"
               description="Kinesiology and somatic work at my Toorak studio, for nervous system, energy and wellbeing."
               href="https://kinesiology.danielebuatti.com"
-              external
-              cta="Find out more"
-            />
-            <WhatCard
-              eyebrow="Resonance Choir"
-              title="Somewhere Only We Know"
-              description="A community choir I direct. We learn the Keane song in four parts, no experience needed, I teach each part at the piano."
-              meta={[
-                { label: "When", value: "Saturday 5 December 2026, 10am to 1pm" },
-                { label: "Where", value: "Armadale Baptist Church, 88 Kooyong Road" },
-              ]}
-              image={{ src: "/events/resonance-choir-dec.png", alt: "Resonance Pop-Up Choir: Somewhere Only We Know artwork" }}
-              href="https://resonancechoir.danielebuatti.com"
-              external
-              cta="See the choir"
-            />
-            <WhatCard
-              eyebrow="Piano by Heart"
-              title="An hour of improvised piano"
-              description="A dim room with soft visuals, then tea to close. A place to rest and restore."
-              meta={[
-                { label: "When", value: "Saturday 19 December 2026, 5:00 to 6:30pm" },
-                { label: "Where", value: "Inner HUMM, 144 St Kilda Rd, St Kilda" },
-              ]}
-              image={{ src: "/events/piano-by-heart-19-dec.png", alt: "Piano by Heart artwork" }}
-              href="https://www.danielebuatti.com/pianobyheart"
               external
               cta="Find out more"
             />

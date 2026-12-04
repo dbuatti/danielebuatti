@@ -161,7 +161,7 @@ const LandingPageV4: React.FC = () => {
       </section>
 
       {/* 1c. WHAT I'M UP TO */}
-      <WhatsOn />
+      <WhatsOn variant="preview" />
 
       {/* 2. EXPERTISE */}
       <section className="border-y border-border bg-card/60">
