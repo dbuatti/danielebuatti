@@ -3,6 +3,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { nextEvening } from "@/constants/piano-by-heart";
 
 /**
  * "What I'm up to" (homepage #whats-on).
@@ -106,7 +107,7 @@ const JOIN_CARDS: JoinCard[] = [
       "A dim room with soft visuals, then tea to close. A place to rest and restore. December's theme is REST.",
     when: "Saturday 19 December 2026, 5:00 to 6:30pm",
     where: "Inner HUMM, 144 St Kilda Rd, St Kilda",
-    href: "https://events.humanitix.com/piano-by-heart-19-dec-2026",
+    href: nextEvening?.bookingUrl ?? "",
     cta: "Book",
     image: {
       src: "/events/piano-by-heart-19-dec.png",
@@ -198,7 +199,7 @@ const LIST_EVENTS: ListEvent[] = [
     title: "Piano by Heart, session 2 (theme: REST)",
     detail: "Inner HUMM, 144 St Kilda Rd, St Kilda",
     note: "I run it",
-    href: "https://events.humanitix.com/piano-by-heart-19-dec-2026",
+    href: nextEvening?.bookingUrl ?? "",
   },
 ];
 

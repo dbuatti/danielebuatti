@@ -14,7 +14,7 @@ Resonance Pop-Up Choir is on this Saturday, 5 December, 10am to 1pm, at Armadale
 
 It is a song many of us already know, so we can spend less time learning the melody and more time discovering the harmonies, including the big build in the bridge.
 
-No choir experience and no music reading needed. I teach each part step by step at the piano, and we bring it all together by the end of the morning. Printed sheet music, tea and water are provided.
+No choir experience and no music reading needed. I teach each part step by step at the piano, and we bring it all together by the end of the morning. Printed sheet music is provided. Please bring a water bottle.
 
 Date: Saturday 5 December 2026
 Time: 10:00 am to 1:00 pm
