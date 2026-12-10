@@ -23,7 +23,7 @@ interface VoucherView {
 const GiftVoucherSuccessPage: React.FC = () => {
   // A confirmation page: never indexed, and no share image of its own.
   usePageMeta(
-    "Thank you — your gift voucher | Daniele Buatti",
+    "Thank you. Your gift voucher | Daniele Buatti",
     "Your gift voucher is ready. View and print it, or check your inbox for the receipt.",
     { noindex: true },
   );
@@ -101,7 +101,7 @@ const GiftVoucherSuccessPage: React.FC = () => {
             <div className="rounded-2xl border border-border bg-card p-8">
               <h2 className="text-2xl font-normal text-brand-dark">Payment received</h2>
               <p className="mt-3 text-muted-foreground">
-                Your receipt with the voucher is on its way to your inbox — it should arrive within a minute
+                Your receipt with the voucher is on its way to your inbox. It should arrive within a minute
                 or two.
               </p>
 

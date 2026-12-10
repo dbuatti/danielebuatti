@@ -24,6 +24,9 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       "@typescript-eslint/no-unused-vars": "off",
+      // 56 pre-existing `any` in admin/supabase glue. Warn so the count stays
+      // visible and can only shrink; fixing them all needs per-site typing.
+      "@typescript-eslint/no-explicit-any": "warn",
     },
   },
 );

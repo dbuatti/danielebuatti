@@ -84,7 +84,7 @@ const ProjectsPage: React.FC = () => {
           <p className="eyebrow">Projects &amp; resources</p>
           <h1 className="mt-4 text-5xl md:text-6xl font-light leading-[1.05] text-brand-dark">Projects &amp; Services</h1>
           <p className="mt-5 text-lg md:text-xl leading-relaxed text-muted-foreground">
-            Explore my work beyond one-to-one coaching — from live performance and music direction to digital resources and community singing.
+            Explore my work beyond one-to-one coaching, from live performance and music direction to digital resources and community singing.
           </p>
         </header>
 

@@ -40,7 +40,7 @@ const AboutPage: React.FC = () => {
           <div>
             <p className="eyebrow">The story so far</p>
             <p className="mt-6 font-serif text-3xl md:text-4xl font-light leading-[1.2] text-brand-dark">
-              “The voice cannot be separated from the body it lives in — the interconnection between the two is
+              “The voice cannot be separated from the body it lives in. The interconnection between the two is
               everything.”
             </p>
           </div>
@@ -51,12 +51,12 @@ const AboutPage: React.FC = () => {
             </p>
             <p>
               Alongside this, I trained in kinesiology and draw from yoga and somatic practices, allowing me to work with
-              performers in a way that integrates body, breath, and voice — not as separate skills, but as a single,
+              performers in a way that integrates body, breath, and voice, not as separate skills, but as a single,
               responsive system.
             </p>
             <p>
               My work centres on reducing unnecessary tension, increasing awareness, and creating the conditions for
-              authentic expression to emerge naturally — whether on stage, in the studio, or in everyday communication.
+              authentic expression to emerge naturally, whether on stage, in the studio, or in everyday communication.
             </p>
             <p>
               I’m deeply passionate about posture, breath, and movement, and draw great influence from Feldenkrais,

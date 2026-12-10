@@ -58,7 +58,7 @@ const ContactForm: React.FC = () => {
 
       toast.success("Message sent!", {
         id: loadingToastId,
-        description: "Thank you — I'll get back to you as soon as possible.",
+        description: "Thank you. I'll get back to you as soon as possible.",
       });
       form.reset();
     } catch (error) {

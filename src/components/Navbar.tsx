@@ -147,7 +147,7 @@ const Navbar = () => {
   }, []);
 
   const linkBase =
-    "relative inline-flex h-10 items-center px-3 text-[15px] font-medium transition-colors hover:text-brand-dark";
+    "relative inline-flex h-10 items-center px-2 text-sm xl:px-3 xl:text-[15px] font-medium whitespace-nowrap transition-colors hover:text-brand-dark";
 
   return (
     <>
@@ -160,7 +160,7 @@ const Navbar = () => {
             : "border-b border-transparent bg-background",
         )}
       >
-        <div className="container flex h-[72px] items-center justify-between gap-6">
+        <div className="container flex h-[72px] items-center justify-between gap-3 xl:gap-6">
           <Logo />
 
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main">

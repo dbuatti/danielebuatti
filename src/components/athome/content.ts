@@ -6,7 +6,7 @@
  * =========================================================================== */
 
 /* ---------------------------------------------------------------------------
- *  1. HERO VIDEO — a clearly marked placeholder
+ *  1. HERO VIDEO: a clearly marked placeholder
  * --------------------------------------------------------------------------
  *  Replace HERO_VIDEO with your own 60–90 second clip of playing and singing.
  *
@@ -14,7 +14,7 @@
  *    Vimeo:    { provider: "vimeo",   id: "123456789" }       // the ID only
  *    File:     { provider: "file",    file: "/my-clip.mp4" }  // self-hosted
  *
- *  `poster` is the still frame shown before playback — swap the image too.
+ *  `poster` is the still frame shown before playback. Swap the image too.
  *  Leaving `id`/`file` blank renders the poster with a "Video coming soon"
  *  badge, which is handy while the final clip is still being edited.
  * ------------------------------------------------------------------------- */
@@ -42,7 +42,7 @@ export const HERO_VIDEO: AtHomeVideoConfig = {
 };
 
 /* ---------------------------------------------------------------------------
- *  2. TESTIMONIALS — two empty slots, hidden until you add real quotes
+ *  2. TESTIMONIALS: two empty slots, hidden until you add real quotes
  * --------------------------------------------------------------------------
  *  Add genuine testimonials only. While the list below is empty (or an entry
  *  has no quote/name), the whole section is hidden. Do not add placeholder or

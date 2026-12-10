@@ -256,18 +256,22 @@ const LandingPageV4: React.FC = () => {
             </CarouselContent>
           </Carousel>
 
-          <div className="mt-10 flex justify-center gap-2">
+          <div className="mt-4 flex justify-center gap-1">
             {Array.from({ length: count }).map((_, i) => (
               <button
                 key={i}
                 onClick={() => api?.scrollTo(i)}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-500",
-                  current === i ? "w-8 bg-brand-primary" : "w-1.5 bg-white/25 hover:bg-white/40",
-                )}
+                className="flex h-11 items-center justify-center px-1.5"
                 aria-label={`Go to slide ${i + 1}`}
                 aria-current={current === i}
-              />
+              >
+                <span
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-500",
+                    current === i ? "w-8 bg-brand-primary" : "w-1.5 bg-white/25 hover:bg-white/40",
+                  )}
+                />
+              </button>
             ))}
           </div>
         </div>

@@ -179,7 +179,7 @@ const GiftVouchersPage: React.FC = () => {
             Give the gift of a <em className="italic text-brand-primary">lesson</em>
           </>
         }
-        lede="Lesson and session packs, wrapped as a printed voucher. Choose a pack, add a message, and I'll email a printable voucher you can give in person — or send it straight to them on the day."
+        lede="Lesson and session packs, wrapped as a printed voucher. Choose a pack, add a message, and I'll email a printable voucher you can give in person, or send it straight to them on the day."
       >
         <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-brand-dark/75">
           <li className="flex items-center gap-2">
@@ -385,7 +385,7 @@ const GiftVouchersPage: React.FC = () => {
                   <div className="rounded-xl border border-border bg-secondary/20 p-4">
                     <p className="text-sm font-medium text-brand-dark">When should they get it?</p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Leave blank to email it now. Pick a date to schedule it — handy for birthdays.
+                      Leave blank to email it now. Pick a date to schedule it. Handy for birthdays.
                     </p>
                     <input
                       id="sendRecipientOn"

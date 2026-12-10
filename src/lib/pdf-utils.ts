@@ -37,7 +37,7 @@ export const processPDF = async (file: File): Promise<PDFData> => {
   canvas.height = viewport.height;
   canvas.width = viewport.width;
 
-  // @ts-ignore
+  // @ts-expect-error pdfjs-dist v6 render() params are not fully typed for canvasContext
   await firstPage.render({ canvasContext: context, viewport }).promise;
   const previewUrl = canvas.toDataURL('image/jpeg', 0.8);
 

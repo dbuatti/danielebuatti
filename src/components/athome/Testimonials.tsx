@@ -23,7 +23,7 @@ const Testimonials: React.FC = () => {
                 “{t.quote}”
               </blockquote>
               <figcaption className="mt-6 text-sm text-[#8A6900]">
-                — {t.name}
+                , {t.name}
                 {t.context ? <span className="text-[#1F1C19]/70">, {t.context}</span> : null}
               </figcaption>
             </figure>

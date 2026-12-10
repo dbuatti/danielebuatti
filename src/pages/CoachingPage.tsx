@@ -15,17 +15,17 @@ const strands = [
     body: [
       "Refined, musical work grounded in real-world performance. Vocal technique that prioritises ease and resonance. Piano skills for singers and directors. Repertoire, interpretation, and stylistic clarity. Audition and performance preparation. Sight-reading, theory, and musical literacy.",
     ],
-    line: "Always in service of expression — never mechanics for their own sake.",
+    line: "Always in service of expression, never mechanics for their own sake.",
     link: { label: "See lesson details & pricing", to: "/voice-piano-services" },
   },
   {
     icon: Leaf,
     title: "Body, Breath & Regulation",
     body: [
-      "Where most vocal training stops — this work begins. Using kinesiology, breath work, and somatic practices to address unconscious holding patterns, performance stress, and disconnection between intention and sound.",
-      "I’m deeply passionate about posture, breath, and movement, and draw great influence from Feldenkrais, Alexander Technique, and yoga in my teaching. For me, the voice cannot be separated from the body it lives in — the interconnection between the two is everything.",
+      "Where most vocal training stops. This work begins. Using kinesiology, breath work, and somatic practices to address unconscious holding patterns, performance stress, and disconnection between intention and sound.",
+      "I’m deeply passionate about posture, breath, and movement, and draw great influence from Feldenkrais, Alexander Technique, and yoga in my teaching. For me, the voice cannot be separated from the body it lives in. The interconnection between the two is everything.",
     ],
-    line: "The aim is a voice that responds — not one that’s managed.",
+    line: "The aim is a voice that responds, not one that’s managed.",
     link: { label: "Book pure kinesiology sessions", href: "https://kinesiology.danielebuatti.com/" },
   },
   {
@@ -50,7 +50,7 @@ const CoachingPage: React.FC = () => {
             Voice. Presence. <em className="italic text-brand-primary">Musical authority.</em>
           </>
         }
-        lede="One-to-one work for performers, speakers, and creatives who want to communicate with clarity, depth, and ease — without forcing or over-efforting."
+        lede="One-to-one work for performers, speakers, and creatives who want to communicate with clarity, depth, and ease, without forcing or over-efforting."
         actions={
           <>
             <Link to="/voice-piano-services#book" className={primaryButton}>
@@ -129,7 +129,7 @@ const CoachingPage: React.FC = () => {
       <CtaBand
         eyebrow="Beyond coaching"
         title="Additional musical services"
-        text="Alongside coaching, I work professionally as a pianist, music director, and arranger — including live performance, music direction, AMEB accompaniment, custom sheet music, and backing tracks."
+        text="Alongside coaching, I work professionally as a pianist, music director, and arranger, including live performance, music direction, AMEB accompaniment, custom sheet music, and backing tracks."
         primary={{ label: "Book a session", to: "/voice-piano-services#book" }}
         secondary={{ label: "Explore all services", to: "/projects-resources" }}
       />

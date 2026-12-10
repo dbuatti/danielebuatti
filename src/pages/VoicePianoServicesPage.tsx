@@ -237,7 +237,7 @@ const VoicePianoServicesPage: React.FC = () => {
           </Accordion>
         </section>
 
-        {/* Book — inline Cal.com embed */}
+        {/* Book: inline Cal.com embed */}
         <section id="book" className="container mx-auto px-4 py-16">
           <div className="mx-auto max-w-3xl">
             <h2 className="font-display text-3xl font-bold text-center mb-2">Book a lesson</h2>

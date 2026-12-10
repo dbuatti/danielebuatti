@@ -7,7 +7,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card } from "@/components/ui/card";
 import { Mail, Phone, Play, Music, Star } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { 
@@ -268,7 +267,7 @@ const LivePianoServicesPage: React.FC = () => {
               AN UNFORGETTABLE <br /> <span className="text-yellow-500/90">MUSICAL EXPERIENCE</span>
             </h2>
             <p className="text-xl md:text-2xl leading-relaxed text-gray-300 font-light max-w-3xl mx-auto">
-              Elevate your event with the refined artistry of Daniele Buatti — a masterful pianist and captivating vocalist whose presence transforms any space.
+              Elevate your event with the refined artistry of Daniele Buatti, a masterful pianist and captivating vocalist whose presence transforms any space.
             </p>
           </div>
 
@@ -297,7 +296,7 @@ const LivePianoServicesPage: React.FC = () => {
               </div>
               <h3 className="text-2xl font-libre-baskerville text-white">Performance Style</h3>
               <p className="text-gray-400 leading-relaxed font-light">
-                Blending virtuosic piano performance with warm, sophisticated vocals, Daniele delivers a refined piano-bar experience — tailored impeccably to upscale weddings and luxury venues.
+                Blending virtuosic piano performance with warm, sophisticated vocals, Daniele delivers a refined piano-bar experience, tailored impeccably to upscale weddings and luxury venues.
               </p>
             </div>
             <div className="space-y-4">
@@ -330,7 +329,7 @@ const LivePianoServicesPage: React.FC = () => {
           <p className="text-xl md:text-2xl font-light text-gray-300 leading-relaxed italic">
             "Nothing quite compares to the atmosphere of a live piano performance and Daniele Buatti has it all covered – any room, any mood, genre or occasion, he'll make sure it's a night to remember. Highly recommend. Book him for your next special event!"
           </p>
-          <p className="text-yellow-500 text-sm uppercase tracking-widest font-medium">— Tommy</p>
+          <p className="text-yellow-500 text-sm uppercase tracking-widest font-medium">Tommy</p>
         </motion.div>
       </section>
 
@@ -365,9 +364,9 @@ const LivePianoServicesPage: React.FC = () => {
           className="max-w-3xl mx-auto text-center border-t border-white/10 pt-16"
         >
           <blockquote className="text-xl md:text-2xl font-serif font-light italic leading-relaxed text-gray-300">
-            "I understand that wedding planning can be unpredictable. My goal is to step in and ensure the music for your ceremony is seamless, elegant, and exactly as you envisioned—no matter the timeline."
+            "I understand that wedding planning can be unpredictable. My goal is to step in and ensure the music for your ceremony is seamless, elegant, and exactly as you envisioned, no matter the timeline."
           </blockquote>
-          <figcaption className="mt-6 text-yellow-500 text-sm uppercase tracking-widest font-medium">— Daniele Buatti</figcaption>
+          <figcaption className="mt-6 text-yellow-500 text-sm uppercase tracking-widest font-medium">Daniele Buatti</figcaption>
         </motion.figure>
       </section>
 

@@ -132,7 +132,7 @@ const QuoteDisplay: React.FC<QuoteDisplayProps> = ({ quote, isClientView = false
   const isRejected = !!rejected_at;
   const isFinalized = isAccepted || isRejected;
 
-  let optionalItemsToDisplay = (isClientView && !isFinalized && mutableAddOns) 
+  const optionalItemsToDisplay = (isClientView && !isFinalized && mutableAddOns) 
     ? mutableAddOns 
     : (isAccepted && client_selected_add_ons) 
       ? client_selected_add_ons 

@@ -15,8 +15,8 @@ import AtHomeEnquiryForm from "@/components/athome/AtHomeEnquiryForm";
  *   charcoal   #1F1C19   body text on ivory
  *   gold ink   #8A6900   small gold text on ivory
  *
- * Note: the flyer's gold-on-ivory #8F6D00 measures 4.35:1 against #F7F3EA —
- * just under WCAG AA (4.5:1) for body text — so it is nudged a hair darker to
+ * Note: the flyer's gold-on-ivory #8F6D00 measures 4.35:1 against #F7F3EA,
+ * just under WCAG AA (4.5:1) for body text, so it is nudged a hair darker to
  * #8A6900 (4.62:1). Change the gold-ink classes back to #8F6D00 if exact
  * flyer fidelity matters more than AA.
  * ------------------------------------------------------------------------- */

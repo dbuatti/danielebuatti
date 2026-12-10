@@ -25,7 +25,7 @@ import { toast } from "sonner";
 import MediaBookingForm from "@/components/MediaBookingForm";
 
 /* ---------------------------------------------------------------------------
- * /media — Media & Press Kit (one-link EPK)
+ * /media: Media & Press Kit (one-link EPK)
  *
  * Palette (matches the printed brand + /athome):
  *   black      #0B0B0B   hero panel + primary button text
@@ -74,7 +74,7 @@ interface Testimonial {
 }
 
 /* ========================================================================== */
-/*  DATA — edit everything here without touching the layout below              */
+/*  DATA: edit everything here without touching the layout below              */
 /* ========================================================================== */
 
 const mediaData = {
@@ -149,8 +149,8 @@ const mediaData = {
     { title: "Music direction and audition pianist", description: "For productions, auditions and rehearsals." },
   ] as BookingOption[],
   // Stage work and events first, then Daniele's own projects.
-  // TODO: "My Fair Lady" — add the company / venue if known.
-  // TODO: "School productions" — name the school(s) if it's a recognisable one.
+  // TODO: "My Fair Lady": add the company / venue if known.
+  // TODO: "School productions": name the school(s) if it's a recognisable one.
   // TODO: Broadway Unplugged ran for ~12 years? If that figure is about
   // Daniele's overall career rather than the series, move it into the bio
   // (long bio) and leave the credit as-is.
@@ -415,7 +415,7 @@ const BioTabs = () => {
 };
 
 /* ========================================================================== */
-/*  Video card — click-to-load YouTube (privacy-enhanced)                     */
+/*  Video card: click-to-load YouTube (privacy-enhanced)                     */
 /* ========================================================================== */
 
 const VideoCard = ({ video, featured = false }: { video: Video; featured?: boolean }) => {
@@ -475,7 +475,7 @@ const VideoCard = ({ video, featured = false }: { video: Video; featured?: boole
         >
           {video.title}
         </a>
-        <span className="print-video-url"> — {watchUrl}</span>
+        <span className="print-video-url">{watchUrl}</span>
       </figcaption>
     </figure>
   );
@@ -504,7 +504,7 @@ const MediaPage = () => {
       <section className="media-hero bg-[#0B0B0B] text-[#F7F3EA]">
         <div className="container py-10 md:py-24">
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-16">
-            {/* Headshot (left) — small and stacked above the text on phones so
+            {/* Headshot (left): small and stacked above the text on phones so
                 the first video is reachable within one scroll. */}
             <div className="mx-auto w-full max-w-[180px] sm:max-w-sm lg:mx-0">
               <img
@@ -609,7 +609,7 @@ const MediaPage = () => {
               <Check className="mt-1 h-4 w-4 shrink-0 text-[#8A6900]" aria-hidden="true" />
               <p>
                 <span className="font-medium text-[#1F1C19]">{option.title}</span>
-                <span className="text-[#1F1C19]/65"> — {option.description}</span>
+                <span className="text-[#1F1C19]/65">: {option.description}</span>
               </p>
             </li>
           ))}
@@ -710,7 +710,7 @@ const MediaPage = () => {
         </div>
       </section>
 
-      {/* ===== Testimonials — hidden entirely while the array is empty ===== */}
+      {/* ===== Testimonials: hidden entirely while the array is empty ===== */}
       {mediaData.testimonials.length > 0 && (
         <section aria-label="Testimonials" data-print="hide" className="container pb-16 md:pb-20">
           <SectionHeading eyebrow="Testimonials" title="What people say" />
@@ -720,7 +720,7 @@ const MediaPage = () => {
                 <blockquote className="text-base italic leading-relaxed text-[#1F1C19]/85">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
-                <figcaption className="mt-4 text-sm text-[#8A6900]">— {t.attribution}</figcaption>
+                <figcaption className="mt-4 text-sm text-[#8A6900]">{t.attribution}</figcaption>
               </figure>
             ))}
           </div>

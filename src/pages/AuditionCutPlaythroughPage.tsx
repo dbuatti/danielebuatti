@@ -91,7 +91,7 @@ const AuditionCutPlaythroughPage: React.FC = () => {
                 </p>
               </div>
               <p className="mt-4 text-muted-foreground">
-                Online video call — the link is in your confirmation email. You'll get a Stripe link to pay after booking.
+                Online video call. The link is in your confirmation email. You'll get a Stripe link to pay after booking.
               </p>
             </div>
             <p className="border-t border-border pt-6 text-sm text-muted-foreground">

@@ -10,7 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { Calculator, DollarSign, Brain, Clock, TrendingUp, HeartHandshake, Sun, Shield, Frown, Layers, Save, Loader2, Trash2, FolderOpen, ChevronDown, ChevronRight, AlertTriangle, Activity, MessageCircle, ExternalLink, ArrowLeft } from 'lucide-react';
+import { Calculator, DollarSign, Brain, Clock, TrendingUp, HeartHandshake, Sun, Shield, Frown, Layers, Save, Loader2, Trash2, FolderOpen, ChevronDown, ChevronRight, AlertTriangle, Activity, MessageCircle, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useSession } from '@/components/SessionContextProvider';

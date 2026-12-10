@@ -87,7 +87,7 @@ const MediaBookingForm = () => {
 
       toast.success("Enquiry sent!", {
         id: loadingToastId,
-        description: "Thanks — I'll be in touch shortly.",
+        description: "Thanks. I'll be in touch shortly.",
       });
       form.reset();
       setSent(true);
@@ -106,7 +106,7 @@ const MediaBookingForm = () => {
         <CheckCircle2 className="h-10 w-10 text-[#D4A208]" aria-hidden="true" />
         <h3 className="text-xl font-medium text-[#1F1C19]">Enquiry sent</h3>
         <p className="text-sm leading-relaxed text-[#1F1C19]/70">
-          Thanks for getting in touch — I'll reply as soon as I can. If it's urgent, call{" "}
+          Thanks for getting in touch. I'll reply as soon as I can. If it's urgent, call{" "}
           <a href="tel:0424174067" className="text-[#8A6900] underline underline-offset-4">
             0424 174 067
           </a>
@@ -189,7 +189,7 @@ const MediaBookingForm = () => {
         <textarea
           id="bf-message"
           rows={5}
-          placeholder="Tell me about the event — date, venue, timings, and anything else that helps."
+          placeholder="Tell me about the event: date, venue, timings, and anything else that helps."
           className={cn(fieldCls, "resize-none", errors.message && "border-red-500")}
           {...form.register("message")}
         />

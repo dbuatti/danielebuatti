@@ -22,7 +22,7 @@ const credits = [
 const education = [
   {
     title: "Bachelor of Music",
-    detail: "Australian Institute of Music (2014–2016) — majoring in Arranging, Composition, Orchestration, and Piano.",
+    detail: "Australian Institute of Music (2014–2016), majoring in Arranging, Composition, Orchestration, and Piano.",
   },
   {
     title: "Diploma of Kinesiology",
@@ -81,13 +81,13 @@ const MusicDirectorPianistPage: React.FC = () => {
         <div className="space-y-6 text-lg leading-relaxed text-brand-dark/80">
           <p>
             My work spans large-scale productions and intimate workshops. As a music director and pianist, I bring a
-            collaborative, detail-oriented approach to every production — supporting performers, serving the narrative,
+            collaborative, detail-oriented approach to every production, supporting performers, serving the narrative,
             and building a musical environment where the whole cast can do their best work.
           </p>
           <p>
             As a vocal coach, I work with performers at all levels to develop technical skill, expressive range, and
             confidence under pressure. My coaching draws on vocal pedagogy, performance psychology, and body-voice
-            integration informed by my <em>Diploma of Kinesiology</em> — helping singers address not just technique, but
+            integration informed by my <em>Diploma of Kinesiology</em>, helping singers address not just technique, but
             the physical and psychological patterns that shape how they perform.
           </p>
         </div>

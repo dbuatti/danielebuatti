@@ -28,7 +28,7 @@ import SeoMetadata from '@/components/SeoMetadata';
 const BRAND_FAVICON_PATH = '/blue-pink-ontrans.png?v=1';
 const GOLD_FAVICON_PATH = '/gold-36.png';
 
-interface QuoteData extends Quote {}
+type QuoteData = Quote;
 
 const acceptanceSchema = z.object({
   clientName: z.string().min(1, { message: "Your name is required for acceptance." }),

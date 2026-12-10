@@ -35,7 +35,7 @@ const formSchema = z.object({
   phone: z.string().optional(),
   eventDate: z.string().optional(),
   occasion: z.enum(OCCASIONS, {
-    required_error: "Please choose an occasion.",
+    error: "Please choose an occasion.",
   }),
   guests: z.string().optional(),
   pianoAtHome: z.enum(["Yes", "No", "Not sure"]).optional(),
@@ -96,7 +96,7 @@ const AtHomeEnquiryForm: React.FC = () => {
 
       toast.success("Enquiry sent", {
         id: loadingToastId,
-        description: "Thank you — I'll get back to you as soon as possible.",
+        description: "Thank you. I'll get back to you as soon as possible.",
       });
       form.reset();
     } catch (error) {

@@ -53,6 +53,7 @@ export const serviceLinks: ServiceLink[] = [
 
 // Top-level links shown beside the "Work with me" menu.
 export const navLinks: NavLink[] = [
+  { name: "What I'm up to", href: "/what-im-up-to" },
   { name: "Piano by Heart", href: "/pianobyheart" },
   { name: "Store", href: "/store" },
   { name: "Gift Vouchers", href: "/gift" },
@@ -62,9 +63,12 @@ export const navLinks: NavLink[] = [
 ];
 
 export const exploreLinks: NavLink[] = [
+  { name: "What I'm up to", href: "/what-im-up-to" },
   { name: "Piano by Heart", href: "/pianobyheart" },
+  { name: "Live Piano at Home", href: "/athome" },
   { name: "Sheet Music Store", href: "/store" },
   { name: "Projects & Resources", href: "/projects-resources" },
+  { name: "Gift Vouchers", href: "/gift" },
   { name: "Gift Cards", href: "/gift-cards" },
   { name: "About", href: "/about" },
   { name: "Media", href: "/media" },

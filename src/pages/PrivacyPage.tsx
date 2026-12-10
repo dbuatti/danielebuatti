@@ -28,7 +28,7 @@ const PrivacyPage: React.FC = () => {
           Privacy <em className="italic text-brand-primary">Policy</em>
         </>
       }
-      lede="Instagram Work Enquiry Auto-Reply — how we handle information received through the Instagram Messaging API."
+      lede="Instagram Work Enquiry Auto-Reply: how we handle information received through the Instagram Messaging API."
       updated="Last updated: 20 October 2026"
     >
       <p>
