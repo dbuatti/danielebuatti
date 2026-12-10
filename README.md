@@ -7,22 +7,22 @@ Deployed on Vercel from `main`.
 ## Develop
 
 ```bash
-npm install
-npm run dev        # Vite dev server on :8080
+pnpm install
+pnpm run dev        # Vite dev server on :8080
 ```
 
 ## Verify
 
 ```bash
-npm run lint       # ESLint, 0 errors (warnings only, see below)
-npm run build      # production build; writes one static HTML head per public page (scripts/vite-plugin-page-meta.ts)
-npm run verify     # lint + build
+pnpm run lint       # ESLint, 0 errors (warnings only, see below)
+pnpm run build      # production build; writes one static HTML head per public page (scripts/vite-plugin-page-meta.ts)
+pnpm run verify     # lint + build
 ```
 
 ## Notes
 
 - Typecheck and lint are clean (0 errors, 0 warnings). Keep them that way:
-  `npm run verify` runs typecheck, lint and build.
+  `pnpm run verify` runs typecheck, lint and build.
 - Forms whose zod schema uses `.default()` or `.coerce()` are typed by their
   input shape (`z.input`) with the submit handler receiving the output shape
   (`z.infer`). The quote flow is the exception: `QuoteFormValues` (the output
