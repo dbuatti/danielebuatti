@@ -40,6 +40,9 @@ const formSchema = z.object({
 });
 
 export type GiftCardFormValues = z.infer<typeof formSchema>;
+// Fields with .default()/.coerce() differ between input and output; type the
+// form by the input shape and let handleSubmit hand onSubmit the output.
+export type GiftCardFormInput = z.input<typeof formSchema>;
 
 interface GiftCardFormProps {
   onSubmit: (values: GiftCardFormValues) => Promise<void>;
@@ -49,7 +52,7 @@ interface GiftCardFormProps {
 }
 
 const GiftCardForm: React.FC<GiftCardFormProps> = ({ onSubmit, isSubmitting, onClose, initialData }) => {
-  const form = useForm<GiftCardFormValues>({
+  const form = useForm<GiftCardFormInput, unknown, GiftCardFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: initialData || {
       name: '',
@@ -93,7 +96,7 @@ const GiftCardForm: React.FC<GiftCardFormProps> = ({ onSubmit, isSubmitting, onC
   // Update remaining balance dynamically for 'open_credit' type
   useEffect(() => {
     if (watchedType === 'open_credit') {
-      const calculatedRemaining = watchedValue - watchedAmountRedeemed;
+      const calculatedRemaining = Number(watchedValue ?? 0) - Number(watchedAmountRedeemed ?? 0);
       form.setValue('remaining_balance', Math.max(0, calculatedRemaining), { shouldDirty: true });
     } else {
       form.setValue('remaining_balance', 0, { shouldDirty: true }); // Not applicable for fixed/discount
@@ -155,6 +158,7 @@ const GiftCardForm: React.FC<GiftCardFormProps> = ({ onSubmit, isSubmitting, onC
                   placeholder="50.00"
                   className="bg-brand-light dark:bg-brand-dark border-brand-secondary text-brand-dark dark:text-brand-light placeholder:text-brand-dark/50 dark:placeholder:text-brand-light/50 focus-visible:ring-brand-primary"
                   {...field}
+                  value={typeof field.value === 'number' || typeof field.value === 'string' ? field.value : ''}
                 />
               </FormControl>
               <FormMessage />
@@ -272,6 +276,7 @@ const GiftCardForm: React.FC<GiftCardFormProps> = ({ onSubmit, isSubmitting, onC
                       placeholder="0.00"
                       className="bg-brand-light dark:bg-brand-dark border-brand-secondary text-brand-dark dark:text-brand-light placeholder:text-brand-dark/50 dark:placeholder:text-brand-light/50 focus-visible:ring-brand-primary"
                       {...field}
+                  value={typeof field.value === 'number' || typeof field.value === 'string' ? field.value : ''}
                     />
                   </FormControl>
                   <FormMessage />
@@ -281,7 +286,7 @@ const GiftCardForm: React.FC<GiftCardFormProps> = ({ onSubmit, isSubmitting, onC
             <FormItem>
               <FormLabel className="text-brand-dark dark:text-brand-light">Remaining Balance (A$)</FormLabel>
               <Input
-                value={form.watch('value') - form.watch('amount_redeemed')}
+                value={Number(form.watch('value') ?? 0) - Number(form.watch('amount_redeemed') ?? 0)}
                 readOnly
                 className="bg-brand-light dark:bg-brand-dark border-brand-secondary text-brand-dark dark:text-brand-light"
               />

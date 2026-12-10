@@ -1,5 +1,30 @@
 export type QuoteTheme = 'default' | 'black-gold';
 
+// Class strings for the default and black-gold quote themes. Both theme
+// objects in QuoteDisplay must provide every field.
+export interface QuoteThemeClasses {
+  isPremium: boolean;
+  bg: string;
+  text: string;
+  primary: string;
+  secondary: string;
+  tableHeaderBg: string;
+  tableBorder: string;
+  separator: string;
+  totalBoxBg: string;
+  totalBoxText: string;
+  tableText: string;
+  cardBg: string;
+  inputBg: string;
+  inputBorder: string;
+  primaryText: string;
+  primaryHoverBg: string;
+}
+
+// A quote item as read back from stored draft/version JSON, where the
+// display-toggle booleans and quantity may be absent.
+export type QuoteItemInput = Partial<QuoteItem> & { name: string };
+
 export interface QuoteItem {
   id: string;
   name: string;
@@ -73,5 +98,4 @@ export interface Quote {
   status: string;
   
   details: QuoteDetails;
-  [key: string]: any;
 }

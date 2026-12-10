@@ -2,13 +2,15 @@ import React from 'react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Music, ShoppingCart, Info, Check } from 'lucide-react';
-import { useCart } from './CartProvider';
+import { useCart } from './cart-context';
 import { supabase } from '@/integrations/supabase/client';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 
+import type { Arrangement } from '@/types/arrangement';
+
 interface ArrangementCardProps {
-  arrangement: any;
+  arrangement: Arrangement;
 }
 
 export const ArrangementCard: React.FC<ArrangementCardProps> = ({ arrangement }) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, type ControllerRenderProps, type Path } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,11 +13,12 @@ import { Badge } from '@/components/ui/badge';
 import { Calculator, DollarSign, Brain, Clock, TrendingUp, HeartHandshake, Sun, Shield, Frown, Layers, Save, Loader2, Trash2, FolderOpen, ChevronDown, ChevronRight, AlertTriangle, Activity, MessageCircle, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
-import { useSession } from '@/components/SessionContextProvider';
+import { useSession } from '@/components/session-context';
 import { showError, showSuccess, showLoading, dismissToast } from '@/utils/toast';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { getErrorMessage } from '@/utils/error';
 
 // --- 1. SCHEMA & TYPES ---
 
@@ -47,6 +48,8 @@ const formSchema = z.object({
 });
 
 type JobDecisionFormValues = z.infer<typeof formSchema>;
+// score is z.coerce.number(), so its input type is unknown, not number.
+type JobDecisionFormInput = z.input<typeof formSchema>;
 type FilterKey = 'emr' | 'nsi' | 'tc' | 'tv' | 'ia' | 'et' | 'frs' | 'er' | 'cc';
 
 interface SavedJobDecision {
@@ -213,7 +216,7 @@ const JobDecisionFilterPage: React.FC = () => {
     anythingElse: '',
   });
 
-  const form = useForm<JobDecisionFormValues>({
+  const form = useForm<JobDecisionFormInput, unknown, JobDecisionFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       jobName: '',
@@ -330,7 +333,7 @@ const JobDecisionFilterPage: React.FC = () => {
       const { data, error } = await supabase.functions.invoke('fetch-job-decisions');
       if (error) throw error;
       setSavedDecisions(data as SavedJobDecision[] || []);
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error fetching saved decisions:', error);
       showError('Failed to load saved decisions.');
     } finally {
@@ -387,9 +390,9 @@ const JobDecisionFilterPage: React.FC = () => {
       showSuccess(values.id ? 'Decision updated successfully!' : 'Decision saved successfully!', { id: toastId });
       form.setValue('id', (data as SavedJobDecision).id);
       await fetchSavedDecisions();
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error saving decision:', error);
-      showError(`Failed to save decision: ${error.message}`, { id: toastId });
+      showError(`Failed to save decision: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       setIsSaving(false);
       dismissToast(toastId);
@@ -863,7 +866,7 @@ const JobDecisionFilterPage: React.FC = () => {
   );
 
   // --- RENDER HELPERS ---
-  const renderScoreButton = (field: any, value: number) => (
+  const renderScoreButton = (field: ControllerRenderProps<JobDecisionFormInput, Path<JobDecisionFormInput>>, value: number) => (
     <button
       type="button"
       onClick={() => field.onChange(value)}

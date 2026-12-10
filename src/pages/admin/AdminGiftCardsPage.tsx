@@ -14,6 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import GiftCardForm, { GiftCardFormValues } from '@/components/admin/GiftCardForm';
+import { getErrorMessage } from '@/utils/error';
 
 interface GiftCard {
   id: string;
@@ -116,9 +117,9 @@ const AdminGiftCardsPage: React.FC = () => {
 
       showSuccess('Gift card marked as fully redeemed!', { id: toastId });
       fetchGiftCards();
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error marking gift card as redeemed:', error);
-      showError(`Failed to mark as redeemed: ${error.message}`, { id: toastId });
+      showError(`Failed to mark as redeemed: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       dismissToast(toastId);
     }
@@ -172,9 +173,9 @@ const AdminGiftCardsPage: React.FC = () => {
       if (error) throw error;
 
       showSuccess('Confirmation email sent successfully!', { id: toastId });
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error sending gift card email:', error);
-      showError(`Failed to send email: ${error.message}`, { id: toastId });
+      showError(`Failed to send email: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       dismissToast(toastId);
     }
@@ -219,9 +220,9 @@ const AdminGiftCardsPage: React.FC = () => {
       showSuccess('Gift card updated successfully!', { id: toastId });
       setIsEditModalOpen(false);
       fetchGiftCards();
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error updating gift card:', error);
-      showError(`Failed to update gift card: ${error.message}`, { id: toastId });
+      showError(`Failed to update gift card: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       setIsUpdating(false);
       dismissToast(toastId);
@@ -279,9 +280,9 @@ const AdminGiftCardsPage: React.FC = () => {
 
       setIsCreateModalOpen(false);
       fetchGiftCards(); // Refresh the list
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error creating gift card:', error);
-      showError(`Failed to create gift card: ${error.message}`, { id: toastId });
+      showError(`Failed to create gift card: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       setIsCreating(false);
       dismissToast(toastId);

@@ -24,9 +24,13 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       "@typescript-eslint/no-unused-vars": "off",
-      // 56 pre-existing `any` in admin/supabase glue. Warn so the count stays
-      // visible and can only shrink; fixing them all needs per-site typing.
-      "@typescript-eslint/no-explicit-any": "warn",
+      "@typescript-eslint/no-explicit-any": "error",
     },
+  },
+  {
+    // shadcn/ui primitives export class-variance helpers (buttonVariants,
+    // badgeVariants) and hook+component pairs (form) next to the component.
+    files: ["src/components/ui/**/*.{ts,tsx}"],
+    rules: { "react-refresh/only-export-components": "off" },
   },
 );

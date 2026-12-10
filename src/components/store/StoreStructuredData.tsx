@@ -1,10 +1,6 @@
 import React from 'react';
 
-interface Arrangement {
-  id: string;
-  slug?: string | null;
-  title: string;
-}
+import type { Arrangement } from '@/types/arrangement';
 
 interface StoreStructuredDataProps {
   arrangements: Arrangement[];

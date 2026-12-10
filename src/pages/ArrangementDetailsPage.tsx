@@ -1,11 +1,12 @@
 "use client";
 
+import type { Arrangement } from '@/types/arrangement';
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Music, ShoppingCart, Clock, User, ArrowLeft, ShieldCheck, Download, Info, ChevronRight } from 'lucide-react';
-import { useCart } from '@/components/store/CartProvider';
+import { useCart } from '@/components/store/cart-context';
 import { CartDrawer } from '@/components/store/CartDrawer';
 import SeoMetadata from '@/components/SeoMetadata';
 import { Separator } from '@/components/ui/separator';
@@ -20,7 +21,7 @@ const ArrangementDetailsPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { addToCart, items } = useCart();
-  const [arrangement, setArrangement] = useState<any>(null);
+  const [arrangement, setArrangement] = useState<Arrangement | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
 
@@ -70,8 +71,8 @@ const ArrangementDetailsPage: React.FC = () => {
 
   const allAvailableKeys = [
     { key: arrangement.key, isDefault: true },
-    ...(arrangement.key_variants || []).map((v: any) => ({ key: v.key, isDefault: false }))
-  ].filter(k => k.key);
+    ...(arrangement.key_variants || []).map((v) => ({ key: v.key, isDefault: false }))
+  ].filter((k): k is { key: string; isDefault: boolean } => Boolean(k.key));
 
   const toggleKey = (keyName: string) => {
     setSelectedKeys(prev => 

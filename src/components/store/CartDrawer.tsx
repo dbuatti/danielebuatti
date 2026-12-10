@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { ShoppingCart, Trash2, Loader2, AlertCircle } from 'lucide-react';
-import { useCart } from './CartProvider';
+import { useCart } from './cart-context';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
+import { getErrorMessage } from '@/utils/error';
 
 export const CartDrawer: React.FC = () => {
   const { items, removeFromCart, total, clearCart } = useCart();
@@ -27,9 +28,9 @@ export const CartDrawer: React.FC = () => {
       } else {
         throw new Error('No checkout URL returned');
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('Checkout error:', error);
-      toast.error('Checkout failed: ' + error.message);
+      toast.error('Checkout failed: ' + getErrorMessage(error));
     } finally {
       setIsCheckingOut(false);
     }

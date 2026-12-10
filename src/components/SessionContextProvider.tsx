@@ -1,18 +1,11 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { Session, User } from '@supabase/supabase-js';
+import React, { useEffect, useState } from 'react';
+import type { Session, User } from '@supabase/supabase-js';
+import { SessionContext } from './session-context';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
-
-interface SessionContextType {
-  session: Session | null;
-  user: User | null;
-  isLoading: boolean;
-}
-
-const SessionContext = createContext<SessionContextType | undefined>(undefined);
 
 export const SessionContextProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [session, setSession] = useState<Session | null>(null);
@@ -69,12 +62,4 @@ export const SessionContextProvider: React.FC<{ children: React.ReactNode }> = (
       {children}
     </SessionContext.Provider>
   );
-};
-
-export const useSession = () => {
-  const context = useContext(SessionContext);
-  if (context === undefined) {
-    throw new Error('useSession must be used within a SessionContextProvider');
-  }
-  return context;
 };

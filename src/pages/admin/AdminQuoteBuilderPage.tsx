@@ -2,16 +2,17 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useForm, FormProvider } from 'react-hook-form';
+import { useForm, FormProvider, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { showError, showSuccess, showLoading, dismissToast } from '@/utils/toast';
-import QuoteForm, { QuoteFormSchema, QuoteFormValues } from '@/components/admin/QuoteForm';
+import QuoteForm from '@/components/admin/QuoteForm';
+import { QuoteFormSchema, type QuoteFormValues } from '@/components/admin/quote-form-schema';
 import { supabase } from '@/integrations/supabase/client';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import QuoteDisplay from '@/components/admin/QuoteDisplay';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Quote, QuoteItem, QuoteVersion } from '@/types/quote';
+import { Quote, QuoteItem, QuoteVersion, QuoteItemInput } from '@/types/quote';
 import AIQuoteExtractor from '@/components/admin/AIQuoteExtractor';
 import { useGeminiQuoteGenerator } from '@/hooks/use-gemini-quote-generator';
 import DraftLoader from '@/components/admin/DraftLoader';
@@ -20,6 +21,7 @@ import { createSlug } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { calculateQuoteTotal } from '@/lib/quote-utils';
+import { getErrorMessage } from '@/utils/error';
 
 // Updated default values based on the new pricing strategy
 const defaultQuoteValues: QuoteFormValues = {
@@ -88,7 +90,7 @@ interface QuoteDraft {
   id: string;
   title: string;
   updated_at: string;
-  data: any;
+  data: QuoteFormValues | string;
 }
 
 const AdminQuoteBuilderPage: React.FC = () => {
@@ -108,7 +110,9 @@ const AdminQuoteBuilderPage: React.FC = () => {
   const { extractedContent, loading: isAILoading, extractQuote } = useGeminiQuoteGenerator();
 
   const form = useForm<QuoteFormValues>({
-    resolver: zodResolver(QuoteFormSchema),
+    // Schema has .default() fields (input != output); both builders always
+    // supply every field, so bridge the resolver variance here only.
+    resolver: zodResolver(QuoteFormSchema) as Resolver<QuoteFormValues>,
     mode: 'onChange',
     defaultValues: defaultQuoteValues,
   });
@@ -178,7 +182,7 @@ const AdminQuoteBuilderPage: React.FC = () => {
 
   const mapFormValuesToVersion = (values: QuoteFormValues): Omit<QuoteVersion, 'versionId' | 'versionName' | 'created_at' | 'is_active' | 'status' | 'accepted_at' | 'rejected_at' | 'client_selected_add_ons'> => {
     const totalAmount = calculateQuoteTotal(values);
-    const mapItem = (item: any): QuoteItem => ({
+    const mapItem = (item: QuoteItemInput): QuoteItem => ({
       id: item.id || Math.random().toString(36).substring(2, 11),
       name: item.name,
       description: item.description || '',
@@ -294,9 +298,9 @@ const AdminQuoteBuilderPage: React.FC = () => {
         showSuccess(`${action} successful!`, { id: toastId });
         return finalQuote;
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error(`Error during ${action}:`, error);
-      showError(`Failed to ${action.toLowerCase()}: ${error.message || 'Unknown error occurred'}`, { id: toastId });
+      showError(`Failed to ${action.toLowerCase()}: ${getErrorMessage(error, 'Unknown error occurred')}`, { id: toastId });
       return null;
     } finally {
       setIsSubmitting(false);
@@ -328,9 +332,9 @@ const AdminQuoteBuilderPage: React.FC = () => {
       }
       await fetchDrafts();
       if (showToast) showSuccess('Draft deleted successfully!', { id: toastId });
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error deleting draft:', error);
-      if (showToast) showError(`Failed to delete draft: ${error.message}`, { id: toastId });
+      if (showToast) showError(`Failed to delete draft: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       if (toastId) dismissToast(toastId);
     }

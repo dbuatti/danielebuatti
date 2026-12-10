@@ -39,6 +39,9 @@ const formSchema = z.object({
 });
 
 export type LeadFormValues = z.infer<typeof formSchema>;
+// Fields with .default()/.coerce() are optional/unknown on the way in and
+// concrete on the way out, so the form itself is typed by the input shape.
+export type LeadFormInput = z.input<typeof formSchema>;
 
 interface LeadFormProps {
   onSubmit: (values: LeadFormValues) => Promise<void>;
@@ -48,7 +51,7 @@ interface LeadFormProps {
 }
 
 const LeadForm: React.FC<LeadFormProps> = ({ onSubmit, isSubmitting, onClose, initialData }) => {
-  const form = useForm<LeadFormValues>({
+  const form = useForm<LeadFormInput, unknown, LeadFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       company_name: '',
@@ -210,7 +213,8 @@ const LeadForm: React.FC<LeadFormProps> = ({ onSubmit, isSubmitting, onClose, in
                 <FormControl>
                   <div className="relative">
                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                    <Input type="number" className={cn(inputClasses, "pl-10")} {...field} />
+                    <Input type="number" className={cn(inputClasses, "pl-10")} {...field}
+                    value={typeof field.value === 'number' || typeof field.value === 'string' ? field.value : ''} />
                   </div>
                 </FormControl>
                 <FormMessage />
@@ -226,7 +230,8 @@ const LeadForm: React.FC<LeadFormProps> = ({ onSubmit, isSubmitting, onClose, in
                 <FormControl>
                   <div className="relative">
                     <Percent className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                    <Input type="number" className={cn(inputClasses, "pl-10")} {...field} />
+                    <Input type="number" className={cn(inputClasses, "pl-10")} {...field}
+                    value={typeof field.value === 'number' || typeof field.value === 'string' ? field.value : ''} />
                   </div>
                 </FormControl>
                 <FormMessage />

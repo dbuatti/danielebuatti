@@ -1,5 +1,6 @@
 "use client";
 
+import type { Arrangement } from '@/types/arrangement';
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { ArrangementCard } from '@/components/store/ArrangementCard';
@@ -82,7 +83,7 @@ const StoreFaqSection: React.FC = () => {
 const StorePage: React.FC = () => {
   useRouteMeta("/store");
 
-  const [arrangements, setArrangements] = useState<any[]>([]);
+  const [arrangements, setArrangements] = useState<Arrangement[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [instrumentFilter, setInstrumentFilter] = useState('all');
@@ -129,8 +130,8 @@ const StorePage: React.FC = () => {
     return matchesSearch && matchesInstrument && matchesDifficulty;
   });
 
-  const instruments = Array.from(new Set(arrangements.map(a => a.instrumentation).filter(Boolean)));
-  const difficulties = Array.from(new Set(arrangements.map(a => a.difficulty).filter(Boolean)));
+  const instruments = Array.from(new Set(arrangements.map(a => a.instrumentation).filter((x): x is string => Boolean(x))));
+  const difficulties = Array.from(new Set(arrangements.map(a => a.difficulty).filter((x): x is string => Boolean(x))));
 
   const resetFilters = () => {
     setSearchTerm('');

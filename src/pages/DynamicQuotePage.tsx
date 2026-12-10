@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import SeoMetadata from '@/components/SeoMetadata';
+import { getErrorMessage } from '@/utils/error';
 
 const BRAND_FAVICON_PATH = '/blue-pink-ontrans.png?v=1';
 const GOLD_FAVICON_PATH = '/gold-36.png';
@@ -130,9 +131,9 @@ const DynamicQuotePage: React.FC = () => {
         } else {
           setError('Quote not found.');
         }
-      } catch (err: any) {
+      } catch (err) {
         console.error('Error fetching quote:', err);
-        setError(err.message || 'Failed to load quote.');
+        setError(getErrorMessage(err, 'Failed to load quote.'));
       } finally {
         setLoading(false);
         dismissToast(toastId);
@@ -198,9 +199,9 @@ const DynamicQuotePage: React.FC = () => {
       showSuccess('Quote accepted successfully! Redirecting...', { id: toastId });
       navigate('/live-piano-services/quote-confirmation');
       
-    } catch (err: any) {
+    } catch (err) {
       console.error('Error accepting quote:', err);
-      showError(`Failed to accept quote: ${err.message || 'Unknown error'}`, { id: toastId });
+      showError(`Failed to accept quote: ${getErrorMessage(err, 'Unknown error')}`, { id: toastId });
     } finally {
       setIsAccepting(false);
       dismissToast(toastId);
@@ -246,9 +247,9 @@ const DynamicQuotePage: React.FC = () => {
           const newVersions = prev.details.versions.map(v => v.is_active ? { ...v, rejected_at: rejectedAt, accepted_at: null, status: 'Rejected' as QuoteVersion['status'] } : v);
           return { ...prev, rejected_at: rejectedAt, accepted_at: null, status: 'Rejected', details: { versions: newVersions } };
       });
-    } catch (err: any) {
+    } catch (err) {
       console.error('Error rejecting quote:', err);
-      showError(`Failed to reject quote: ${err.message || 'Unknown error'}`, { id: toastId });
+      showError(`Failed to reject quote: ${getErrorMessage(err, 'Unknown error')}`, { id: toastId });
     } finally {
       dismissToast(toastId);
     }

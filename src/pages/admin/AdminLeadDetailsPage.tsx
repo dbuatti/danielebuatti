@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,6 +13,7 @@ import { Lead } from '@/types/lead';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import LeadForm, { LeadFormValues } from '@/components/admin/LeadForm';
 import { cn } from '@/lib/utils';
+import { getErrorMessage } from '@/utils/error';
 
 const AdminLeadDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -22,7 +23,7 @@ const AdminLeadDetailsPage: React.FC = () => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const fetchLead = async () => {
+  const fetchLead = useCallback(async () => {
     if (!id) return;
     setIsLoading(true);
     const { data, error } = await supabase
@@ -39,11 +40,11 @@ const AdminLeadDetailsPage: React.FC = () => {
       setLead(data as Lead);
     }
     setIsLoading(false);
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchLead();
-  }, [id]);
+  }, [fetchLead]);
 
   const handleUpdateLead = async (values: LeadFormValues) => {
     if (!lead) return;
@@ -61,9 +62,9 @@ const AdminLeadDetailsPage: React.FC = () => {
       showSuccess('Lead updated successfully!', { id: toastId });
       setIsEditModalOpen(false);
       fetchLead();
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error updating lead:', error);
-      showError(`Failed to update lead: ${error.message}`, { id: toastId });
+      showError(`Failed to update lead: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       setIsSubmitting(false);
       dismissToast(toastId);
@@ -85,9 +86,9 @@ const AdminLeadDetailsPage: React.FC = () => {
 
       showSuccess('Lead deleted successfully!', { id: toastId });
       navigate('/admin/leads');
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error deleting lead:', error);
-      showError(`Failed to delete lead: ${error.message}`, { id: toastId });
+      showError(`Failed to delete lead: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       dismissToast(toastId);
     }

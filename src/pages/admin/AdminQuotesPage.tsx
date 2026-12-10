@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import type { QuoteFormValues } from '@/components/admin/quote-form-schema';
+import React, { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
@@ -18,7 +19,7 @@ import { calculateQuoteTotal } from '@/lib/quote-utils';
 interface Draft {
   id: string;
   title: string;
-  data: any; // Changed to any to handle string or object
+  data: QuoteFormValues | string; // Form values as stored object, or legacy JSON string
   updated_at: string;
 }
 
@@ -34,16 +35,16 @@ interface CombinedQuoteItem {
   slug?: string;
 }
 
+const calculateDraftTotal = (draft: Draft): number => {
+  const draftData = typeof draft.data === 'string' ? JSON.parse(draft.data) : draft.data;
+  return calculateQuoteTotal(draftData);
+};
+
 const AdminQuotesPage: React.FC = () => {
   const [combinedItems, setCombinedItems] = useState<CombinedQuoteItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const calculateDraftTotal = (draft: Draft): number => {
-    const draftData = typeof draft.data === 'string' ? JSON.parse(draft.data) : draft.data;
-    return calculateQuoteTotal(draftData);
-  };
-
-  const fetchQuotesAndDrafts = async () => {
+  const fetchQuotesAndDrafts = useCallback(async () => {
     setIsLoading(true);
     try {
       const { data: quotesData, error: quotesError } = await supabase
@@ -101,11 +102,11 @@ const AdminQuotesPage: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchQuotesAndDrafts();
-  }, []);
+  }, [fetchQuotesAndDrafts]);
 
   const handleDeleteItem = async (itemId: string, itemType: 'quote' | 'draft') => {
     toast.promise(

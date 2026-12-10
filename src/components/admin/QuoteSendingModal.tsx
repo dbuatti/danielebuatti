@@ -19,6 +19,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import QuoteDisplay from '@/components/admin/QuoteDisplay';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { getErrorMessage } from '@/utils/error';
 
 interface QuoteSendingModalProps {
   isOpen: boolean;
@@ -177,9 +178,9 @@ const QuoteSendingModal: React.FC<QuoteSendingModalProps> = ({
       showSuccess('Quote sent successfully!', { id: toastId });
       onQuoteSent(quote.slug); // Notify parent component
       onClose();
-    } catch (err: any) {
+    } catch (err) {
       console.error('Error sending quote:', err);
-      showError(`Failed to send quote: ${err.message || 'Unknown error occurred'}`, { id: toastId });
+      showError(`Failed to send quote: ${getErrorMessage(err, 'Unknown error occurred')}`, { id: toastId });
     } finally {
       setIsSending(false);
       dismissToast(toastId);

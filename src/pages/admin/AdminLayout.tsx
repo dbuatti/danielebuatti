@@ -1,6 +1,6 @@
 import React, { Suspense, useState } from 'react';
 import { Link, Navigate, Outlet, useNavigate, useLocation } from 'react-router-dom';
-import { useSession } from '@/components/SessionContextProvider';
+import { useSession } from '@/components/session-context';
 import { Button } from '@/components/ui/button';
 import { LogOut, LayoutDashboard, FileText, Home, Music, MailOpen, Gift, ClipboardList, Users, ShoppingBag, Globe, Menu } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';

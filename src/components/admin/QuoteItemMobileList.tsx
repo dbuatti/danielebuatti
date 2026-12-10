@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { QuoteItem } from '@/types/quote';
+import { QuoteItem, QuoteThemeClasses } from '@/types/quote';
 import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Minus, Plus } from 'lucide-react';
@@ -10,7 +10,7 @@ import { renderQuoteRichText } from '@/lib/rich-text-utils'; // NEW IMPORT
 interface QuoteItemMobileListProps {
   items: QuoteItem[];
   currencySymbol: string;
-  themeClasses: any;
+  themeClasses: QuoteThemeClasses;
   isClientView: boolean;
   isFinalized: boolean;
   isOptionalSection: boolean;

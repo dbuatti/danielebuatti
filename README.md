@@ -19,18 +19,19 @@ npm run build      # production build; writes one static HTML head per public pa
 npm run verify     # lint + build
 ```
 
-## Known issues (tracked, not hidden)
+## Notes
 
-- `npm run typecheck` reports 55 errors, almost all one cluster: react-hook-form
-  `Resolver` / `Control` variance in the admin form components
-  (`ArrangementForm`, `GiftCardForm`, `LeadForm`, `QuoteForm` and the admin quote
-  pages) with zod v4 schemas whose optional fields differ between input and output
-  types. The app builds and runs because Vite transpiles without typechecking.
-  Fixing this properly means giving each form an explicit input/output type pair
-  and testing the admin forms, so it is deliberately not bundled into cosmetic work.
-- ESLint reports warnings only: 56 pre-existing `any` types (downgraded to warn in
-  `eslint.config.js` as a ratchet), 6 `react-refresh/only-export-components`, and
-  3 `react-hooks/exhaustive-deps` on intentional mount-only / watched-field patterns.
+- Typecheck and lint are clean (0 errors, 0 warnings). Keep them that way:
+  `npm run verify` runs typecheck, lint and build.
+- Forms whose zod schema uses `.default()` or `.coerce()` are typed by their
+  input shape (`z.input`) with the submit handler receiving the output shape
+  (`z.infer`). The quote flow is the exception: `QuoteFormValues` (the output
+  type) is shared across the builder, editor, form components and quote
+  utilities, and both builders always supply every field, so the resolver
+  variance is bridged with one cast at each builder's `useForm` call.
+- Thrown values are narrowed with `getErrorMessage` in `src/utils/error.ts`
+  instead of `any` catches. It duck-types the `message` property because
+  Supabase errors are plain objects, not `Error` instances.
 - TypeScript is pinned to 5.9.x. 7.x breaks `typescript-eslint` peer ranges and
   removed `baseUrl` from tsconfig; neither tsconfig uses it any more.
 

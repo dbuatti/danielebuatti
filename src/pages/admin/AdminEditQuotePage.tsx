@@ -4,24 +4,26 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { showError, showSuccess, showLoading, dismissToast } from '@/utils/toast';
-import QuoteForm, { QuoteFormSchema, QuoteFormValues } from '@/components/admin/QuoteForm';
+import QuoteForm from '@/components/admin/QuoteForm';
+import { QuoteFormSchema, type QuoteFormValues } from '@/components/admin/quote-form-schema';
 import { supabase } from '@/integrations/supabase/client';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import QuoteDisplay from '@/components/admin/QuoteDisplay';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Quote, QuoteItem, QuoteVersion } from '@/types/quote';
-import { useForm, FormProvider } from 'react-hook-form';
+import { Quote, QuoteItem, QuoteVersion, QuoteItemInput } from '@/types/quote';
+import { useForm, FormProvider, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { calculateQuoteTotal } from '@/lib/quote-utils';
+import { getErrorMessage } from '@/utils/error';
 
 // Helper to map QuoteVersion back to QuoteFormValues
 const mapVersionToFormValues = (quote: Quote, version: QuoteVersion): QuoteFormValues => {
   return {
     clientName: quote.client_name,
     clientEmail: quote.client_email,
-    invoiceType: quote.invoice_type,
+    invoiceType: quote.invoice_type === 'Invoice' ? 'Invoice' : 'Quote',
     eventTitle: quote.event_title,
     eventDate: quote.event_date,
     eventTime: version.eventTime || '',
@@ -59,7 +61,7 @@ const mapVersionToFormValues = (quote: Quote, version: QuoteVersion): QuoteFormV
 
 const mapFormValuesToVersionData = (values: QuoteFormValues): Omit<QuoteVersion, 'versionId' | 'versionName' | 'created_at' | 'is_active' | 'status' | 'accepted_at' | 'rejected_at' | 'client_selected_add_ons'> => {
     const totalAmount = calculateQuoteTotal(values);
-    const mapItem = (item: any): QuoteItem => ({
+    const mapItem = (item: QuoteItemInput): QuoteItem => ({
       id: item.id || Math.random().toString(36).substring(2, 11),
       name: item.name,
       description: item.description || '',
@@ -103,7 +105,9 @@ const AdminEditQuotePage: React.FC = () => {
   const [activeVersionId, setActiveVersionId] = useState<string | null>(null);
 
   const form = useForm<QuoteFormValues>({
-    resolver: zodResolver(QuoteFormSchema),
+    // Schema has .default() fields (input != output); both builders always
+    // supply every field, so bridge the resolver variance here only.
+    resolver: zodResolver(QuoteFormSchema) as Resolver<QuoteFormValues>,
     mode: 'onChange',
   });
   
@@ -139,8 +143,8 @@ const AdminEditQuotePage: React.FC = () => {
         form.reset(mapVersionToFormValues(fetchedQuote, activeVersion));
         setActiveVersionId(activeVersion.versionId);
       }
-    } catch (error: any) {
-      showError(`Error: ${error.message}`);
+    } catch (error) {
+      showError(`Error: ${getErrorMessage(error)}`);
     } finally {
       setIsLoading(false);
       if (toastId) dismissToast(toastId);
@@ -168,8 +172,8 @@ const AdminEditQuotePage: React.FC = () => {
       if (error) throw error;
       showSuccess('Quote updated!');
       await fetchQuote(false);
-    } catch (error: any) {
-      showError(error.message);
+    } catch (error) {
+      showError(getErrorMessage(error));
     } finally {
       setIsSubmitting(false);
       dismissToast(toastId);

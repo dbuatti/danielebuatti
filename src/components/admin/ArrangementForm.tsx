@@ -1,5 +1,6 @@
+import type { Arrangement } from '@/types/arrangement';
 import React, { useState, useCallback } from 'react';
-import { useForm, useFieldArray } from 'react-hook-form';
+import { useForm, useFieldArray, type Path } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { processPDF } from '@/lib/pdf-utils';
 import { toast } from 'sonner';
 import { cn, createSlug } from '@/lib/utils';
+import { getErrorMessage } from '@/utils/error';
 
 const variantSchema = z.object({
   key: z.string().min(1, 'Key name is required'),
@@ -41,10 +43,12 @@ const arrangementSchema = z.object({
 });
 
 type ArrangementFormValues = z.infer<typeof arrangementSchema>;
+// is_purchasable/status/key_variants have .default(), so input != output.
+type ArrangementFormInput = z.input<typeof arrangementSchema>;
 
 interface ArrangementFormProps {
-  initialData?: any;
-  onSuccess: (shouldClose?: boolean, updatedArrangement?: any) => void;
+  initialData?: Arrangement;
+  onSuccess: (shouldClose?: boolean, updatedArrangement?: Arrangement) => void;
 }
 
 export const ArrangementForm: React.FC<ArrangementFormProps> = ({ initialData, onSuccess }) => {
@@ -63,7 +67,7 @@ export const ArrangementForm: React.FC<ArrangementFormProps> = ({ initialData, o
       : null
   );
 
-  const form = useForm<ArrangementFormValues>({
+  const form = useForm<ArrangementFormInput, unknown, ArrangementFormValues>({
     resolver: zodResolver(arrangementSchema),
     defaultValues: initialData ? {
       title: initialData.title || '',
@@ -82,7 +86,7 @@ export const ArrangementForm: React.FC<ArrangementFormProps> = ({ initialData, o
       is_purchasable: !!initialData.is_purchasable,
       status: initialData.status || 'published',
       secondary_file_name: initialData.secondary_file_name || '',
-      key_variants: initialData.key_variants || [],
+      key_variants: (initialData.key_variants || []).map(v => ({ key: v.key, file_path: v.file_path ?? '', file_name: v.file_name ?? undefined })),
     } : {
       title: '',
       slug: '',
@@ -186,14 +190,14 @@ export const ArrangementForm: React.FC<ArrangementFormProps> = ({ initialData, o
 
       Object.keys(data).forEach((key) => {
         if (key in arrangementSchema.shape && data[key]) {
-          form.setValue(key as any, data[key]);
+          form.setValue(key as Path<ArrangementFormInput>, data[key]);
         }
       });
       
       toast.success('Metadata and description extracted using AI!');
-    } catch (error: any) {
+    } catch (error) {
       console.error('Analysis error:', error);
-      toast.error('Failed to analyze PDF: ' + error.message);
+      toast.error('Failed to analyze PDF: ' + getErrorMessage(error));
     } finally {
       setIsAnalyzing(false);
     }
@@ -240,7 +244,7 @@ export const ArrangementForm: React.FC<ArrangementFormProps> = ({ initialData, o
         previewPath = previewData.path;
       }
 
-      const updatedVariants = [...values.key_variants];
+      const updatedVariants = [...(values.key_variants ?? [])];
       for (let i = 0; i < updatedVariants.length; i++) {
         const file = variantFiles[i];
         if (file) {
@@ -273,9 +277,9 @@ export const ArrangementForm: React.FC<ArrangementFormProps> = ({ initialData, o
 
       toast.success(shouldClose ? 'Arrangement saved!' : 'Progress saved!', { id: toastId });
       onSuccess(shouldClose, result.data);
-    } catch (error: any) {
+    } catch (error) {
       console.error('Submit error:', error);
-      toast.error('Error saving arrangement: ' + (error.message || 'Unknown error'), { id: toastId });
+      toast.error('Error saving arrangement: ' + (getErrorMessage(error, 'Unknown error')), { id: toastId });
     } finally {
       setIsSubmitting(false);
     }

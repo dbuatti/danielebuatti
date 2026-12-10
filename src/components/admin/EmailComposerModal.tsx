@@ -33,6 +33,7 @@ import { Loader2, Send } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { showError, showSuccess, showLoading, dismissToast } from '@/utils/toast';
 import { format } from 'date-fns'; // Import format for date placeholders
+import { getErrorMessage } from '@/utils/error';
 
 const formSchema = z.object({
   recipientEmail: z.string().email({ message: 'A valid recipient email is required.' }),
@@ -56,7 +57,7 @@ interface EmailComposerModalProps {
   initialRecipientEmail: string;
   initialSubject?: string;
   initialBody?: string;
-  dynamicDetails?: Record<string, any>; // Generic prop for any dynamic data
+  dynamicDetails?: object; // Any plain object whose entries fill {{placeholders}}
 }
 
 const EmailComposerModal: React.FC<EmailComposerModalProps> = ({
@@ -82,14 +83,13 @@ const EmailComposerModal: React.FC<EmailComposerModalProps> = ({
   });
 
   // Function to replace placeholders
-  const replacePlaceholders = (text: string, details?: Record<string, any>) => {
+  const replacePlaceholders = (text: string, details?: object) => {
     if (!details) return text;
 
     let newText = text;
-    for (const key in details) {
-      if (Object.prototype.hasOwnProperty.call(details, key)) {
+    for (const [key, rawValue] of Object.entries(details)) {
         const placeholder = `{{${key}}}`;
-        let value = details[key];
+        let value: unknown = rawValue;
 
         // Special handling for dates if they look like ISO strings
         if (key.includes('date') && typeof value === 'string' && !isNaN(new Date(value).getTime())) {
@@ -100,8 +100,7 @@ const EmailComposerModal: React.FC<EmailComposerModalProps> = ({
           value = JSON.stringify(value); // Stringify objects
         }
 
-        newText = newText.replace(new RegExp(placeholder, 'g'), value || '');
-      }
+        newText = newText.replace(new RegExp(placeholder, 'g'), String(value ?? ''));
     }
     return newText;
   };
@@ -173,9 +172,9 @@ const EmailComposerModal: React.FC<EmailComposerModalProps> = ({
 
       showSuccess('Email sent successfully!', { id: toastId });
       onClose(); // Close modal on success
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error sending email:', error);
-      showError(`Failed to send email: ${error.message}`, { id: toastId });
+      showError(`Failed to send email: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       setIsSending(false);
       dismissToast(toastId);

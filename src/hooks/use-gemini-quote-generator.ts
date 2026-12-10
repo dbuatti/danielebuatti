@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { showError } from '@/utils/toast';
 import { ExtractedQuoteContent } from '@/types/ai';
+import { getErrorMessage } from '@/utils/error';
 
 interface UseGeminiQuoteGeneratorResult {
   extractedContent: ExtractedQuoteContent | null;
@@ -32,9 +33,9 @@ export const useGeminiQuoteGenerator = (): UseGeminiQuoteGeneratorResult => {
       const content = data as ExtractedQuoteContent;
       setExtractedContent(content);
 
-    } catch (err: any) {
+    } catch (err) {
       console.error('Gemini extraction error:', err);
-      const errorMessage = err.message || 'Failed to extract quote content using AI.';
+      const errorMessage = getErrorMessage(err, 'Failed to extract quote content using AI.');
       setError(errorMessage);
       showError(errorMessage);
     } finally {

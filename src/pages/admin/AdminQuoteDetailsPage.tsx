@@ -19,6 +19,7 @@ import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 import QuoteSendingModal from '@/components/admin/QuoteSendingModal';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { getErrorMessage } from '@/utils/error';
 
 // Extend Quote interface locally to include the new status field
 interface QuoteWithStatus extends Quote {
@@ -71,9 +72,9 @@ const AdminQuoteDetailsPage: React.FC = () => {
 
       setQuote(fetchedQuote);
       if (showToast) showSuccess('Quote loaded.', { id: toastId });
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error fetching quote:', error);
-      showError(`Failed to load quote: ${error.message || 'Unknown error occurred'}`, { id: toastId });
+      showError(`Failed to load quote: ${getErrorMessage(error, 'Unknown error occurred')}`, { id: toastId });
       setQuote(null);
     } finally {
       setIsLoading(false);
@@ -106,9 +107,9 @@ const AdminQuoteDetailsPage: React.FC = () => {
       showSuccess(data.message || 'Quote data successfully migrated!', { id: toastId });
       await fetchQuote(false);
 
-    } catch (error: any) {
+    } catch (error) {
       console.error('Migration Error:', error);
-      showError(`Failed to migrate data: ${error.message || 'Unknown error occurred'}`, { id: toastId });
+      showError(`Failed to migrate data: ${getErrorMessage(error, 'Unknown error occurred')}`, { id: toastId });
     } finally {
       setIsMigrating(false);
       dismissToast(toastId);
@@ -135,9 +136,9 @@ const AdminQuoteDetailsPage: React.FC = () => {
 
       showSuccess('Quote deleted successfully!', { id: toastId });
       navigate('/admin/quotes');
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error deleting quote:', error);
-      showError(`Failed to delete quote: ${error.message || 'Unknown error occurred'}`, { id: toastId });
+      showError(`Failed to delete quote: ${getErrorMessage(error, 'Unknown error occurred')}`, { id: toastId });
     } finally {
       setIsDeleting(false);
       dismissToast(toastId);
@@ -188,9 +189,9 @@ const AdminQuoteDetailsPage: React.FC = () => {
 
       showSuccess('Active version status reset to Created!', { id: toastId });
       await fetchQuote(false);
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error resetting quote status:', error);
-      showError(`Failed to reset quote status: ${error.message || 'Unknown error occurred'}`, { id: toastId });
+      showError(`Failed to reset quote status: ${getErrorMessage(error, 'Unknown error occurred')}`, { id: toastId });
     } finally {
       setIsResetting(false);
       dismissToast(toastId);
@@ -240,9 +241,9 @@ const AdminQuoteDetailsPage: React.FC = () => {
       showSuccess(`Version ${versionId} successfully set as active!`, { id: toastId });
       await fetchQuote(false);
 
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error activating version:', error);
-      showError(`Failed to activate version: ${error.message || 'Unknown error occurred'}`, { id: toastId });
+      showError(`Failed to activate version: ${getErrorMessage(error, 'Unknown error occurred')}`, { id: toastId });
     } finally {
       setIsActivating(false);
       dismissToast(toastId);

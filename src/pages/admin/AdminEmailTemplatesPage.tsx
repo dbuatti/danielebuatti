@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import EmailTemplateForm, { EmailTemplateFormValues } from '@/components/admin/EmailTemplateForm';
 import { toast } from 'sonner'; // For promise-based toast
+import { getErrorMessage } from '@/utils/error';
 
 interface EmailTemplate {
   id: string;
@@ -76,9 +77,9 @@ const AdminEmailTemplatesPage: React.FC = () => {
       await fetchTemplates(); // Refresh list
       setIsDialogOpen(false);
       setEditingTemplate(null);
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error saving template:', error);
-      showError(`Failed to save template: ${error.message}`, { id: toastId });
+      showError(`Failed to save template: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       setIsSubmitting(false);
       dismissToast(toastId);

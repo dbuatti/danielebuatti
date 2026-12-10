@@ -1,4 +1,4 @@
-import { QuoteFormValues } from '@/components/admin/QuoteForm';
+import type { QuoteFormValues } from '@/components/admin/quote-form-schema';
 import { QuoteItem } from '@/types/quote'; // Import QuoteItem
 
 /**

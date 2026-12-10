@@ -9,8 +9,11 @@ import { Button } from '@/components/ui/button';
 import { Trash2 } from 'lucide-react';
 import PillToggle from './PillToggle';
 import RichTextPreview from './RichTextPreview';
-import { QuoteFormValues } from './QuoteForm';
+import type { QuoteFormValues } from './quote-form-schema';
 import { cn } from '@/lib/utils';
+
+// Field paths valid for either quote item list, at any index.
+type ItemPath<F extends string> = `compulsoryItems.${number}.${F}` | `addOns.${number}.${F}`;
 
 interface QuoteItemFormProps {
   index: number;
@@ -33,7 +36,7 @@ const QuoteItemForm: React.FC<QuoteItemFormProps> = ({ index, type, onRemove, is
         {/* Item Name */}
         <FormField
           control={control}
-          name={`${baseName}.name` as any}
+          name={`${baseName}.name` as ItemPath<'name'>}
           render={({ field: itemField }) => (
             <FormItem>
               <FormLabel>Item Name *</FormLabel>
@@ -48,7 +51,7 @@ const QuoteItemForm: React.FC<QuoteItemFormProps> = ({ index, type, onRemove, is
         {/* Detailed Description */}
         <FormField
           control={control}
-          name={`${baseName}.description` as any}
+          name={`${baseName}.description` as ItemPath<'description'>}
           render={({ field: itemField }) => (
             <FormItem className="md:col-span-2">
               <FormLabel>Detailed Description (Optional)</FormLabel>
@@ -68,7 +71,7 @@ const QuoteItemForm: React.FC<QuoteItemFormProps> = ({ index, type, onRemove, is
         {/* Schedule / Dates */}
         <FormField
           control={control}
-          name={`${baseName}.scheduleDates` as any}
+          name={`${baseName}.scheduleDates` as ItemPath<'scheduleDates'>}
           render={({ field: itemField }) => (
             <FormItem>
               <FormLabel>Schedule / Dates</FormLabel>
@@ -85,7 +88,7 @@ const QuoteItemForm: React.FC<QuoteItemFormProps> = ({ index, type, onRemove, is
           {/* Rate (Price) */}
           <FormField
             control={control}
-            name={`${baseName}.price` as any}
+            name={`${baseName}.price` as ItemPath<'price'>}
             render={({ field: itemField }) => (
               <FormItem>
                 <FormLabel>Rate (per unit) *</FormLabel>
@@ -106,7 +109,7 @@ const QuoteItemForm: React.FC<QuoteItemFormProps> = ({ index, type, onRemove, is
           {/* Quantity */}
           <FormField
             control={control}
-            name={`${baseName}.quantity` as any}
+            name={`${baseName}.quantity` as ItemPath<'quantity'>}
             render={({ field: itemField }) => (
               <FormItem>
                 <FormLabel>{isCompulsory ? 'Quantity *' : 'Quantity (Default)'}</FormLabel>
@@ -137,7 +140,7 @@ const QuoteItemForm: React.FC<QuoteItemFormProps> = ({ index, type, onRemove, is
         <div className="flex items-center gap-4 w-full md:w-auto">
             <FormField
                 control={control}
-                name={`${baseName}.maxQuantity` as any}
+                name={`${baseName}.maxQuantity` as ItemPath<'maxQuantity'>}
                 render={({ field: itemField }) => (
                     <FormItem className="flex items-center gap-2 space-y-0">
                         <FormLabel className="text-xs font-bold uppercase tracking-widest text-brand-dark/60 dark:text-brand-light/60">Max Qty:</FormLabel>
@@ -170,7 +173,7 @@ const QuoteItemForm: React.FC<QuoteItemFormProps> = ({ index, type, onRemove, is
       {/* Live Preview for Description */}
       <div className="md:col-span-5">
         <FormLabel className="text-sm font-normal text-brand-dark/70 dark:text-brand-light/70">Description Preview:</FormLabel>
-        <RichTextPreview text={(watch(`${baseName}.description` as any) as string) || ''} />
+        <RichTextPreview text={(watch(`${baseName}.description` as ItemPath<'description'>) as string) || ''} />
       </div>
     </div>
   );

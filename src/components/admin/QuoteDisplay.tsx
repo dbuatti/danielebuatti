@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Quote, QuoteItem } from '@/types/quote';
+import { Quote, QuoteItem, QuoteThemeClasses } from '@/types/quote';
 import { formatCurrency, cn } from '@/lib/utils';
 import {
   Table,
@@ -36,7 +36,7 @@ const formatDate = (dateString: string | undefined, formatStr: string = 'PPP') =
 const AddOnRateCard: React.FC<{
   item: QuoteItem;
   currencySymbol: string;
-  themeClasses: any;
+  themeClasses: QuoteThemeClasses;
   isClientView: boolean;
   isFinalized: boolean;
   onQuantityChange?: (itemId: string, delta: number) => void;

@@ -12,20 +12,7 @@ import { showError, showSuccess } from '@/utils/toast';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
-interface Arrangement {
-  id: string;
-  title: string;
-  composer: string | null;
-  instrumentation: string | null;
-  difficulty: string | null;
-  price: number | null;
-  is_purchasable: boolean;
-  status: 'draft' | 'published';
-  preview_image_path: string | null;
-  pdf_file_path: string | null;
-  secondary_file_path: string | null;
-  secondary_file_name: string | null;
-}
+import type { Arrangement } from '@/types/arrangement';
 
 const AdminStorePage: React.FC = () => {
   const [arrangements, setArrangements] = useState<Arrangement[]>([]);
@@ -69,7 +56,7 @@ const AdminStorePage: React.FC = () => {
     setIsModalOpen(true);
   };
 
-  const handleSuccess = (shouldClose = true, updatedArrangement?: any) => {
+  const handleSuccess = (shouldClose = true, updatedArrangement?: Arrangement) => {
     if (shouldClose) {
       setIsModalOpen(false);
       setEditingArrangement(null);
@@ -100,7 +87,7 @@ const AdminStorePage: React.FC = () => {
                 Fill in the details below. You can save progress as a draft before publishing.
               </div>
             </DialogHeader>
-            <ArrangementForm initialData={editingArrangement} onSuccess={handleSuccess} />
+            <ArrangementForm initialData={editingArrangement ?? undefined} onSuccess={handleSuccess} />
           </DialogContent>
         </Dialog>
       </div>

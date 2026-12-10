@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, ArrowRight, Mail, Download } from 'lucide-react';
-import { useCart } from '@/components/store/CartProvider';
+import { useCart } from '@/components/store/cart-context';
 import { usePageMeta } from "@/hooks/use-page-meta";
 
 const StoreSuccessPage: React.FC = () => {

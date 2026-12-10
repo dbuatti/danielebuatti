@@ -17,6 +17,7 @@ import { Lead } from '@/types/lead';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { cn } from "@/lib/utils";
+import { getErrorMessage } from '@/utils/error';
 
 type SortConfig = {
   key: keyof Lead;
@@ -55,7 +56,7 @@ const AdminLeadsPage: React.FC = () => {
     fetchLeads();
   }, []);
 
-  const handleUpdateLeadField = async (leadId: string, field: keyof Lead, value: any) => {
+  const handleUpdateLeadField = async <K extends keyof Lead>(leadId: string, field: K, value: Lead[K]) => {
     const toastId = showLoading(`Updating ${field}...`);
     try {
       const { error } = await supabase
@@ -67,8 +68,8 @@ const AdminLeadsPage: React.FC = () => {
 
       setLeads(prev => prev.map(l => l.id === leadId ? { ...l, [field]: value } : l));
       showSuccess('Updated successfully!', { id: toastId });
-    } catch (error: any) {
-      showError(`Update failed: ${error.message}`, { id: toastId });
+    } catch (error) {
+      showError(`Update failed: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       dismissToast(toastId);
     }
@@ -133,8 +134,8 @@ const AdminLeadsPage: React.FC = () => {
       showSuccess('Lead created successfully!', { id: toastId });
       setIsCreateModalOpen(false);
       fetchLeads();
-    } catch (error: any) {
-      showError(`Failed to create lead: ${error.message}`, { id: toastId });
+    } catch (error) {
+      showError(`Failed to create lead: ${getErrorMessage(error)}`, { id: toastId });
     } finally {
       setIsSubmitting(false);
       dismissToast(toastId);
@@ -306,7 +307,7 @@ const AdminLeadsPage: React.FC = () => {
                         </Link>
                       </TableCell>
                       <TableCell className="py-6">
-                        <Select value={lead.priority} onValueChange={(val) => handleUpdateLeadField(lead.id, 'priority', val)}>
+                        <Select value={lead.priority} onValueChange={(val) => handleUpdateLeadField(lead.id, 'priority', val as Lead['priority'])}>
                           <SelectTrigger className={cn(
                             "w-[110px] h-8 rounded-full border-none text-xs font-bold uppercase tracking-wider",
                             lead.priority === 'High' ? "bg-red-500 text-white" : lead.priority === 'Medium' ? "bg-yellow-500/20 text-yellow-700" : "bg-gray-100 text-gray-500"
@@ -332,7 +333,7 @@ const AdminLeadsPage: React.FC = () => {
                         </div>
                       </TableCell>
                       <TableCell className="py-6">
-                        <Select value={lead.status} onValueChange={(val) => handleUpdateLeadField(lead.id, 'status', val)}>
+                        <Select value={lead.status} onValueChange={(val) => handleUpdateLeadField(lead.id, 'status', val as Lead['status'])}>
                           <SelectTrigger className={cn(
                             "w-[130px] h-8 rounded-full border-none text-xs font-bold",
                             lead.status === 'Converted' ? "bg-green-500 text-white" : "bg-brand-secondary/20 text-brand-dark/70"
