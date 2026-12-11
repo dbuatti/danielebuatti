@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -60,49 +60,78 @@ function loadCal() {
 
 const CalEmbed: React.FC<CalEmbedProps> = ({ calLink, layout = "month_view", fill = false, className }) => {
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const containerRef = useRef<HTMLDivElement>(null);
   const namespace = calLink.split('/').pop() || "booking";
   const embedId = `cal-inline-${namespace}`;
   const directUrl = `https://cal.com/${calLink}`;
 
   useEffect(() => {
     let active = true;
+    let started = false;
+    let fallback: number | undefined;
     setStatus("loading");
-    loadCal();
-    const Cal = window.Cal!;
 
-    Cal("init", namespace, { origin: "https://app.cal.com" });
-    const api = Cal.ns[namespace];
-    api("inline", {
-      elementOrSelector: `#${embedId}`,
-      config: { layout },
-      calLink,
-    });
-    api("ui", {
-      cssVarsPerTheme: {
-        light: { "cal-brand": "#141A33" },
-        dark: { "cal-brand": "#FAF7F2" },
-      },
-      hideEventTypeDetails: false,
-      layout,
-    });
-    api("on", { action: "linkReady", callback: () => active && setStatus("ready") });
-    api("on", { action: "linkFailed", callback: () => active && setStatus("failed") });
+    // Defer loading Cal.com's embed script until the calendar is near the
+    // viewport (or 3.5s elapse as a safety net). The homepage used to pull
+    // ~1MB of third-party JS on first paint (act 320, 12 Dec 2026).
+    const start = () => {
+      if (started || !active) return;
+      started = true;
+      loadCal();
+      const Cal = window.Cal!;
 
-    const fallback = window.setTimeout(() => {
-      if (active) setStatus((s) => (s === "loading" ? "failed" : s));
-    }, FALLBACK_AFTER_MS);
+      Cal("init", namespace, { origin: "https://app.cal.com" });
+      const api = Cal.ns[namespace];
+      api("inline", {
+        elementOrSelector: `#${embedId}`,
+        config: { layout },
+        calLink,
+      });
+      api("ui", {
+        cssVarsPerTheme: {
+          light: { "cal-brand": "#141A33" },
+          dark: { "cal-brand": "#FAF7F2" },
+        },
+        hideEventTypeDetails: false,
+        layout,
+      });
+      api("on", { action: "linkReady", callback: () => active && setStatus("ready") });
+      api("on", { action: "linkFailed", callback: () => active && setStatus("failed") });
+
+      fallback = window.setTimeout(() => {
+        if (active) setStatus((s) => (s === "loading" ? "failed" : s));
+      }, FALLBACK_AFTER_MS);
+    };
+
+    const el = containerRef.current;
+    let observer: IntersectionObserver | undefined;
+    if (el && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            start();
+            observer?.disconnect();
+          }
+        },
+        { rootMargin: "400px" }
+      );
+      observer.observe(el);
+    }
+    const idleTimer = window.setTimeout(start, 3500);
 
     return () => {
       active = false;
-      window.clearTimeout(fallback);
+      observer?.disconnect();
+      window.clearTimeout(idleTimer);
+      if (fallback) window.clearTimeout(fallback);
       // The target div has no React children, so clearing it is safe.
-      const el = document.getElementById(embedId);
-      if (el) el.innerHTML = '';
+      const target = document.getElementById(embedId);
+      if (target) target.innerHTML = '';
     };
   }, [calLink, layout, namespace, embedId]);
 
   return (
-    <div className={cn("relative w-full", fill ? "h-full overflow-y-auto" : "min-h-[560px]", className)}>
+    <div ref={containerRef} className={cn("relative w-full", fill ? "h-full overflow-y-auto" : "min-h-[560px]", className)}>
       {/* Shown above (never over) the calendar, so a late-loading calendar stays usable. */}
       {status === "failed" && (
         <div className="mb-4 flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card p-5 text-center sm:flex-row sm:gap-4">

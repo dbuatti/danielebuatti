@@ -59,7 +59,7 @@ const JOIN_CARDS: JoinCard[] = [
     href: "https://events.humanitix.com/resonance-choir-dec",
     cta: "Book",
     image: {
-      src: "/events/resonance-choir-dec.png",
+      src: "/events/resonance-choir-dec.webp",
       alt: "Resonance Pop-Up Choir: Somewhere Only We Know artwork",
     },
     placeholder: "from-brand-dark-alt via-brand-dark to-brand-primary/60",
@@ -110,7 +110,7 @@ const JOIN_CARDS: JoinCard[] = [
     href: nextEvening?.bookingUrl ?? "",
     cta: "Book",
     image: {
-      src: "/events/piano-by-heart-19-dec.png",
+      src: "/events/piano-by-heart-19-dec.webp",
       alt: "Piano by Heart artwork",
     },
     placeholder: "from-brand-dark-alt via-brand-dark to-brand-primary/60",
