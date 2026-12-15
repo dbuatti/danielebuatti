@@ -100,12 +100,12 @@ const JOIN_CARDS: JoinCard[] = [
   },
   {
     id: "piano-by-heart",
-    date: "2026-12-19",
+    date: "2027-01-30",
     eyebrow: "Piano by Heart",
     title: "An hour of improvised piano",
     description:
-      "A dim room with soft visuals, then tea to close. A place to rest and restore. December's theme is REST.",
-    when: "Saturday 19 December 2026, 5:00 to 6:30pm",
+      "A dim room with soft visuals, then tea to close. A place to rest and restore.", // TODO add January theme when set
+    when: "Saturday 30 January 2027, 5:00 to 6:30pm",
     where: "Inner HUMM, 144 St Kilda Rd, St Kilda",
     href: nextEvening?.bookingUrl ?? "",
     cta: "Book",
@@ -192,20 +192,20 @@ const LIST_EVENTS: ListEvent[] = [
   },
   {
     id: "pbh-session-2",
-    date: "2026-12-19",
-    day: "19",
+    date: "2027-01-30",
+    day: "30",
     weekday: "Sat",
     time: "5-6:30pm",
-    title: "Piano by Heart, session 2 (theme: REST)",
+    title: "Piano by Heart, next evening",
     detail: "Inner HUMM, 144 St Kilda Rd, St Kilda",
     note: "I run it",
     href: nextEvening?.bookingUrl ?? "",
   },
 ];
 
-// The last day of the December run. From the 20th onward the section becomes
-// the "see you in 2027" note.
-const SEASON_END = "2026-12-19";
+// The last day of the January run. From 31 Jan onward the section becomes
+// the "see you at the next one" note.
+const SEASON_END = "2027-01-30";
 
 function startOfDay(date: Date): number {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
@@ -337,10 +337,10 @@ const WhatsOn: React.FC<{ variant?: "full" | "preview" }> = ({ variant = "full" 
           <div className="mt-12 rounded-2xl border border-border bg-card p-8 md:p-12">
             <p className="eyebrow">See you in 2027</p>
             <h3 className="mt-3 font-serif text-3xl md:text-4xl font-light leading-tight text-brand-dark">
-              That&rsquo;s a wrap for December
+              That&rsquo;s a wrap for now
             </h3>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Thank you for a lovely year of music. The next Piano by Heart is Saturday 30 January, and I would love to
+              Thank you for a lovely evening of music. The next Piano by Heart is on its way, and I would love to
               see you there.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
