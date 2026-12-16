@@ -126,6 +126,10 @@ const JOIN_CARDS: JoinCard[] = [
     where: "Armadale Baptist Church, Auditorium, 88 Kooyong Road, Armadale",
     href: "https://events.humanitix.com/resonance-choir-6-feb-2027",
     cta: "Book",
+    image: {
+      src: "/events/resonance-choir-cloud.webp",
+      alt: "Resonance Pop-Up Choir cloud artwork",
+    },
     placeholder: "from-brand-dark-alt via-brand-dark to-brand-primary/60",
   },
 ];
