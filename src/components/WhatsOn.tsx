@@ -9,11 +9,11 @@ import { nextEvening } from "@/constants/piano-by-heart";
  * "What I'm up to" (homepage #whats-on).
  *
  * Two modes. "full" shows a few big cards for the gatherings you can join,
- * then the December list in date order. "preview" shows only the next few
+ * then the full list in date order. "preview" shows only the next few
  * upcoming events and a link through to the full page. Each event carries an
- * ISO date; anything whose day has passed drops out on its own. Once 19
- * December 2026 is behind us the section becomes a short "see you in 2027"
- * note.
+ * ISO date; anything whose day has passed drops out on its own. Once the last
+ * listed event (6 February 2027) is behind us the section becomes a short
+ * "that's a wrap for now" note.
  *
  * No new dependencies: the date maths is a couple of local helpers.
  */
@@ -115,6 +115,19 @@ const JOIN_CARDS: JoinCard[] = [
     },
     placeholder: "from-brand-dark-alt via-brand-dark to-brand-primary/60",
   },
+  {
+    id: "resonance-feb",
+    date: "2027-02-06",
+    eyebrow: "Resonance Pop-Up Choir",
+    title: "One song. Four parts. One Saturday morning.",
+    description:
+      "Resonance returns for 2027. We learn one song together in four-part harmony, each part taught step by step at the piano, and bring it together as a choir by the end of the morning. The song will be announced soon.",
+    when: "Saturday 6 February 2027, 10am to 1pm",
+    where: "Armadale Baptist Church, Auditorium, 88 Kooyong Road, Armadale",
+    href: "https://events.humanitix.com/resonance-choir-6-feb-2027",
+    cta: "Book",
+    placeholder: "from-brand-dark-alt via-brand-dark to-brand-primary/60",
+  },
 ];
 
 const LIST_EVENTS: ListEvent[] = [
@@ -201,11 +214,22 @@ const LIST_EVENTS: ListEvent[] = [
     note: "I run it",
     href: nextEvening?.bookingUrl ?? "",
   },
+  {
+    id: "resonance-feb-list",
+    date: "2027-02-06",
+    day: "06",
+    weekday: "Sat",
+    time: "10am-1pm",
+    title: "Resonance Pop-Up Choir: February session",
+    detail: "Armadale Baptist Church Auditorium, 88 Kooyong Rd, Armadale",
+    note: "I run it",
+    href: "https://events.humanitix.com/resonance-choir-6-feb-2027",
+  },
 ];
 
-// The last day of the December run. From the 20th onward the section becomes
-// the "see you in 2027" note.
-const SEASON_END = "2026-12-19";
+// The last day of the listed run. From the day after onward the section becomes
+// the "that's a wrap for now" note.
+const SEASON_END = "2027-02-06";
 
 function startOfDay(date: Date): number {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
@@ -227,43 +251,45 @@ const JoinCardView: React.FC<{ card: JoinCard }> = ({ card }) => (
       href={card.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-inset"
+      className="relative flex min-h-[340px] flex-col justify-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-inset lg:min-h-[380px]"
       aria-label={`${card.cta} for ${card.eyebrow}: ${card.title}`}
     >
       {card.image ? (
         <img
           src={card.image.src}
           alt={card.image.alt}
-          className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
           loading="lazy"
           decoding="async"
         />
       ) : (
         <div
-          className={`aspect-[16/9] w-full bg-gradient-to-br ${card.placeholder}`}
+          className={`absolute inset-0 bg-gradient-to-br ${card.placeholder} transition-transform duration-700 ease-out-expo group-hover:scale-105`}
           aria-hidden="true"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 text-white">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" aria-hidden="true" />
+      <div className="relative p-6 md:p-8 text-white">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/80">{card.eyebrow}</p>
         <h3 className="mt-2 font-serif text-2xl md:text-3xl font-light leading-tight">{card.title}</h3>
         <p className="mt-3 text-[15px] leading-relaxed text-white/85">{card.description}</p>
-        <dl className="mt-4 space-y-1 text-[14px] text-white/80">
-          <div className="flex gap-3">
-            <dt className="w-14 shrink-0 text-xs font-medium uppercase tracking-[0.18em] text-white/60">When</dt>
-            <dd>{card.when}</dd>
-          </div>
-          <div className="flex gap-3">
-            <dt className="w-14 shrink-0 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Where</dt>
-            <dd>{card.where}</dd>
-          </div>
-        </dl>
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-4">
+          <dl className="space-y-1 text-[14px] text-white/80">
+            <div className="flex gap-3">
+              <dt className="w-14 shrink-0 text-xs font-medium uppercase tracking-[0.18em] text-white/60">When</dt>
+              <dd>{card.when}</dd>
+            </div>
+            <div className="flex gap-3">
+              <dt className="w-14 shrink-0 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Where</dt>
+              <dd>{card.where}</dd>
+            </div>
+          </dl>
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-colors group-hover:bg-white/25">
+            {card.cta}
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </div>
       </div>
-      <span className="absolute bottom-6 right-6 md:bottom-8 md:right-8 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-colors group-hover:bg-white/25">
-        {card.cta}
-        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-      </span>
     </a>
   </li>
 );
@@ -327,21 +353,21 @@ const WhatsOn: React.FC<{ variant?: "full" | "preview" }> = ({ variant = "full" 
       <div className="container py-20 lg:py-28">
         <div className="max-w-2xl">
           <p className="eyebrow">What I&rsquo;m up to</p>
-          <h2 className="mt-4 text-4xl md:text-5xl font-light leading-[1.08] text-brand-dark">This December</h2>
+          <h2 className="mt-4 text-4xl md:text-5xl font-light leading-[1.08] text-brand-dark">What&rsquo;s on</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Choirs, cabaret, carols and a lot of piano. Here&rsquo;s where you&rsquo;ll find me before the year closes.
+            Choirs, cabaret, carols and a lot of piano. Here&rsquo;s where you&rsquo;ll find me next.
           </p>
         </div>
 
         {afterSeason ? (
           <div className="mt-12 rounded-2xl border border-border bg-card p-8 md:p-12">
-            <p className="eyebrow">See you in 2027</p>
+            <p className="eyebrow">See you soon</p>
             <h3 className="mt-3 font-serif text-3xl md:text-4xl font-light leading-tight text-brand-dark">
-              That&rsquo;s a wrap for December
+              That&rsquo;s a wrap for now
             </h3>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Thank you for a lovely year of music. The next Piano by Heart is Saturday 30 January, and I would love to
-              see you there.
+              Thank you for a lovely season of music. New dates will be announced here soon, and I would love to see
+              you at the next one.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link
@@ -385,7 +411,7 @@ const WhatsOn: React.FC<{ variant?: "full" | "preview" }> = ({ variant = "full" 
                     <ListRow key={event.id} event={event} />
                   ))}
                 </ul>
-                {!isPreview ? (
+                {!isPreview && events.some((event) => event.id === "cosmic-mass-list") ? (
                   <p className="mt-4 text-xs text-muted-foreground">Cosmic Mass poster by Jessie Sanbrook.</p>
                 ) : null}
               </div>
