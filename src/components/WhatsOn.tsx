@@ -100,12 +100,12 @@ const JOIN_CARDS: JoinCard[] = [
   },
   {
     id: "piano-by-heart",
-    date: "2026-12-19",
+    date: "2027-01-30",
     eyebrow: "Piano by Heart",
     title: "An hour of improvised piano",
     description:
-      "A dim room with soft visuals, then tea to close. A place to rest and restore. December's theme is REST.",
-    when: "Saturday 19 December 2026, 5:00 to 6:30pm",
+      "A dim room with soft visuals, then tea to close. A place to rest and restore.", // TODO add January theme when set
+    when: "Saturday 30 January 2027, 5:00 to 6:30pm",
     where: "Inner HUMM, 144 St Kilda Rd, St Kilda",
     href: nextEvening?.bookingUrl ?? "",
     cta: "Book",
@@ -209,11 +209,11 @@ const LIST_EVENTS: ListEvent[] = [
   },
   {
     id: "pbh-session-2",
-    date: "2026-12-19",
-    day: "19",
+    date: "2027-01-30",
+    day: "30",
     weekday: "Sat",
     time: "5-6:30pm",
-    title: "Piano by Heart, session 2 (theme: REST)",
+    title: "Piano by Heart, next evening",
     detail: "Inner HUMM, 144 St Kilda Rd, St Kilda",
     note: "I run it",
     href: nextEvening?.bookingUrl ?? "",
