@@ -32,10 +32,10 @@ export interface PianoByHeartEvening {
   bookingUrl: string;
 }
 
-// PREP BRANCH prep/pbh-30jan-roll (15 Dec 2026): do not merge until the
-// 30 Jan Humanitix event is published (scheduled 20 Dec 9am) and these are
-// confirmed: bookingUrl slug below is a pattern guess, price/places/time
-// carried over from 19 Dec, January theme/artwork still to supply.
+// 30 Jan 2027 evening. Humanitix published 20 Dec 2026 (slug verified
+// live): Sat 30 Jan 2027 5:00-6:30pm AEDT, Inner HUMM, Early Bird $35 /
+// Standard $40, both InStock. Futon count carried from 19 Dec (config
+// does not expose capacity). January theme/artwork: see act 404.
 export const nextEvening: PianoByHeartEvening | null = {
   date: "Saturday 30 January 2027",
   time: "5:00 to 6:30pm (arrive from 4:45pm)",
@@ -54,7 +54,7 @@ export const nextEvening: PianoByHeartEvening | null = {
   },
   priceFrom: 35,
   status: "on-sale",
-  bookingUrl: "https://events.humanitix.com/piano-by-heart-30-jan-2027", // TODO verify slug at publish
+  bookingUrl: "https://events.humanitix.com/piano-by-heart-30-jan-2027",
 };
 
 export const pianoByHeartLinks = {
