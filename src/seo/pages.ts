@@ -66,11 +66,6 @@ export const pageMeta = {
     description: "Live performances, music direction, digital products, and community initiatives.",
     image: "/og/resources.jpg",
   },
-  "/gift-cards": {
-    title: "Gift Cards - Daniele Buatti",
-    description: "Give the gift of transformative coaching sessions or open credit with Daniele Buatti.",
-    image: "/og/gift-cards.jpg",
-  },
   "/gift": {
     title: "Gift Vouchers | Voice, Piano & Kinesiology Lessons | Daniele Buatti",
     description:

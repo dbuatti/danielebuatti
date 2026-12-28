@@ -69,7 +69,6 @@ export const exploreLinks: NavLink[] = [
   { name: "Sheet Music Store", href: "/store" },
   { name: "Projects & Resources", href: "/projects-resources" },
   { name: "Gift Vouchers", href: "/gift" },
-  { name: "Gift Cards", href: "/gift-cards" },
   { name: "About", href: "/about" },
   { name: "Media", href: "/media" },
   { name: "Contact", href: "/contact" },

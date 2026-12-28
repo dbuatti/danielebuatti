@@ -485,8 +485,8 @@ export const IssueVoucherSheet: React.FC<Props> = ({ open, onOpenChange, onIssue
         ) : (
           <div className="flex-1 space-y-4 px-5 py-5">
             <p className="text-sm text-muted-foreground">
-              Prices apply to new vouchers. A scheduled price takes over automatically on its date — the
-              kinesiology rise to $285 on 1 January 2027 is set this way.
+              Prices apply to new vouchers. A scheduled price takes over automatically on its date, so a
+              January rise needs no deploy.
             </p>
 
             {loadingPacks ? (

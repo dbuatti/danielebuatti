@@ -38,6 +38,11 @@
       "permanent": true
     },
     {
+      "source": "/gift-cards",
+      "destination": "/gift",
+      "permanent": true
+    },
+    {
       "source": "/tip",
       "destination": "https://buy.stripe.com/eVq6oI0yI0gq8D0bo18g000",
       "permanent": true

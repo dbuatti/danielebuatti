@@ -243,10 +243,10 @@ const Navbar = () => {
                               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                             </Link>
                             <Link
-                              to="/gift-cards"
+                              to="/gift"
                               className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand-dark transition-colors"
                             >
-                              <Gift className="h-4 w-4" aria-hidden="true" /> Gift cards
+                              <Gift className="h-4 w-4" aria-hidden="true" /> Gift vouchers
                             </Link>
                           </div>
                         </div>
@@ -390,7 +390,7 @@ const MobileMenu = ({ pathname, onClose }: { pathname: string; onClose: () => vo
       </ul>
 
       <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3">
-        {[...navLinks, { name: "Gift Cards", href: "/gift-cards" }].map((link) => (
+        {navLinks.map((link) => (
           <motion.li key={link.href} variants={itemVariants}>
             <Link
               to={link.href}

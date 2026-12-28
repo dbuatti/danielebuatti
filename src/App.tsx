@@ -30,7 +30,6 @@ const VoicePianoBookingPage = lazy(() => import('./pages/VoicePianoBookingPage')
 const DynamicQuotePage = lazy(() => import('./pages/DynamicQuotePage'));
 const QuoteConfirmationPage = lazy(() => import('./pages/QuoteConfirmationPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
-const GiftCardsPage = lazy(() => import('./pages/GiftCardsPage'));
 const GiftVouchersPage = lazy(() => import('./pages/GiftVouchersPage'));
 const GiftVoucherSuccessPage = lazy(() => import('./pages/GiftVoucherSuccessPage'));
 const VoucherPage = lazy(() => import('./pages/VoucherPage'));
@@ -92,7 +91,8 @@ function App() {
               <Route path="quotes/:slug" element={<DynamicQuotePage />} />
               <Route path="live-piano-services/quote-confirmation" element={<QuoteConfirmationPage />} />
               <Route path="contact" element={<ContactPage />} />
-              <Route path="gift-cards" element={<GiftCardsPage />} />
+              {/* Retired page; send old links to the live gift vouchers page. */}
+              <Route path="gift-cards" element={<Navigate to="/gift" replace />} />
               <Route path="gift" element={<GiftVouchersPage />} />
               <Route path="gift/success" element={<GiftVoucherSuccessPage />} />
               <Route path="voucher/:code" element={<VoucherPage />} />
