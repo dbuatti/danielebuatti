@@ -93,10 +93,11 @@ const GiftVouchersPage: React.FC = () => {
   const selected = useMemo(() => packs.find((p) => p.key === packKey) ?? null, [packs, packKey]);
 
   const groups = useMemo(() => {
-    const order = ["piano", "voice", "kinesiology", "credit"];
+    const order = ["piano", "voice", "voice_piano", "kinesiology", "credit"];
     const titles: Record<string, string> = {
       piano: "Piano",
       voice: "Voice",
+      voice_piano: "Voice & piano",
       kinesiology: "Kinesiology",
       credit: "Dollar credit",
     };
