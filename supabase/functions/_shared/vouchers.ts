@@ -99,7 +99,12 @@ export function describeVoucher(v: {
   if (v.sessions_total && v.session_length_minutes) {
     const n = v.sessions_total;
     const count = n === 1 ? 'One' : n === 2 ? 'Two' : n === 3 ? 'Three' : String(n);
-    return `${count} × ${v.session_length_minutes}-minute ${v.label.split('·').pop()?.trim() || 'session'}`;
+    const head = (v.label.split('·')[0] || '').trim().toLowerCase().replace(/&/g, 'and');
+    if (head && head !== v.label.trim().toLowerCase()) {
+      const unit = head === 'piano' || head === 'voice' ? 'lessons' : 'sessions';
+      return `${count} ${v.session_length_minutes}-minute ${head} ${unit}`;
+    }
+    return v.description || v.label;
   }
   if (v.amount_cents) return `${formatMoney(v.amount_cents)} credit`;
   return v.description || v.label;
