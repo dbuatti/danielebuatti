@@ -39,7 +39,7 @@ export const CartDrawer: React.FC = () => {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" aria-label={`Open cart, ${items.length} item${items.length === 1 ? '' : 's'}`} className="relative border-brand-primary text-brand-primary hover:bg-brand-primary/10 bg-card dark:bg-brand-dark rounded-full px-4 min-h-11 min-w-11">
+        <Button variant="outline" aria-label={`Open cart, ${items.length} item${items.length === 1 ? '' : 's'}`} className="relative h-12 min-w-12 rounded-full border-brand-dark/20 bg-card px-4 text-brand-dark hover:border-brand-dark/50 hover:bg-card hover:text-brand-dark">
           <ShoppingCart className="h-5 w-5" aria-hidden="true" />
           <AnimatePresence>
             {items.length > 0 && (
@@ -47,7 +47,7 @@ export const CartDrawer: React.FC = () => {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 exit={{ scale: 0 }}
-                className="absolute -top-2 -right-2 bg-brand-primary text-white text-[10px] font-bold h-5 w-5 rounded-full flex items-center justify-center shadow-sm"
+                className="absolute -top-2 -right-2 bg-brand-primary text-white text-xs font-medium h-5 min-w-5 px-1 rounded-full flex items-center justify-center shadow-sm"
               >
                 {items.length}
                 <motion.span 
@@ -60,35 +60,30 @@ export const CartDrawer: React.FC = () => {
           </AnimatePresence>
         </Button>
       </SheetTrigger>
-      <SheetContent className="w-full sm:max-w-md flex flex-col bg-brand-light dark:bg-brand-dark-alt border-l border-brand-secondary/20">
-        <SheetHeader className="pb-4 border-b border-brand-secondary/10">
-          <SheetTitle className="text-brand-primary flex items-center gap-2 text-2xl">
-            <ShoppingCart className="h-6 w-6" /> Your Cart
+      <SheetContent className="w-full sm:max-w-md flex flex-col border-l border-border bg-brand-light">
+        <SheetHeader className="pb-4 border-b border-border">
+          <SheetTitle className="text-left text-3xl font-light text-brand-dark">
+            Your cart
           </SheetTitle>
         </SheetHeader>
         
         <div className="flex-grow overflow-y-auto py-6 space-y-4">
           {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
-              <div className="h-20 w-20 bg-brand-secondary/10 rounded-full flex items-center justify-center">
-                <ShoppingCart className="h-10 w-10 text-brand-secondary/30" />
-              </div>
-              <p className="text-brand-dark/60 dark:text-brand-light/60">Your cart is empty.</p>
-            </div>
+            <p className="py-10 text-lg text-muted-foreground">Your cart is empty.</p>
           ) : (
             items.map((item) => (
-              <div key={item.id} className="flex items-center justify-between p-4 bg-card dark:bg-brand-dark rounded-xl border border-brand-secondary/20 shadow-sm transition-all hover:shadow-md">
+              <div key={item.id} className="flex items-start justify-between border-b border-border pb-4">
                 <div className="flex-grow">
-                  <h4 className="font-semibold text-brand-dark dark:text-brand-light leading-tight">{item.title}</h4>
-                  <p className="text-xs text-brand-dark/60 dark:text-brand-light/60 mt-0.5">{item.composer}</p>
-                  <p className="text-sm font-bold text-brand-primary mt-2">A${item.price.toFixed(2)}</p>
+                  <h3 className="text-xl font-normal leading-tight text-brand-dark">{item.title}</h3>
+                  <p className="mt-1 text-[15px] text-muted-foreground">{item.composer}</p>
+                  <p className="mt-2 text-brand-dark">A${item.price.toFixed(2)}</p>
                 </div>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => removeFromCart(item.id)}
                   aria-label={`Remove ${item.title} from cart`}
-                  className="text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 ml-4 min-h-11 min-w-11"
+                  className="text-muted-foreground hover:bg-secondary hover:text-brand-dark ml-4 min-h-11 min-w-11"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </Button>
@@ -98,14 +93,14 @@ export const CartDrawer: React.FC = () => {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-brand-secondary/20 pt-6 pb-8 space-y-6">
+          <div className="border-t border-border pt-6 pb-8 space-y-6">
             <div className="flex items-center justify-between w-full px-1">
-              <span className="text-lg font-medium text-brand-dark dark:text-brand-light">Total</span>
-              <span className="text-3xl font-bold text-brand-primary">A${total.toFixed(2)}</span>
+              <span className="text-lg text-muted-foreground">Total</span>
+              <span className="font-serif text-3xl font-light text-brand-dark">A${total.toFixed(2)}</span>
             </div>
             
             {isBelowMinimum && (
-              <div className="flex items-center gap-2 p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-yellow-700 dark:text-yellow-500 text-xs">
+              <div className="flex items-center gap-2 p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-brand-dark text-sm">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>Minimum checkout amount is A$0.50. Please add more items.</span>
               </div>
@@ -113,7 +108,7 @@ export const CartDrawer: React.FC = () => {
 
             <div className="flex flex-col gap-3">
               <Button 
-                className="w-full bg-brand-primary hover:bg-brand-primary/90 text-white h-14 text-lg font-bold shadow-soft shadow-brand-primary/20 rounded-full" 
+                className="w-full bg-brand-primary hover:bg-brand-primary/90 text-white h-14 text-base font-medium shadow-soft rounded-full" 
                 onClick={handleCheckout}
                 disabled={isCheckingOut || isBelowMinimum}
               >
@@ -124,9 +119,9 @@ export const CartDrawer: React.FC = () => {
                 variant="ghost" 
                 size="sm" 
                 onClick={clearCart} 
-                className="text-brand-dark/40 dark:text-brand-light/40 hover:text-red-500 transition-colors w-full"
+                className="h-11 w-full text-muted-foreground hover:bg-secondary hover:text-brand-dark"
               >
-                Clear Cart
+                Clear cart
               </Button>
             </div>
           </div>

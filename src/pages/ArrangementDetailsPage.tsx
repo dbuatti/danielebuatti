@@ -4,12 +4,12 @@ import type { Arrangement } from '@/types/arrangement';
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
-import { Button } from '@/components/ui/button';
-import { Music, ShoppingCart, Clock, User, ArrowLeft, ShieldCheck, Download, Info, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Music, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/components/store/cart-context';
 import { CartDrawer } from '@/components/store/CartDrawer';
 import SeoMetadata from '@/components/SeoMetadata';
-import { Separator } from '@/components/ui/separator';
+import { ArrowLink } from '@/components/editorial';
+import { outlineButton, primaryButton } from '@/lib/button-styles';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -50,7 +50,7 @@ const ArrangementDetailsPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-brand-light dark:bg-brand-dark">
+      <div className="flex min-h-[70vh] items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-primary"></div>
       </div>
     );
@@ -73,6 +73,13 @@ const ArrangementDetailsPage: React.FC = () => {
     { key: arrangement.key, isDefault: true },
     ...(arrangement.key_variants || []).map((v) => ({ key: v.key, isDefault: false }))
   ].filter((k): k is { key: string; isDefault: boolean } => Boolean(k.key));
+
+  const facts = [
+    { label: 'For', value: arrangement.instrumentation },
+    { label: 'Length', value: arrangement.duration },
+    { label: 'Level', value: arrangement.difficulty },
+    { label: 'Format', value: 'PDF' },
+  ].filter((f) => f.value);
 
   const toggleKey = (keyName: string) => {
     setSelectedKeys(prev => 
@@ -143,7 +150,7 @@ const ArrangementDetailsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-brand-light dark:bg-brand-dark">
+    <div>
       <SeoMetadata 
         title={seoTitle}
         description={seoDescription}
@@ -151,190 +158,122 @@ const ArrangementDetailsPage: React.FC = () => {
         url={window.location.href}
       />
       <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
-      <div className="container mx-auto px-4 py-12 max-w-6xl">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-dark/40 dark:text-brand-light/40">
-            <Link to="/" className="hover:text-brand-primary transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/store" className="hover:text-brand-primary transition-colors">Store</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-brand-primary truncate max-w-[200px]">{arrangement.title}</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Button asChild variant="ghost" className="hover:bg-brand-secondary/10 rounded-full">
-              <Link to="/store">
-                <ArrowLeft className="mr-2 h-4 w-4" /> Back to Store
-              </Link>
-            </Button>
-            <CartDrawer />
-          </div>
+      <div className="container pb-24 pt-8 lg:pb-32">
+        <div className="flex items-center justify-between gap-6">
+          <Link to="/store" className="group inline-flex min-h-11 items-center gap-2 font-medium text-brand-dark">
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" /> All sheet music
+          </Link>
+          <CartDrawer />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Left: Preview Image */}
-          <div className="space-y-6">
-            <div className="aspect-[3/4] rounded-2xl overflow-hidden border-4 border-brand-secondary/20 shadow-lifted bg-card dark:bg-brand-dark-alt">
-              {previewUrl ? (
-                <img src={previewUrl} alt={`${arrangement.title} Score Preview`} className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <Music className="h-24 w-24 text-brand-secondary/20" />
-                </div>
-              )}
-            </div>
-            
-            <div className="grid grid-cols-3 gap-4">
-              <div className="p-4 rounded-2xl bg-brand-secondary/5 border border-brand-secondary/10 text-center">
-                <Clock className="h-5 w-5 mx-auto mb-2 text-brand-primary" />
-                <p className="text-[10px] uppercase font-bold opacity-40">Duration</p>
-                <p className="text-sm font-bold">{arrangement.duration || 'N/A'}</p>
-              </div>
-              <div className="p-4 rounded-2xl bg-brand-secondary/5 border border-brand-secondary/10 text-center">
-                <User className="h-5 w-5 mx-auto mb-2 text-brand-primary" />
-                <p className="text-[10px] uppercase font-bold opacity-40">Difficulty</p>
-                <p className="text-sm font-bold">{arrangement.difficulty || 'N/A'}</p>
-              </div>
-              <div className="p-4 rounded-2xl bg-brand-secondary/5 border border-brand-secondary/10 text-center">
-                <Music className="h-5 w-5 mx-auto mb-2 text-brand-primary" />
-                <p className="text-[10px] uppercase font-bold opacity-40">Format</p>
-                <p className="text-sm font-bold">PDF</p>
-              </div>
-            </div>
+        <div className="mt-8 grid items-start gap-12 md:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <div className="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-2xl border border-border bg-card shadow-lifted">
+            {previewUrl ? (
+              <img src={previewUrl} alt={`${arrangement.title} score preview`} className="h-full w-full object-cover object-top" />
+            ) : (
+              <Music className="h-20 w-20 text-brand-dark/15" aria-hidden="true" />
+            )}
           </div>
 
-          {/* Right: Details & Purchase */}
-          <div className="space-y-8">
-            <div className="space-y-2">
-              <h1 className="text-4xl md:text-5xl font-bold text-brand-dark dark:text-brand-light tracking-tight">
-                {arrangement.title}
-              </h1>
-              <p className="text-2xl text-brand-primary font-serif italic">
-                Arrangement by {arrangement.composer || 'Unknown'}
-              </p>
-            </div>
-
+          <div>
+            <h1 className="text-[44px] font-light leading-[1.05] text-brand-dark lg:text-6xl">{arrangement.title}</h1>
+            <p className="mt-3 font-serif text-2xl font-light italic text-brand-primary">
+              {arrangement.composer || 'Unknown'}
+            </p>
             {arrangement.description && (
-              <div className="prose dark:prose-invert max-w-none">
-                <p className="text-lg text-brand-dark/70 dark:text-brand-light/70 leading-relaxed">
-                  {arrangement.description}
-                </p>
-              </div>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{arrangement.description}</p>
             )}
 
-            <Separator className="bg-brand-secondary/20" />
+            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-6 sm:grid-cols-4">
+              {facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="text-sm text-muted-foreground">{label}</dt>
+                  <dd className="mt-1 text-[17px] text-brand-dark">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
-            {/* Key Selection */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm uppercase tracking-[0.2em] font-bold text-brand-dark/40 dark:text-brand-light/40">
-                  Available Keys
-                </h3>
-                {additionalPrice > 0 && (
-                  <span className="text-[10px] bg-brand-primary/10 text-brand-primary px-2 py-1 rounded-full font-bold">
-                    +A${additionalPrice.toFixed(2)} per extra key
-                  </span>
-                )}
-              </div>
-              
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <fieldset className="mt-8">
+              <legend className="text-xl text-brand-dark">Choose your key</legend>
+              {additionalPrice > 0 && (
+                <p className="mt-1 text-[15px] text-muted-foreground">Extra keys are A${additionalPrice.toFixed(2)} each.</p>
+              )}
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {allAvailableKeys.map((k) => (
-                  <div 
-                    key={k.key} 
+                  <label
+                    key={k.key}
                     className={cn(
-                      "flex items-center justify-between p-4 rounded-2xl border-2 transition-all cursor-pointer",
-                      selectedKeys.includes(k.key) 
-                        ? "border-brand-primary bg-brand-primary/5 shadow-soft" 
-                        : "border-brand-secondary/20 hover:border-brand-primary/30"
+                      "flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors",
+                      selectedKeys.includes(k.key)
+                        ? "border-brand-primary bg-brand-primary/5"
+                        : "border-border bg-card hover:border-brand-dark/40"
                     )}
-                    onClick={() => toggleKey(k.key)}
                   >
-                    <div className="flex items-center gap-3">
-                      <Checkbox checked={selectedKeys.includes(k.key)} className="data-[state=checked]:bg-brand-primary" />
-                      <span className="font-bold text-sm">{k.key}</span>
-                    </div>
-                    {k.isDefault && <span className="text-[8px] uppercase font-black opacity-30">Orig</span>}
-                  </div>
+                    <Checkbox
+                      checked={selectedKeys.includes(k.key)}
+                      onCheckedChange={() => toggleKey(k.key)}
+                      className="data-[state=checked]:bg-brand-primary"
+                    />
+                    <span className="text-brand-dark">
+                      {k.key}
+                      {k.isDefault && <span className="block text-sm text-muted-foreground">Original</span>}
+                    </span>
+                  </label>
                 ))}
               </div>
-            </div>
+            </fieldset>
 
-            <div className="p-8 rounded-2xl bg-brand-secondary/10 dark:bg-brand-dark-alt border border-brand-secondary/20 space-y-6">
-              <div className="flex items-baseline justify-between">
-                <span className="text-sm font-bold uppercase tracking-widest opacity-40">Total Investment</span>
-                <div className="text-right">
-                  <p className="text-4xl font-bold text-brand-primary">A${currentPrice.toFixed(2)}</p>
-                  {selectedKeys.length > 1 && (
-                    <p className="text-[10px] font-bold opacity-40 mt-1">{selectedKeys.length} Keys Selected</p>
-                  )}
-                </div>
+            <div className="mt-8 rounded-2xl bg-secondary/60 p-6 sm:p-8">
+              <div className="flex items-baseline justify-between gap-4" aria-live="polite">
+                <span className="text-muted-foreground">
+                  Total{selectedKeys.length > 1 && ` for ${selectedKeys.length} keys`}
+                </span>
+                <span className="font-serif text-4xl font-light text-brand-dark">A${currentPrice.toFixed(2)}</span>
               </div>
 
               {arrangement.is_purchasable ? (
-                <Button 
-                  size="lg" 
-                  className="w-full h-16 rounded-full bg-brand-primary hover:bg-brand-primary/90 text-white text-xl font-bold shadow-lifted shadow-brand-primary/20 transition-all hover:scale-[1.02]"
+                <button
+                  type="button"
+                  className={cn(primaryButton, "mt-6 w-full disabled:pointer-events-none disabled:opacity-50")}
                   onClick={handleAddToCart}
                   disabled={selectedKeys.length === 0}
                 >
-                  <ShoppingCart className="mr-2 h-6 w-6" />
-                  {isInCart ? 'Add Another Set' : 'Add to Cart'}
-                </Button>
+                  <ShoppingCart className="h-5 w-5" aria-hidden="true" />
+                  {isInCart ? 'Add another set' : 'Add to cart'}
+                </button>
               ) : (
-                <Button size="lg" variant="outline" className="w-full h-16 rounded-full border-brand-primary text-brand-primary" asChild>
-                  <Link to={`/contact?subject=Inquiry: ${encodeURIComponent(arrangement.title)}`}>
-                    Inquire for Purchase
-                  </Link>
-                </Button>
+                <Link
+                  to={`/contact?subject=Inquiry: ${encodeURIComponent(arrangement.title)}`}
+                  className={cn(outlineButton, "mt-6 w-full")}
+                >
+                  Ask about this score
+                </Link>
               )}
 
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest opacity-60">
-                  <ShieldCheck className="h-4 w-4 text-green-500" /> Secure Checkout
-                </div>
-                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest opacity-60">
-                  <Download className="h-4 w-4 text-blue-500" /> Instant Download
-                </div>
-              </div>
-
-              <p className="text-xs text-brand-dark/60 dark:text-brand-light/60">
-                Digital downloads can't be returned. If your file is faulty or not as described,{' '}
-                <Link to="/contact" className="underline hover:text-brand-primary">get in touch</Link>{' '}
+              <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
+                You pay through Stripe, and the PDF comes to you by email straight away. Digital downloads can't be returned. If your file is faulty or not as described,{' '}
+                <Link to="/contact" className="text-brand-primary underline underline-offset-4">get in touch</Link>{' '}
                 and I'll make it right.
               </p>
             </div>
 
             {arrangement.lyrics && (
-              <div className="p-6 rounded-2xl bg-brand-secondary/5 border border-brand-secondary/10 italic text-brand-dark/60 dark:text-brand-light/60">
-                <p className="text-[10px] uppercase font-bold not-italic mb-3 opacity-40 tracking-widest">Lyrics Snippet</p>
-                "{arrangement.lyrics}"
-              </div>
+              <figure className="mt-8 border-t border-border pt-6">
+                <figcaption className="text-sm text-muted-foreground">From the lyrics</figcaption>
+                <blockquote className="mt-2 whitespace-pre-line font-serif text-xl font-light italic leading-snug text-brand-dark">
+                  "{arrangement.lyrics}"
+                </blockquote>
+              </figure>
             )}
           </div>
         </div>
 
-        {/* Trust Section */}
-        <section className="mt-24 grid md:grid-cols-3 gap-8 border-t border-brand-secondary/20 pt-16">
-          <div className="space-y-3">
-            <div className="w-10 h-10 bg-brand-primary/10 rounded-full flex items-center justify-center text-brand-primary">
-              <Download className="h-5 w-5" />
-            </div>
-            <h4 className="font-bold">Instant Delivery</h4>
-            <p className="text-sm text-brand-dark/60 dark:text-brand-light/60">Receive your PDF scores immediately via email after a successful checkout.</p>
-          </div>
-          <div className="space-y-3">
-            <div className="w-10 h-10 bg-brand-primary/10 rounded-full flex items-center justify-center text-brand-primary">
-              <Music className="h-5 w-5" />
-            </div>
-            <h4 className="font-bold">Professional Quality</h4>
-            <p className="text-sm text-brand-dark/60 dark:text-brand-light/60">Arrangements used in professional musical theatre and cabaret settings.</p>
-          </div>
-          <div className="space-y-3">
-            <div className="w-10 h-10 bg-brand-primary/10 rounded-full flex items-center justify-center text-brand-primary">
-              <Info className="h-5 w-5" />
-            </div>
-            <h4 className="font-bold">Custom Requests</h4>
-            <p className="text-sm text-brand-dark/60 dark:text-brand-light/60">Need a specific key or instrumentation? Contact Daniele for custom transpositions.</p>
-          </div>
+        <section className="mt-20 border-t border-border pt-12 lg:mt-28">
+          <h2 className="text-3xl font-light text-brand-dark">Need a different key or instruments?</h2>
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
+            Get in touch and tell me the key or instruments you need.
+          </p>
+          <ArrowLink to="/contact" className="mt-6">Ask about a custom version</ArrowLink>
         </section>
       </div>
     </div>

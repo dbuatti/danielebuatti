@@ -1,19 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { CartContext, type CartItem } from './cart-context';
 
-export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [items, setItems] = useState<CartItem[]>([]);
+// Read once, before the first render. Loading it in an effect would run after the
+// order-complete page has cleared the cart, and bring the bought items back.
+const loadSavedCart = (): CartItem[] => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('cart') ?? '[]');
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) {
+    console.error('Failed to read cart from localStorage', e);
+    return [];
+  }
+};
 
-  useEffect(() => {
-    const savedCart = localStorage.getItem('cart');
-    if (savedCart) {
-      try {
-        setItems(JSON.parse(savedCart));
-      } catch (e) {
-        console.error('Failed to parse cart from localStorage', e);
-      }
-    }
-  }, []);
+export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [items, setItems] = useState<CartItem[]>(loadSavedCart);
 
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(items));
@@ -37,7 +38,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setItems(items.filter(i => i.id !== id));
   };
 
-  const clearCart = () => setItems([]);
+  const clearCart = useCallback(() => setItems([]), []);
 
   const total = items.reduce((sum, item) => sum + item.price, 0);
 

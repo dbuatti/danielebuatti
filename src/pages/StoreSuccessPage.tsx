@@ -2,8 +2,8 @@
 
 import React, { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Button } from "@/components/ui/button";
-import { CheckCircle2, ArrowRight, Mail, Download } from 'lucide-react';
+import { ArrowLink, PageHeader } from "@/components/editorial";
+import { primaryButton } from "@/lib/button-styles";
 import { useCart } from '@/components/store/cart-context';
 import { usePageMeta } from "@/hooks/use-page-meta";
 
@@ -24,61 +24,21 @@ const StoreSuccessPage: React.FC = () => {
   }, [clearCart]);
 
   return (
-    <div className="min-h-screen bg-brand-light dark:bg-brand-dark text-brand-dark dark:text-brand-light flex flex-col">
-      <div className="flex-grow flex items-center justify-center px-4 py-16">
-        <div className="max-w-3xl w-full mx-auto text-center bg-card dark:bg-brand-dark-alt p-10 md:p-16 rounded-2xl shadow-lifted border border-brand-primary/20 space-y-8">
-          <div className="relative inline-block">
-            <div className="absolute inset-0 bg-brand-primary/20 blur-2xl rounded-full animate-pulse" />
-            <CheckCircle2 className="h-24 w-24 text-brand-primary mx-auto relative z-10" />
-          </div>
-          
-          <div className="space-y-4">
-            <h2 className="text-4xl md:text-5xl font-bold text-brand-primary leading-tight">
-              Your Music is Ready!
-            </h2>
-            <p className="text-xl text-brand-dark/70 dark:text-brand-light/70 max-w-xl mx-auto">
-              Thank you for your purchase. Your professional arrangements have been processed and are on their way to your inbox.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6 pt-4">
-            <div className="p-6 rounded-2xl bg-brand-secondary/10 dark:bg-brand-dark/50 border border-brand-secondary/20 text-left space-y-3">
-              <div className="flex items-center gap-2 text-brand-primary font-bold uppercase tracking-widest text-xs">
-                <Mail className="h-4 w-4" /> Check Your Email
-              </div>
-              <p className="text-sm text-brand-dark/80 dark:text-brand-light/80">
-                We've sent secure download links to your email address. You can access your files at any time.
-              </p>
-            </div>
-            <div className="p-6 rounded-2xl bg-brand-secondary/10 dark:bg-brand-dark/50 border border-brand-secondary/20 text-left space-y-3">
-              <div className="flex items-center gap-2 text-brand-primary font-bold uppercase tracking-widest text-xs">
-                <Download className="h-4 w-4" /> Instant Access
-              </div>
-              <p className="text-sm text-brand-dark/80 dark:text-brand-light/80">
-                If you don't see the email within a few minutes, please check your spam folder or contact support.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">
-            <Button asChild size="lg" className="w-full sm:w-auto bg-brand-primary hover:bg-brand-primary/90 text-white rounded-full px-10 py-7 text-lg shadow-soft transition-all hover:scale-105">
-              <Link to="/store">Continue Shopping</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto border-brand-secondary rounded-full px-10 py-7 text-lg hover:bg-brand-secondary/10">
-              <Link to="/" className="flex items-center gap-2">
-                Back to Home <ArrowRight className="h-5 w-5" />
-              </Link>
-            </Button>
-          </div>
-
-          {sessionId && (
-            <p className="text-[10px] text-brand-dark/30 dark:text-brand-light/30 uppercase tracking-widest">
-              Order Reference: {sessionId.substring(0, 12)}...
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
+    <PageHeader
+      eyebrow="Order complete"
+      title={<>Thank you. <em className="italic text-brand-primary">Your music is on its way.</em></>}
+      lede="I've sent download links to your email address. If they're not there in a few minutes, check your spam folder."
+      actions={
+        <>
+          <Link to="/store" className={primaryButton}>Back to the store</Link>
+          <ArrowLink to="/contact">Something's not right</ArrowLink>
+        </>
+      }
+    >
+      {sessionId && (
+        <p className="mt-10 text-sm text-muted-foreground">Order reference: {sessionId.substring(0, 12)}...</p>
+      )}
+    </PageHeader>
   );
 };
 
