@@ -22,55 +22,55 @@ const pageNav = [
 
 const selfSelectCards = [
   {
-    title: "Prepping something.",
-    body: "Audition, callback, exam, opening night. We choose the cut, work out what you want in the song, and build technique that holds when your heart rate is up. If it's on Friday, we go straight to the song.",
+    title: "Getting ready for something.",
+    body: "Audition, callback, exam, opening night. We choose the cut, mark the breaths, settle the tempo, and work out what the song is about. If it's this Friday, we go straight to the song.",
     links: [
       { label: "Audition Cut Playthrough", to: "/audition-cut-playthrough" },
       { label: "AMEB Accompanying", to: "/ameb-accompanying" },
     ],
   },
   {
-    title: "It's there until someone's watching.",
-    body: "You can sing it at home. Then there's a panel, or you start listening to yourself, and it goes. We work on that directly: where your attention goes, what your body does, and what you're trying to say.",
+    title: "Nervous in front of people.",
+    body: "You can sing it at home, then someone's watching and it all tightens up. We look at what your body does when that happens, and practise coming back to your feet, your breath and the story.",
   },
   {
-    title: "In a show right now.",
-    body: "Track mapping, belt stamina, and keeping the voice going across a run. If something has started gripping, bring it in early.",
+    title: "In a show.",
+    body: "Learning a role, holding a harmony line, and looking after your voice across a run. If something starts to feel tight, come in early.",
   },
   {
-    title: "Singing because you want to.",
-    body: "Coming back after years away, singing in a choir, or starting from scratch. No performance agenda and nothing to catch up on.",
+    title: "Singing for yourself.",
+    body: "Coming back after years away, singing in a choir, or starting from scratch. You don't need a goal or a performance to work towards.",
   },
   {
     title: "Piano.",
-    body: "Absolute beginners, and singers, teachers and music directors who need to play for a room.",
+    body: "Complete beginners, and singers, teachers and music directors who need to play in rehearsals.",
     anchor: { label: "Piano", href: "#piano" },
   },
 ];
 
 const firstLessonSteps = [
-  "We talk about what you've brought and what you want from it.",
-  "We get you standing, breathing and making some easy sound.",
-  "You sing or play something. Half a song is fine.",
-  "You leave with one or two things to work on, and notes by email.",
+  "We talk about what you've brought and what you'd like to work on.",
+  "We warm up with some movement, some breathing and some easy sounds.",
+  "You sing or play something. Part of a song is fine.",
+  "Afterwards I email you notes, with one or two things to practise.",
 ];
 
 const approachCards = [
   {
-    title: "Ground before sound.",
-    body: "We usually start with how you're standing and how breath is arriving. A lot of the vocal problems I see begin with something the body is holding.",
+    title: "Get grounded.",
+    body: "We start with your feet, your knees and your weight, and let the neck and jaw soften. Some days that's a few minutes, some days it's longer.",
   },
   {
-    title: "Say it before you sing it.",
-    body: "When you know what you want from the line, breath and pitch often have less to fight. So we work on the thought as well as the note.",
+    title: "Let the breath come in.",
+    body: "Many of us grab at a breath before we sing. We practise breathing all the way out, then letting the next breath come in low and on its own.",
   },
   {
-    title: "We build the imagery together.",
-    body: "If a picture works for you, it goes in your notes and we use it again. If it doesn't, we drop it.",
+    title: "Notice what you feel.",
+    body: "I'll often ask what you felt. Maybe your jaw got tight, or you held your breath. Once you can notice it yourself, you can work with it at home.",
   },
   {
-    title: "Written notes after your lesson.",
-    body: "What we found, what changed and what to practise, usually emailed the same day. Nobody remembers what I said on a Tuesday.",
+    title: "Take it into the song.",
+    body: "Then we try it in real music. You might move while you sing, call a line out across the room, or decide who you're singing to.",
   },
 ];
 
@@ -81,7 +81,7 @@ const faqItems = [
   },
   {
     q: "What if I'm really nervous?",
-    a: "Tell me, or don't, and we'll start small. You don't have to sing a whole song on day one.",
+    a: "That's okay, a lot of people are. We start small, and you don't have to sing a whole song on day one.",
   },
   {
     q: "Can I book a one-off before an audition?",
@@ -202,7 +202,7 @@ const VoicePianoServicesPage: React.FC = () => {
             I train voices <em className="italic text-brand-primary">from the body up.</em>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Voice and piano lessons in Toorak, Melbourne, and online. A lot of singing teaching starts with the sound. I work one level down, on the conditions the sound comes from: how you're standing, how breath arrives, and what you actually want to say when you open your mouth.
+            Voice and piano lessons in Toorak, Melbourne, and online. My focus is embodiment: making sound from a centred, grounded place in your body.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
             <BookButton />
@@ -211,7 +211,7 @@ const VoicePianoServicesPage: React.FC = () => {
             </a>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            No audition, no term commitment. Bring a song, or bring nothing.
+            No audition and no term commitment. You don't need to have a song ready.
           </p>
         </div>
         <div className="relative mx-auto w-full max-w-md lg:mr-5">
@@ -286,7 +286,7 @@ const VoicePianoServicesPage: React.FC = () => {
             ))}
           </ol>
           <p className="mt-14 max-w-2xl font-serif text-2xl font-light italic leading-snug text-brand-dark md:text-3xl">
-            It isn't a test. I'm listening for the one thing that will help most.
+            It's not a test. It's a chance to meet and work out where to start.
           </p>
         </div>
       </section>
@@ -297,8 +297,11 @@ const VoicePianoServicesPage: React.FC = () => {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
             <div>
               <h2 className="text-5xl font-light leading-[1.02] text-brand-light md:text-6xl lg:text-7xl">
-                How the work goes
+                How I teach
               </h2>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-brand-light/75">
+                My teaching has its roots in yoga, Alexander Technique and Feldenkrais. The way I work is grounded in awareness, mindfulness and a lot of self-reflection.
+              </p>
               <div className="mt-10 aspect-[4/3] overflow-hidden rounded-2xl lg:mt-14 lg:aspect-[4/5]">
                 <DynamicImage
                   src="/danielecalmatpiano.jpeg"
@@ -321,7 +324,7 @@ const VoicePianoServicesPage: React.FC = () => {
           </div>
           <div className="mt-14 flex flex-col items-start gap-8 lg:mt-20 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
             <p className="max-w-3xl font-serif text-2xl font-light italic leading-snug text-brand-light md:text-3xl">
-              Things often shift inside a single lesson. They settle over weeks. I'll tell you which one is happening.
+              What we're working towards is a sound that feels connected, clear and embodied.
             </p>
             <div className="shrink-0">
               <BookButton />
@@ -333,10 +336,10 @@ const VoicePianoServicesPage: React.FC = () => {
       {/* Piano and kinesiology */}
       <div className="container grid gap-16 py-20 lg:grid-cols-2 lg:gap-0 lg:py-32">
         <section id="piano" className="scroll-mt-8 lg:pr-16">
-          <h2 className="text-4xl font-light leading-[1.08] text-brand-dark">Piano, for the room you're in.</h2>
+          <h2 className="text-4xl font-light leading-[1.08] text-brand-dark">Piano lessons</h2>
           <div className="mt-6 max-w-xl space-y-5 text-[17px] leading-relaxed text-muted-foreground">
             <p>
-              We work on reading, chords, and how your hands move. You'll learn how a chord is built, so you can find it from any note instead of memorising shapes. We break pieces into small sections, so practice has somewhere to start.
+              We work on reading, chords, and how your hands move. You'll learn how a chord is built, so you can find it from any note. We break pieces into small sections, so you know what to practise.
             </p>
             <p>
               If you're a singer or music director, we work on what you need in rehearsal. If you're new, we start with a few notes and you play something in the first lesson.
@@ -347,9 +350,9 @@ const VoicePianoServicesPage: React.FC = () => {
           id="kinesiology"
           className="scroll-mt-8 border-t border-border pt-16 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0"
         >
-          <h2 className="text-4xl font-light leading-[1.08] text-brand-dark">Why it starts in the body</h2>
+          <h2 className="text-4xl font-light leading-[1.08] text-brand-dark">Kinesiology in lessons</h2>
           <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
-            I'm also a kinesiologist, with a separate practice called Resonance Kinesiology. Some of that thinking comes into lessons in small ways: balance, where your eyes go, how you're holding your neck. I'll tell you what we're trying and why, and you can always say no. If you'd rather just sing, we just sing.
+            I'm also a kinesiologist, with a separate practice called Resonance Kinesiology. Sometimes a little of it helps in a lesson, like working with your balance, where your eyes are looking, or how you're holding your neck. I'll tell you what we're trying and why, and you can always say no. If you'd rather just sing, that's fine too.
           </p>
           <a
             href="https://kinesiology.danielebuatti.com/"
@@ -385,7 +388,7 @@ const VoicePianoServicesPage: React.FC = () => {
               Hi, I'm Daniele. I'm a pianist, vocal coach and music director based in Melbourne. I've spent over 12 years in music theatre, and I work on school and community productions most years.
             </p>
             <p className="mt-6 max-w-2xl font-serif text-2xl font-light leading-snug text-brand-dark">
-              What I care about most is the moment a song stops being an exercise and starts being something you actually mean. It's the part I find most rewarding to work on.
+              I'm interested in what's going on underneath the sound. When the expression is honest and comes from the body, I find the sound follows.
             </p>
           </div>
         </div>
