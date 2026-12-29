@@ -28,7 +28,7 @@ const ProjectCard: React.FC<{
         width={800}
         height={600}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/0" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/10" />
       <div className="relative z-10 flex h-full flex-col justify-end p-7">
         <h3 className="text-2xl font-normal leading-snug text-white">{title}</h3>
         <p className="mt-2 text-[15px] text-white/80">{description}</p>

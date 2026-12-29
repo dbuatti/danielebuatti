@@ -205,7 +205,7 @@ const LandingPageV4: React.FC = () => {
               </Link>
             </li>
           ))}
-          <li className="bg-brand-dark sm:col-span-2 lg:col-span-1">
+          <li className="bg-brand-dark sm:col-span-2 lg:col-span-3">
             <Link to="/contact" className="group flex h-full flex-col justify-between gap-6 p-7 text-brand-light">
               <p className="eyebrow text-[hsl(325_72%_72%)]">Not sure where to start?</p>
               <div>

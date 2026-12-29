@@ -221,12 +221,15 @@ const LivePianoServicesPage: React.FC = () => {
           <CarouselContent className="-ml-4">
             {galleryItems.map((item, index) => (
               <CarouselItem key={index} className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4">
-                <motion.div
+                <motion.button
+                  type="button"
+                  aria-label={`Show gallery item ${index + 1}`}
+                  aria-current={selectedIndex === index}
                   whileHover={{ y: -5 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => api?.scrollTo(index)}
                   className={cn(
-                    "relative cursor-pointer rounded-2xl overflow-hidden transition-all duration-500 h-40 border-2",
+                    "relative block w-full cursor-pointer focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-500 rounded-2xl overflow-hidden transition-all duration-500 h-40 border-2",
                     selectedIndex === index
                       ? "border-yellow-500/60 shadow-lg shadow-yellow-500/10"
                       : "border-transparent opacity-50 hover:opacity-100"
@@ -244,7 +247,7 @@ const LivePianoServicesPage: React.FC = () => {
                   ) : (
                     <img src={item.src} alt={`Gallery ${index + 1}`} className="w-full h-full object-cover" />
                   )}
-                </motion.div>
+                </motion.button>
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -388,18 +391,18 @@ const LivePianoServicesPage: React.FC = () => {
             </p>
             
             <div className="space-y-6 pt-8">
-              <div className="flex items-center gap-4 text-white/80 group cursor-pointer">
+              <a href="tel:+61424174067" className="group flex w-fit items-center gap-4 rounded-full pr-4 text-white/80 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-500">
                 <div className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center group-hover:bg-yellow-500 group-hover:text-black transition-all">
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <span className="font-light">0424 174 067</span>
-              </div>
-              <div className="flex items-center gap-4 text-white/80 group cursor-pointer">
+              </a>
+              <a href="mailto:info@danielebuatti.com" className="group flex w-fit items-center gap-4 rounded-full pr-4 text-white/80 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-500">
                 <div className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center group-hover:bg-yellow-500 group-hover:text-black transition-all">
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <span className="font-light">info@danielebuatti.com</span>
-              </div>
+              </a>
             </div>
           </div>
 
