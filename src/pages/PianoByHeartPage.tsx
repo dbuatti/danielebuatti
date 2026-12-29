@@ -245,7 +245,7 @@ const PianoByHeartPage: React.FC = () => {
               Every note is made up in the moment, played live by Melbourne pianist Daniele Buatti, responding to the
               room and the people in it. No two evenings are the same.
             </p>
-            <p className="font-serif text-xl text-brand-dark/80">December's theme is REST.</p>
+            <p className="font-serif text-xl text-brand-dark/80">January's theme is DREAM.</p>
           </div>
         </div>
       </section>
