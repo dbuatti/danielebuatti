@@ -23,7 +23,7 @@ export const pageMeta = {
   },
   "/voice-piano-services": {
     title: "Singing and Piano Lessons Toorak, Melbourne | Daniele Buatti",
-    description: "Singing and piano lessons in Toorak, Melbourne, and online with vocal coach and music theatre music director Daniele Buatti. Audition coaching, repertoire, and technique that holds up on stage.",
+    description: "Voice and piano lessons in Toorak, Melbourne, and online with vocal coach and music director Daniele Buatti. Auditions, music theatre, beginners and returning singers.",
     image: "/og/lessons.jpg",
   },
   "/book-voice-piano": {
