@@ -6,10 +6,10 @@ import { ArrowLink, CtaBand, PageHeader, SectionIntro } from "@/components/edito
 import { useRouteMeta } from "@/hooks/use-page-meta";
 
 const steps = [
-  { title: "Thought", text: "Becoming aware of mental patterns and habits that hold you back." },
-  { title: "Intention", text: "Clarifying what you want to express and aligning your body with that purpose." },
-  { title: "Breath", text: "Freeing and deepening breath to release tension and support sound." },
-  { title: "Expression", text: "Letting your natural voice and presence emerge without force." },
+  { title: "Thought", text: "Noticing what goes through your head when you sing or speak." },
+  { title: "Intention", text: "Knowing what you want to say, and who you're saying it to." },
+  { title: "Breath", text: "Breathing all the way out, and letting the next breath come in on its own." },
+  { title: "Expression", text: "Making the sound without pushing, so it still feels like you." },
 ];
 
 const gallery = [
@@ -30,7 +30,7 @@ const AboutPage: React.FC = () => {
             Daniele <em className="italic text-brand-primary">Buatti</em>
           </>
         }
-        lede="Pianist, music director, vocal coach, and embodiment practitioner based in Melbourne."
+        lede="I'm a pianist, music director and vocal coach in Melbourne. My teaching is centred on embodiment."
         image={{ src: "/daniele simple.jpeg", alt: "Portrait of Daniele Buatti", position: "center 30%" }}
       />
 
@@ -40,27 +40,25 @@ const AboutPage: React.FC = () => {
           <div>
             <p className="eyebrow">The story so far</p>
             <p className="mt-6 font-serif text-3xl md:text-4xl font-light leading-[1.2] text-brand-dark">
-              “The voice cannot be separated from the body it lives in. The interconnection between the two is
-              everything.”
+              “The voice can't be separated from the body it lives in.”
             </p>
           </div>
           <div className="space-y-6 text-lg leading-relaxed text-brand-dark/80">
             <p>
-              I’ve spent over 12 years working across music theatre and performance as a music director, pianist,
-              arranger, vocal coach, and educator.
+              I've worked in music theatre for over 12 years, as a music director, pianist, arranger, vocal coach and
+              teacher.
             </p>
             <p>
-              Alongside this, I trained in kinesiology and draw from yoga and somatic practices, allowing me to work with
-              performers in a way that integrates body, breath, and voice, not as separate skills, but as a single,
-              responsive system.
+              Over that time I got more and more interested in what's going on underneath the sound. That led me to train
+              in kinesiology, and I now run a separate practice called Resonance Kinesiology.
             </p>
             <p>
-              My work centres on reducing unnecessary tension, increasing awareness, and creating the conditions for
-              authentic expression to emerge naturally, whether on stage, in the studio, or in everyday communication.
+              In lessons, my focus is on making sound from a centred, grounded place, so it feels connected, clear and
+              embodied. When the expression is honest and comes from the body, I find the sound follows.
             </p>
             <p>
-              I’m deeply passionate about posture, breath, and movement, and draw great influence from Feldenkrais,
-              Alexander Technique, and yoga in my teaching.
+              My teaching has its roots in yoga, Alexander Technique and Feldenkrais. The way I work is grounded in
+              awareness, mindfulness and a lot of self-reflection.
             </p>
           </div>
         </div>
@@ -69,8 +67,8 @@ const AboutPage: React.FC = () => {
       {/* Approach */}
       <section className="container py-24 lg:py-32">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionIntro eyebrow="My approach" title="Four connected steps">
-            Everything I teach is built around them.
+          <SectionIntro eyebrow="How I teach" title="Four things we come back to">
+            They look a little different for each person.
           </SectionIntro>
           <ArrowLink to="/coaching" className="shrink-0">
             More about my coaching
@@ -110,7 +108,7 @@ const AboutPage: React.FC = () => {
       <CtaBand
         eyebrow="Say hello"
         title="Get in touch"
-        text="If you’d like to talk about coaching, performance work, or anything else, feel free to reach out."
+        text="If you'd like to talk about lessons, a show, or anything else, send me a message."
         primary={{ label: "Contact me", to: "/contact" }}
         secondary={{ label: "Book a lesson", to: "/voice-piano-services#book" }}
       />

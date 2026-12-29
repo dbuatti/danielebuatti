@@ -33,23 +33,23 @@ const credits = [
 ];
 
 const expertise = [
-  { title: "Voice & Piano", text: "Technique, repertoire, theory, audition prep, and expressive performance." },
-  { title: "Body & Breath", text: "Kinesiology and somatic work to release tension and support natural resonance." },
-  { title: "Presence & Communication", text: "Public speaking, on-camera work, and building calm, authentic presence." },
+  { title: "Voice & Piano", text: "Technique, songs, theory and audition prep." },
+  { title: "Body & Breath", text: "How you stand, how you breathe, and where you hold tension when you sing." },
+  { title: "Presence & Communication", text: "Public speaking, on-camera work, and staying grounded while people are watching." },
 ];
 
 const audiences = [
-  { label: "Singers & Musicians", desc: "Technical skill and expressive freedom" },
-  { label: "Public Speakers", desc: "Confident and impactful communication" },
-  { label: "Film & Streaming", desc: "Nuanced presence on camera" },
-  { label: "Professionals", desc: "Sustainable long-term practice" },
+  { label: "Singers & Musicians", desc: "Beginners through to working performers" },
+  { label: "Public Speakers", desc: "Speeches and presentations" },
+  { label: "Film & Streaming", desc: "Voice and acting for camera" },
+  { label: "Teachers & Directors", desc: "Piano skills for rehearsals" },
 ];
 
 const reasons = [
-  { title: "Holistic expertise", text: "Voice, piano, presence, kinesiology, and mindset." },
-  { title: "Embodiment-based", text: "Build skill without tension or burnout." },
-  { title: "Results-focused", text: "Leave sessions more confident and capable." },
-  { title: "Creative freedom", text: "Technique meets artistry and authentic expression." },
+  { title: "Voice and body together", text: "We work on how you stand and breathe as well as the song." },
+  { title: "Real songs", text: "We try everything in the music you're working on." },
+  { title: "Notes to take home", text: "After a lesson I email you what to practise." },
+  { title: "All levels", text: "I teach complete beginners and working performers." },
 ];
 
 const SectionIntro = ({ eyebrow, title, children, className }: { eyebrow: string; title: React.ReactNode; children?: React.ReactNode; className?: string }) => (
@@ -102,7 +102,7 @@ const LandingPageV4: React.FC = () => {
             Pianist &middot; Vocal Coach &middot; Music Director &middot; Embodiment Practitioner
           </p>
           <p className="mt-5 max-w-xl text-lg md:text-xl leading-relaxed text-muted-foreground">
-            I help singers, performers, and speakers connect body, breath, and voice for authentic and easeful expression.
+            I teach voice and piano, play for shows and events, and help people make sound from a centred, grounded place.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -166,7 +166,7 @@ const LandingPageV4: React.FC = () => {
       {/* 2. EXPERTISE */}
       <section className="border-y border-border bg-card/60">
         <div className="container py-20 lg:py-28">
-          <SectionIntro eyebrow="Voice · Body · Presence" title="My expertise" />
+          <SectionIntro eyebrow="Voice · Body · Presence" title="What I teach" />
           <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-12">
             {expertise.map((item, i) => (
               <li key={item.title} className="border-t border-brand-dark/15 pt-6">
@@ -287,12 +287,12 @@ const LandingPageV4: React.FC = () => {
           height={750}
         />
         <div>
-          <SectionIntro eyebrow="Why work with me" title="My approach" />
+          <SectionIntro eyebrow="Why work with me" title="How I teach" />
           <div className="mt-6 space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <p>I help performers connect body, breath, and voice so they can express themselves with freedom and ease.</p>
+            <p>My focus is embodiment. We get you grounded first, then work towards a sound that feels connected and clear.</p>
             <p>
-              With over 12 years as a music director, pianist, vocal coach, and educator, I combine music theatre expertise with
-              kinesiology and somatic practices.
+              I've spent over 12 years in music theatre as a music director, pianist and vocal coach. My teaching has its
+              roots in yoga, Alexander Technique and Feldenkrais.
             </p>
           </div>
 
@@ -306,7 +306,7 @@ const LandingPageV4: React.FC = () => {
           </dl>
 
           <Link to="/coaching" className="group mt-10 inline-flex items-center gap-2 font-medium text-brand-dark">
-            Read more about my approach
+            Read more about my coaching
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
@@ -344,7 +344,7 @@ const LandingPageV4: React.FC = () => {
               Live Piano <em className="italic text-yellow-500">&amp;</em> Vocals
             </h2>
             <p className="mt-4 max-w-md text-lg font-light leading-relaxed text-white/70">
-              Sophisticated musical curation for private soirées and high-tier events. An intimate black-tie experience available by private enquiry.
+              Live piano and vocals for weddings, galas and private parties. Get in touch for a quote.
             </p>
             <span className="mt-8 inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-yellow-500">
               Enter the gallery <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -367,7 +367,7 @@ const LandingPageV4: React.FC = () => {
               Professional <em className="italic">sheet music</em>
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Piano arrangements and vocal scores, as instant digital downloads for performers and educators.
+              Piano arrangements and vocal scores. The PDFs come to you by email.
             </p>
             <span className="mt-8 inline-flex items-center gap-2 font-medium text-brand-dark group-hover:text-brand-primary transition-colors">
               Browse the store <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

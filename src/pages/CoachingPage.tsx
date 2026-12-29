@@ -11,30 +11,30 @@ import { useRouteMeta } from "@/hooks/use-page-meta";
 const strands = [
   {
     icon: Mic2,
-    title: "Voice & Piano",
+    title: "Voice and piano",
     body: [
-      "Refined, musical work grounded in real-world performance. Vocal technique that prioritises ease and resonance. Piano skills for singers and directors. Repertoire, interpretation, and stylistic clarity. Audition and performance preparation. Sight-reading, theory, and musical literacy.",
+      "Singing technique, choosing songs, and getting ready for auditions and performances. Piano skills for singers and music directors. Sight-reading and theory if you want them.",
     ],
-    line: "Always in service of expression, never mechanics for their own sake.",
-    link: { label: "See lesson details & pricing", to: "/voice-piano-services" },
+    line: "We try everything out in real songs.",
+    link: { label: "See lesson details and prices", to: "/voice-piano-services" },
   },
   {
     icon: Leaf,
-    title: "Body, Breath & Regulation",
+    title: "Body and breath",
     body: [
-      "Where most vocal training stops. This work begins. Using kinesiology, breath work, and somatic practices to address unconscious holding patterns, performance stress, and disconnection between intention and sound.",
-      "I’m deeply passionate about posture, breath, and movement, and draw great influence from Feldenkrais, Alexander Technique, and yoga in my teaching. For me, the voice cannot be separated from the body it lives in. The interconnection between the two is everything.",
+      "We look at how you stand, how you breathe, and where you hold tension, especially when you're nervous. I'll often ask what you felt, so you learn to notice it yourself.",
+      "This has its roots in yoga, Alexander Technique and Feldenkrais. I'm also a trained kinesiologist, and that practice runs separately.",
     ],
     line: "The aim is a voice that responds, not one that’s managed.",
-    link: { label: "Book pure kinesiology sessions", href: "https://kinesiology.danielebuatti.com/" },
+    link: { label: "Book a kinesiology session", href: "https://kinesiology.danielebuatti.com/" },
   },
   {
     icon: Megaphone,
-    title: "Presence & Communication",
+    title: "Speaking and presence",
     body: [
-      "For moments where clarity matters. Public speaking and presentations. On-camera confidence. Acting and text delivery. Leadership presence. Focused on nervous system regulation, clarity of intention, and grounded delivery.",
+      "For speeches, presentations, on-camera work and acting. We practise staying grounded, knowing what you want to say, and saying it clearly while people are watching.",
     ],
-    line: "So you’re felt, not just heard.",
+    line: "The same work, with words instead of songs.",
   },
 ];
 
@@ -47,10 +47,10 @@ const CoachingPage: React.FC = () => {
         eyebrow="One-to-one coaching"
         title={
           <>
-            Voice. Presence. <em className="italic text-brand-primary">Musical authority.</em>
+            Voice, body and <em className="italic text-brand-primary">being heard.</em>
           </>
         }
-        lede="One-to-one work for performers, speakers, and creatives who want to communicate with clarity, depth, and ease, without forcing or over-efforting."
+        lede="One-to-one coaching for singers, actors, speakers and anyone who uses their voice in front of people."
         actions={
           <>
             <Link to="/voice-piano-services#book" className={primaryButton}>
@@ -61,8 +61,7 @@ const CoachingPage: React.FC = () => {
         }
       >
         <p className="mt-8 max-w-xl border-l-2 border-brand-primary/60 pl-5 text-base leading-relaxed text-brand-dark/75">
-          This work integrates voice, piano, body awareness, and somatic intelligence to support sustainable, embodied
-          expression.
+          My focus is embodiment: making sound from a centred, grounded place, so it feels connected and clear.
         </p>
       </PageHeader>
 
@@ -83,8 +82,8 @@ const CoachingPage: React.FC = () => {
 
       {/* The work */}
       <section className="container py-24 lg:py-32">
-        <SectionIntro eyebrow="The work" title="Three strands, one practice">
-          Most sessions draw on all three. We start wherever you are and follow what the voice is asking for.
+        <SectionIntro eyebrow="The work" title="What we work on">
+          Most sessions use a bit of all three. We start with what you need that day.
         </SectionIntro>
 
         <ol className="mt-16 divide-y divide-border border-y border-border">
@@ -128,8 +127,8 @@ const CoachingPage: React.FC = () => {
 
       <CtaBand
         eyebrow="Beyond coaching"
-        title="Additional musical services"
-        text="Alongside coaching, I work professionally as a pianist, music director, and arranger, including live performance, music direction, AMEB accompaniment, custom sheet music, and backing tracks."
+        title="Other things I do"
+        text="I also work as a pianist, music director and arranger. That includes live events, shows, AMEB accompanying, custom sheet music and backing tracks."
         primary={{ label: "Book a session", to: "/voice-piano-services#book" }}
         secondary={{ label: "Explore all services", to: "/projects-resources" }}
       />

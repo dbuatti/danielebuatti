@@ -7,8 +7,8 @@ const KinesiologyBanner: React.FC<{ className?: string }> = ({ className }) => (
     className={className}
     icon={Leaf}
     eyebrow="Resonance Kinesiology"
-    title={<>Somatic support &amp; <em className="italic">nervous system</em> regulation</>}
-    description="Professional kinesiology combined with somatic modalities to help you return to your body's innate intelligence."
+    title={<>Kinesiology for the <em className="italic">nervous system</em></>}
+    description="My separate kinesiology practice in Toorak. One-to-one sessions, booked separately from lessons."
     href="https://kinesiology.danielebuatti.com/"
     cta="Explore kinesiology"
   />

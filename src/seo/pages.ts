@@ -18,7 +18,7 @@ export interface PageMeta {
 export const pageMeta = {
   "/": {
     title: "Daniele Buatti | Pianist, Vocal Coach & Music Director",
-    description: "Professional embodied coaching for singers, performers, and speakers. Unlock your authentic voice through piano, vocal mastery, and somatic awareness.",
+    description: "Daniele Buatti is a Melbourne pianist, vocal coach and music director. Voice and piano lessons, coaching, live piano for events, and sheet music.",
     image: "/og/home.jpg",
   },
   "/voice-piano-services": {
@@ -33,7 +33,7 @@ export const pageMeta = {
   },
   "/coaching": {
     title: "Voice & Performance Coaching Melbourne | Daniele Buatti",
-    description: "One-to-one coaching for performers, speakers and creatives, integrating voice, piano and body awareness for clear, embodied expression. Melbourne and online.",
+    description: "One-to-one voice coaching for singers, actors and speakers, with a focus on breath, body and staying grounded in front of people. Melbourne and online.",
     image: "/og/coaching.jpg",
   },
   "/live-piano-services": {
