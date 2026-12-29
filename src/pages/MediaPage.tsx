@@ -42,6 +42,12 @@ interface Video {
   title: string;
 }
 
+interface EventClip {
+  src: string;
+  poster: string;
+  title: string;
+}
+
 interface Photo {
   src: string;
   alt: string;
@@ -80,7 +86,7 @@ interface Testimonial {
 const mediaData = {
   name: "Daniele Buatti",
   tagline: "Pianist, vocalist and music director · Melbourne",
-  headshot: "/media/headshot.jpg",
+  headshot: "/media/headshot-smile.jpg",
   contact: {
     email: "info@danielebuatti.com",
     phone: "0424 174 067",
@@ -97,15 +103,25 @@ const mediaData = {
     { id: "vW_-D9AhZag", title: "Dangerous Woman (Ariana Grande, jazz arrangement)" },
     { id: "0Oq5SCM_OIE", title: "Bridge Over Troubled Water, with Kala Gare" },
   ] as Video[],
+  // Short self-hosted clips from real events. They play with sound, on click.
+  eventClips: [
+    { src: "/media/clip-gala-dinner.mp4", poster: "/media/clip-gala-dinner-poster.jpg", title: "Gatsby gala dinner, solo grand piano" },
+    { src: "/media/clip-event-launch.mp4", poster: "/media/clip-event-launch-poster.jpg", title: "Event launch, black-tie jazz piano" },
+  ] as EventClip[],
   // `credit` is shown under the photo; press should credit the photographer.
-  // TODO: add credits for photos 2, 4, 5 and 6 if known.
+  // Formal and corporate images come first. Only add photos we have the rights
+  // to: every image here has a public download link.
+  // TODO: add photographer credits where known.
   photos: [
-    { src: "/media/photo-1.jpg", alt: "Daniele Buatti playing grand piano on stage", credit: "Paul Micallef", downloadName: "daniele-buatti-on-stage.jpg" },
-    { src: "/media/photo-2.jpg", alt: "Guests singing around the piano as Daniele plays at a private party", downloadName: "daniele-buatti-private-party.jpg" },
-    { src: "/media/photo-3.jpg", alt: "Daniele Buatti smiling at the keyboard during a live show", credit: "Vudoo Photos", downloadName: "daniele-buatti-live-show.jpg" },
+    { src: "/media/grand-piano-suit.jpg", alt: "Daniele Buatti in a dark suit and tie, smiling at a grand piano", downloadName: "daniele-buatti-grand-piano.jpg" },
+    { src: "/media/black-tie-event-launch.jpg", alt: "Daniele Buatti in black tie at a grand piano with a vocal microphone, city skyline behind", downloadName: "daniele-buatti-black-tie.jpg" },
+    { src: "/media/piano-bar-suit.jpg", alt: "Daniele Buatti in a suit and tie playing piano in a warmly lit bar", downloadName: "daniele-buatti-piano-bar.jpg" },
     { src: "/media/photo-4.jpg", alt: "Daniele Buatti singing at an upright piano in black tie", downloadName: "daniele-buatti-piano-vocals.jpg" },
-    { src: "/media/photo-5.jpg", alt: "Daniele Buatti at the piano with guests at a cabaret evening", downloadName: "daniele-buatti-cabaret-evening.jpg" },
-    { src: "/media/photo-6.jpg", alt: "Daniele Buatti on keys with a live band in rehearsal", downloadName: "daniele-buatti-with-band.jpg" },
+    { src: "/media/white-grand.jpg", alt: "Daniele Buatti playing a white grand piano in a bright event space", downloadName: "daniele-buatti-white-grand.jpg" },
+    { src: "/media/photo-2.jpg", alt: "Guests singing around the piano as Daniele plays at a private party", downloadName: "daniele-buatti-private-party.jpg" },
+    { src: "/media/gala-dinner.jpg", alt: "Daniele Buatti playing a grand piano at a candlelit gala dinner in a heritage ballroom", downloadName: "daniele-buatti-gala-dinner.jpg" },
+    { src: "/media/photo-1.jpg", alt: "Daniele Buatti playing grand piano on stage", credit: "Paul Micallef", downloadName: "daniele-buatti-on-stage.jpg" },
+    { src: "/media/photo-3.jpg", alt: "Daniele Buatti smiling at the keyboard during a live show", credit: "Vudoo Photos", downloadName: "daniele-buatti-live-show.jpg" },
   ] as Photo[],
   // Curated formal set (Google Drive) for weddings, galas and corporate bookers.
   photosArchiveLabel: "Black-tie and cocktail jazz photos",
@@ -114,13 +130,13 @@ const mediaData = {
   bios: {
     short: "Daniele Buatti is a Melbourne pianist, vocalist and music director.",
     medium:
-      "Daniele Buatti is a Melbourne pianist, vocalist and music director with over 12 years in the city's music theatre scene. He performs solo piano and vocals for private events, functions and venues, moving easily between jazz standards, music theatre and contemporary songs reimagined at the piano.",
-    long: "Daniele Buatti is a Melbourne pianist, vocalist and music director with over 12 years in the city's music theatre scene. His theatre work includes rehearsal pianist on Wicked, deputy keyboard on The Bodyguard and assistant music director on Into the Woods at the VCA. For about 12 years he ran Broadway Unplugged, a not-for-profit music theatre concert series. Today he performs solo piano and vocals for private events, functions and venues, blending jazz standards, music theatre and contemporary songs in his own arrangements. He also coaches voice and piano, and creates custom audition tracks for performers through Piano Backings by Daniele.",
+      "Daniele Buatti is a Melbourne pianist, vocalist and music director with over 12 years in the city's music theatre scene. He performs solo piano and vocals for corporate events, galas, weddings and private functions, including the NGV Gala piano bar and the Monash Children's Hospital Shine Gala, moving easily between jazz standards, music theatre and contemporary songs reimagined at the piano.",
+    long: "Daniele Buatti is a Melbourne pianist, vocalist and music director with over 12 years in the city's music theatre scene. His theatre work includes rehearsal pianist on Wicked, deputy keyboard on The Bodyguard and assistant music director on Into the Woods at the VCA. For about 12 years he ran Broadway Unplugged, a not-for-profit music theatre concert series. Today he performs solo piano and vocals for corporate events, galas, weddings and private functions, including the NGV Gala piano bar and the Monash Children's Hospital Shine Gala, blending jazz standards, music theatre and contemporary songs in his own arrangements. He also coaches voice and piano, and creates custom audition tracks for performers through Piano Backings by Daniele.",
   } satisfies Record<BioKey, string>,
   offers: [
     {
       title: "Solo piano and vocals",
-      description: "Jazz, cocktail and piano-bar sets for events and venues.",
+      description: "Jazz, cocktail and piano-bar sets for corporate events, weddings and venues.",
       icon: "piano",
     },
     {
@@ -164,7 +180,10 @@ const mediaData = {
       { name: "Into the Woods, VCA", role: "Assistant Music Director" },
       { name: "School productions", role: "Musical director (multiple)" },
     ] as Credit[],
-    events: [{ name: "NGV Gala", role: "Piano bar" }] as Credit[],
+    events: [
+      { name: "NGV Gala 2025", role: "Piano bar, piano and vocals" },
+      { name: "Monash Children's Hospital Shine Gala 2026", role: "Pianist" },
+    ] as Credit[],
     ownWork: [
       { name: "Broadway Unplugged", role: "Co-creator and co-host (with Bradley Dylan)" },
       { name: "Piano by Heart", role: "Creator and pianist · improvised piano sound journey, HUMM St Kilda, from Nov 2026" },
@@ -194,9 +213,10 @@ const mediaData = {
     },
   ] as Testimonial[],
   tech: [
-    "Solo setup: can bring own keyboard, PA and vocal mic, or use a house piano",
+    "Instrument: own full-size digital piano, or a house piano where there is one",
+    "Sound: own vocal mic and small amp for intimate rooms. A larger PA can be arranged to suit the venue",
     "Typical set lengths: 2 × 45 min or a 2-hour evening; flexible",
-    "Dress: to suit the event (black tie available)",
+    "Dress: to suit the event (dark suit and tie, or black tie)",
   ],
 };
 
@@ -597,6 +617,27 @@ const MediaPage = () => {
               <VideoCard video={v} featured={i === 0} />
             </div>
           ))}
+        </div>
+
+        <div data-print="hide" className="mt-12 md:mt-16">
+          <h3 className="text-xs font-medium uppercase tracking-[0.3em] text-[#8A6900]">At events</h3>
+          <div className="mt-5 grid max-w-2xl grid-cols-2 gap-4 sm:gap-6">
+            {mediaData.eventClips.map((clip) => (
+              <figure key={clip.src} className="m-0">
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={clip.poster}
+                  aria-label={clip.title}
+                  className="aspect-[9/16] w-full rounded-2xl border border-[#1F1C19]/10 bg-[#0B0B0B] object-cover"
+                >
+                  <source src={clip.src} type="video/mp4" />
+                </video>
+                <figcaption className="mt-3 text-sm font-medium text-[#1F1C19]">{clip.title}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
