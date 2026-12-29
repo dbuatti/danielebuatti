@@ -621,7 +621,21 @@ const MediaPage = () => {
 
         <div data-print="hide" className="mt-12 md:mt-16">
           <h3 className="text-xs font-medium uppercase tracking-[0.3em] text-[#8A6900]">At events</h3>
-          <div className="mt-5 grid max-w-2xl grid-cols-2 gap-4 sm:gap-6">
+          {/* Same silent footage as the live piano page hero. */}
+          <video
+            controls
+            loop
+            muted
+            playsInline
+            preload="none"
+            poster="/gatsby-gala-hero-poster.jpg"
+            aria-label="Daniele Buatti in black tie at a grand piano during a gala dinner (no sound)"
+            className="mt-5 aspect-video w-full max-w-4xl rounded-2xl border border-[#1F1C19]/10 bg-[#0B0B0B] object-cover"
+          >
+            <source src="/gatsby-gala-hero.mp4" type="video/mp4" />
+          </video>
+          <p className="mt-3 text-sm font-medium text-[#1F1C19]">Gatsby gala dinner, black tie (no sound)</p>
+          <div className="mt-8 grid max-w-2xl grid-cols-2 gap-4 sm:gap-6">
             {mediaData.eventClips.map((clip) => (
               <figure key={clip.src} className="m-0">
                 <video
