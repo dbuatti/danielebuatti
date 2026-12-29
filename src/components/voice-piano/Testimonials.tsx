@@ -24,16 +24,16 @@ const Testimonials: React.FC<TestimonialsProps> = ({ items = voicePianoTestimoni
   if (visible.length === 0) return null;
 
   return (
-    <section className="container mx-auto px-4 py-16 max-w-5xl">
-      <h2 className="font-display text-3xl font-bold text-center mb-10">What people say</h2>
+    <section className="container py-20 lg:py-28">
+      <h2 className="mb-12 text-4xl font-light leading-[1.08] text-brand-dark md:text-5xl">What people say</h2>
       <div className="grid gap-5 md:grid-cols-3">
         {visible.map((t) => (
           <figure key={`${t.name}-${t.quote}`} className="rounded-2xl border border-border bg-card p-6 shadow-soft">
-            <blockquote className="text-base italic leading-relaxed text-brand-dark dark:text-brand-light">
+            <blockquote className="font-serif text-xl font-light leading-snug text-brand-dark">
               “{t.quote}”
             </blockquote>
             <figcaption className="mt-5 text-sm text-muted-foreground">
-              <span className="font-medium text-brand-dark dark:text-brand-light">{t.name}</span>
+              <span className="font-medium text-brand-dark">{t.name}</span>
               <span className="block">{t.context}</span>
             </figcaption>
           </figure>
