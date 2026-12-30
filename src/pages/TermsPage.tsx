@@ -15,13 +15,22 @@ const TermsPage: React.FC = () => {
           Terms of <em className="italic text-brand-primary">Service</em>
         </>
       }
-      lede="The terms that apply to this site and to the automated replies sent from the Instagram work enquiry service."
-      updated="Last updated: 20 October 2026"
+      lede="The terms that apply to this site, its services and any automated replies sent from the Instagram work enquiry service."
+      updated="Last updated: 30 December 2026"
     >
       <p>
-        These terms apply to your use of danielebuatti.com and to the automated replies sent through the Instagram
-        account @daniele.buatti. By using the site or contacting us, you agree to them.
+        These terms apply to your use of danielebuatti.com, its lessons, bookings, gift vouchers, sheet music store
+        and events, and to the automated replies sent through the Instagram account @daniele.buatti. By using the site
+        or contacting us, you agree to them.
       </p>
+
+      <LegalSection title="Lessons, vouchers, store and events">
+        <p>
+          Specific terms shown at checkout, in a booking confirmation, on a voucher or on an event page apply alongside
+          these terms. Prices are shown on the site and may change. Vouchers are valid for the period stated when
+          purchased and can be used one session at a time unless stated otherwise.
+        </p>
+      </LegalSection>
 
       <LegalSection title="Provided as-is">
         <p>

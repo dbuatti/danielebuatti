@@ -90,13 +90,13 @@ export const pageMeta = {
   "/privacy": {
     title: "Privacy Policy | Daniele Buatti",
     description:
-      "How the Instagram Work Enquiry Auto-Reply application operated by Daniele Buatti handles information received through the Instagram Messaging API.",
+      "How Daniele Buatti handles your information across lessons, bookings, gift vouchers, store purchases and enquiries.",
     image: "/og/contact.jpg",
   },
   "/terms": {
     title: "Terms of Service | Daniele Buatti",
     description:
-      "Terms of use for danielebuatti.com and its automated Instagram work enquiry replies, including how availability and engagements are confirmed.",
+      "Terms for lessons, bookings, gift vouchers, store purchases and using danielebuatti.com.",
     image: "/og/contact.jpg",
   },
   "/athome": {

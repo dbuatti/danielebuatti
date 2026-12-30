@@ -28,13 +28,14 @@ const PrivacyPage: React.FC = () => {
           Privacy <em className="italic text-brand-primary">Policy</em>
         </>
       }
-      lede="Instagram Work Enquiry Auto-Reply: how we handle information received through the Instagram Messaging API."
-      updated="Last updated: 20 October 2026"
+      lede="How we handle your information across this site, lessons, bookings, gift vouchers, store purchases, enquiries and the Instagram Work Enquiry Auto-Reply application."
+      updated="Last updated: 30 December 2026"
     >
       <p>
-        This privacy policy explains how the Instagram Work Enquiry Auto-Reply application (&ldquo;the App&rdquo;),
-        operated by Daniele Buatti (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), handles information received
-        through the Instagram Messaging API.
+        This privacy policy explains how Daniele Buatti (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;)
+        handles information received through this site and its services, including lessons, bookings, gift vouchers,
+        sheet music purchases and enquiries. It also covers the Instagram Work Enquiry Auto-Reply application
+        (&ldquo;the App&rdquo;).
       </p>
 
       <LegalSection title="What the App does">
@@ -52,6 +53,19 @@ const PrivacyPage: React.FC = () => {
           account, the App reviews the message to determine whether it is a work-related enquiry (for example, a
           booking, performance, teaching or availability enquiry). If the message is identified as a work enquiry, the
           App sends an automatic reply directing the sender to make contact by email.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Lessons, bookings, vouchers and store">
+        <p>
+          When you book a lesson, buy a gift voucher, purchase sheet music, register for an event, send an enquiry or
+          subscribe to the newsletter, we collect the details you provide, such as your name, email address and message,
+          so we can respond and provide the service.
+        </p>
+        <p>
+          Lesson scheduling may be handled by Cal.com, event bookings by Humanitix, and payments for vouchers and store
+          purchases by Stripe. We do not store your card details. Newsletter subscriptions are used only to send updates,
+          and you can unsubscribe at any time.
         </p>
       </LegalSection>
 
@@ -79,8 +93,10 @@ const PrivacyPage: React.FC = () => {
 
       <LegalSection title="Sharing">
         <p>
-          We do not sell, rent or share your information with third parties. Information is sent to and received from
-          Meta Platforms using their official APIs, and is subject to Meta&rsquo;s own terms and privacy policies.
+          We do not sell or rent your information. We share it only with service providers that help us run the site and
+          its services, such as our booking, payment, email and event providers, or where required by law. Information
+          sent to and received from Meta Platforms uses their official APIs and is subject to Meta&rsquo;s own terms and
+          privacy policies.
         </p>
       </LegalSection>
 
