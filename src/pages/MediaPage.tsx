@@ -12,7 +12,6 @@ import {
   Mail,
   Phone,
   Piano,
-  Play,
   Printer,
   Users,
   type LucideIcon,
@@ -23,6 +22,7 @@ import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import MediaBookingForm from "@/components/MediaBookingForm";
+import { ClipCard, PlayBadge, type EventClip } from "@/components/media/ClipCard";
 
 /* ---------------------------------------------------------------------------
  * /media: Media & Press Kit (one-link EPK)
@@ -40,14 +40,6 @@ type BioKey = "short" | "medium" | "long";
 interface Video {
   id: string;
   title: string;
-}
-
-interface EventClip {
-  src: string;
-  poster: string;
-  title: string;
-  /** Tailwind object-position, when the default centre crop cuts something off. */
-  focus?: string;
 }
 
 interface Photo {
@@ -441,58 +433,6 @@ const BioTabs = () => {
 /* ========================================================================== */
 /*  Video card: click-to-load YouTube (privacy-enhanced)                     */
 /* ========================================================================== */
-
-/** Gold play button shared by the YouTube cards and the event clips. */
-const PlayBadge = () => (
-  <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[#D4A208] text-[#0B0B0B] shadow-lifted transition-transform duration-300 ease-out-expo group-hover:scale-105 group-active:scale-95">
-    <Play className="ml-1 h-7 w-7" fill="currentColor" strokeWidth={0} aria-hidden="true" />
-  </span>
-);
-
-/** Self-hosted portrait clip: poster with play button, then the native player. */
-const ClipCard = ({ clip, className }: { clip: EventClip; className?: string }) => {
-  const [playing, setPlaying] = useState(false);
-
-  return (
-    <figure className={cn("m-0", className)}>
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#1F1C19]/10 bg-[#0B0B0B]">
-        {playing ? (
-          <video
-            controls
-            autoPlay
-            playsInline
-            poster={clip.poster}
-            aria-label={clip.title}
-            className={cn("absolute inset-0 h-full w-full object-cover", clip.focus)}
-          >
-            <source src={clip.src} type="video/mp4" />
-          </video>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            className="group absolute inset-0 flex h-full w-full items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D4A208]"
-            aria-label={`Play video: ${clip.title}`}
-          >
-            <img
-              src={clip.poster}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-              className={cn(
-                "absolute inset-0 h-full w-full object-cover brightness-[0.85] transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]",
-                clip.focus,
-              )}
-            />
-            <PlayBadge />
-          </button>
-        )}
-      </div>
-      <figcaption className="mt-3 text-sm font-medium text-[#1F1C19]">{clip.title}</figcaption>
-    </figure>
-  );
-};
 
 const VideoCard = ({ video }: { video: Video }) => {
   const [loaded, setLoaded] = useState(false);

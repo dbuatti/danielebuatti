@@ -33,6 +33,8 @@ import DynamicImage from "@/components/DynamicImage";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useRouteMeta } from "@/hooks/use-page-meta";
+import { Link } from "react-router-dom";
+import { ClipCard, type EventClip } from "@/components/media/ClipCard";
 
 const formSchema = z.object({
   firstName: z.string().min(1, { message: "First name is required." }),
@@ -48,7 +50,22 @@ type GalleryItem = {
   type: "image" | "video";
   src: string;
   poster?: string;
+  alt: string;
+  /** Shown whole on a blurred backdrop, instead of cropped to the wide frame. */
+  portrait?: boolean;
 };
+
+const clips: EventClip[] = [
+  { src: "/media/clip-wedding-vocals.mp4", poster: "/media/clip-wedding-vocals-poster.jpg", title: "Piano and vocals, wedding reception", focus: "object-top" },
+  { src: "/media/clip-gala-dinner.mp4", poster: "/media/clip-gala-dinner-poster.jpg", title: "Gatsby gala dinner, solo grand piano" },
+  { src: "/media/clip-event-launch.mp4", poster: "/media/clip-event-launch-poster.jpg", title: "Event launch, black-tie jazz piano" },
+];
+
+const recentEvents = [
+  { name: "NGV Gala 2025", role: "Piano bar, piano and vocals" },
+  { name: "Monash Children's Hospital Shine Gala 2026", role: "Musical director, pianist and vocalist" },
+  { name: "The Royce Hotel", role: "Jazz evening, piano and vocals" },
+];
 
 const LivePianoServicesPage: React.FC = () => {
   useRouteMeta("/live-piano-services");
@@ -58,15 +75,15 @@ const LivePianoServicesPage: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const galleryItems: GalleryItem[] = [
-    { type: "image", src: "/blackgoldquoteimage1.jpg" },
-    { type: "image", src: "/blackgoldquoteimage2.jpg" },
-    { type: "image", src: "/3Degrees_Xmas_109.JPG" },
-    { type: "image", src: "/blacktie.avif" },
-    { type: "image", src: "/blacktie1.avif" },
-    { type: "image", src: "/blacktie3.avif" },
-    { type: "image", src: "/blacktie4.avif" },
-    { type: "video", src: "/IMG_5103.mp4", poster: "/IMG_5103-poster.jpg" },
-    { type: "video", src: "/IMG_4436.mp4", poster: "/IMG_4436-poster.jpg" },
+    { type: "image", src: "/media/grand-piano-suit.jpg", alt: "Daniele in a dark suit and tie, smiling at a grand piano" },
+    { type: "image", src: "/blacktie.avif", alt: "Daniele playing a grand piano at a gala dinner" },
+    { type: "image", src: "/media/black-tie-event-launch.jpg", alt: "Daniele in black tie at a grand piano, city skyline behind", portrait: true },
+    { type: "image", src: "/media/piano-bar-suit.jpg", alt: "Daniele in a suit and tie playing piano in a warmly lit bar" },
+    { type: "image", src: "/blacktie4.avif", alt: "Daniele playing a white grand piano in a bright event space" },
+    { type: "video", src: "/IMG_5103.mp4", poster: "/IMG_5103-poster.jpg", alt: "Daniele playing with a violinist and cellist" },
+    { type: "image", src: "/blackgoldquoteimage1.jpg", alt: "Daniele singing at the piano under red stage light" },
+    { type: "image", src: "/blackgoldquoteimage2.jpg", alt: "Daniele singing at a grand piano on stage" },
+    { type: "image", src: "/3Degrees_Xmas_109.JPG", alt: "Daniele playing piano for a guest singer at a party", portrait: true },
   ];
 
   // Aspect ratios match the source photos so the row lines up at equal heights.
@@ -93,7 +110,7 @@ const LivePianoServicesPage: React.FC = () => {
 
   const handleContactSubmit = async (values: z.infer<typeof formSchema>) => {
     setLoading(true);
-    const loadingToastId = toast.loading("Sending your inquiry...");
+    const loadingToastId = toast.loading("Sending your enquiry...");
     
     const messageBody = `
       Event Description: ${values.eventDescription}
@@ -156,11 +173,16 @@ const LivePianoServicesPage: React.FC = () => {
             Pianist & Vocalist
           </p>
           <p className="text-lg md:text-xl mt-4 text-gray-300 max-w-2xl mx-auto font-light leading-relaxed">
-            Sophisticated musical curation for elegant weddings, <br className="hidden md:block" /> high-tier galas, and intimate private soirées.
+            Live piano and vocals for corporate events, galas, <br className="hidden md:block" /> weddings and private parties.
           </p>
-          <Button asChild className="mt-10 h-12 rounded-full bg-yellow-500 px-8 font-semibold text-black shadow-lg shadow-yellow-500/20 hover:bg-yellow-400">
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <Button asChild className="h-12 rounded-full bg-yellow-500 px-8 font-semibold text-black shadow-lg shadow-yellow-500/20 hover:bg-yellow-400">
             <a href="#enquire">Enquire now</a>
           </Button>
+          <Button asChild variant="outline" className="h-12 rounded-full border-white/40 bg-black/30 px-8 font-semibold text-white hover:bg-white/10 hover:text-white">
+            <a href="#listen">Hear it live</a>
+          </Button>
+          </div>
         </motion.div>
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-[pulse_3s_ease-in-out_infinite]">
           <div className="w-8 h-12 border-2 border-white/50 rounded-full flex justify-center">
@@ -169,19 +191,58 @@ const LivePianoServicesPage: React.FC = () => {
         </div>
       </header>
 
+      {/* Clips with sound */}
+      <section id="listen" className="scroll-mt-20 px-4 pb-16 pt-20 md:pt-28 max-w-6xl mx-auto">
+        <div className="mb-12 text-center">
+          <h2 className="text-4xl md:text-6xl font-libre-baskerville text-white mb-6">Hear It Live</h2>
+          <div className="w-20 h-[2px] bg-yellow-500/40 mx-auto mb-8" />
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto font-light">
+            Filmed at real events. Turn your sound on.
+          </p>
+        </div>
+        {/* On phones the singing clip is full width, with the other two side by side. */}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-6">
+          {clips.map((clip, i) => (
+            <ClipCard
+              key={clip.src}
+              clip={clip}
+              className={cn(i === 0 && "col-span-2 sm:col-span-1")}
+              captionClassName="text-gray-300"
+            />
+          ))}
+        </div>
+        <p className="mt-10 text-center">
+          <Link to="/media" className="inline-flex min-h-11 items-center text-yellow-500 underline-offset-4 hover:underline">
+            More videos, photos and credits
+          </Link>
+        </p>
+
+        <div className="mt-12 border-t border-white/10 pt-10">
+          <h3 className="text-center font-sans text-xs font-medium uppercase tracking-[0.3em] text-yellow-500">Recent events</h3>
+          <ul className="mt-6 grid gap-6 text-center sm:grid-cols-3">
+            {recentEvents.map((event) => (
+              <li key={event.name}>
+                <p className="font-medium text-white">{event.name}</p>
+                <p className="mt-1 text-sm text-gray-400">{event.role}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Gallery Section */}
-      <section className="py-32 px-4 max-w-7xl mx-auto">
+      <section className="py-16 md:py-24 px-4 max-w-7xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true }} 
           transition={{ duration: 0.8 }} 
-          className="mb-20 text-center"
+          className="mb-12 text-center"
         >
           <h2 className="text-4xl md:text-6xl font-libre-baskerville text-white mb-6">Moments of Elegance</h2>
           <div className="w-20 h-[2px] bg-yellow-500/40 mx-auto mb-8" />
           <p className="text-xl text-gray-400 max-w-2xl mx-auto font-light">
-            A visual journey through prestigious performances across Australia's most iconic venues.
+            From black-tie galas and hotel bars to weddings and private parties.
           </p>
         </motion.div>
 
@@ -205,7 +266,12 @@ const LivePianoServicesPage: React.FC = () => {
                   </video>
                 </div>
               ) : (
-                <img src={currentItem.src} alt="Featured performance" className="w-full h-full object-cover" />
+                <>
+                  {currentItem.portrait && (
+                    <img src={currentItem.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl" />
+                  )}
+                  <img src={currentItem.src} alt={currentItem.alt} className={cn("relative h-full w-full", currentItem.portrait ? "object-contain" : "object-cover")} />
+                </>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
             </motion.div>
@@ -223,7 +289,7 @@ const LivePianoServicesPage: React.FC = () => {
               <CarouselItem key={index} className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4">
                 <motion.button
                   type="button"
-                  aria-label={`Show gallery item ${index + 1}`}
+                  aria-label={`Show: ${item.alt}`}
                   aria-current={selectedIndex === index}
                   whileHover={{ y: -5 }}
                   whileTap={{ scale: 0.98 }}
@@ -237,7 +303,7 @@ const LivePianoServicesPage: React.FC = () => {
                 >
                   {item.type === "video" ? (
                     <div className="relative w-full h-full">
-                      <img src={item.poster || "/fallback-poster.jpg"} alt="Preview" className="w-full h-full object-cover" />
+                      <img src={item.poster || "/fallback-poster.jpg"} alt="" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 flex items-center justify-center bg-black/20">
                         <div className="bg-white/10 backdrop-blur-md rounded-full p-3 border border-white/20">
                           <Play className="w-6 h-6 text-white fill-white" />
@@ -245,7 +311,7 @@ const LivePianoServicesPage: React.FC = () => {
                       </div>
                     </div>
                   ) : (
-                    <img src={item.src} alt={`Gallery ${index + 1}`} className="w-full h-full object-cover" />
+                    <img src={item.src} alt="" loading="lazy" className="w-full h-full object-cover" />
                   )}
                 </motion.button>
               </CarouselItem>
@@ -257,13 +323,13 @@ const LivePianoServicesPage: React.FC = () => {
       </section>
 
       {/* About Section */}
-      <section className="py-32 px-4 bg-zinc-950">
+      <section className="py-20 md:py-28 px-4 bg-zinc-950">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="max-w-5xl mx-auto text-center space-y-20"
+          className="max-w-5xl mx-auto text-center space-y-14"
         >
           <div className="space-y-8">
             <h2 className="text-4xl md:text-6xl font-bold font-libre-baskerville text-white leading-tight tracking-tight uppercase">
@@ -272,24 +338,6 @@ const LivePianoServicesPage: React.FC = () => {
             <p className="text-xl md:text-2xl leading-relaxed text-gray-300 font-light max-w-3xl mx-auto">
               Elevate your event with the refined artistry of Daniele Buatti, a masterful pianist and captivating vocalist whose presence transforms any space.
             </p>
-          </div>
-
-          {/* Performance Video - REDUCED SIZE */}
-          <div className="w-fit max-w-full mx-auto rounded-[2rem] overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.8)] border border-white/5 bg-black group relative">
-            <video 
-              autoPlay 
-              loop 
-              muted 
-              playsInline 
-              preload="metadata"
-              poster="/live-piano-performance-poster.jpg"
-              width={900}
-              height={1600}
-              className="block h-[75vh] max-h-[760px] w-auto max-w-full transition-transform duration-700 group-hover:scale-[1.02]"
-            >
-              <source src="/live-piano-performance.mp4" type="video/mp4" />
-            </video>
-            <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-[2rem] pointer-events-none" />
           </div>
 
           <div className="grid md:grid-cols-2 gap-12 text-left pt-12 border-t border-white/5">
@@ -374,7 +422,7 @@ const LivePianoServicesPage: React.FC = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section id="enquire" className="py-32 px-4 max-w-5xl mx-auto">
+      <section id="enquire" className="scroll-mt-20 py-20 md:py-28 px-4 max-w-5xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 40 }} 
           whileInView={{ opacity: 1, y: 0 }} 
@@ -445,7 +493,7 @@ const LivePianoServicesPage: React.FC = () => {
                     <FormItem>
                       <FormLabel className="text-white/70 text-xs uppercase tracking-widest">Phone</FormLabel>
                       <FormControl>
-                        <Input {...field} placeholder="0424 174 067" className="bg-black/40 border-white/10 text-white placeholder:text-white/20 focus:border-yellow-500/50 h-12 rounded-xl" />
+                        <Input {...field} type="tel" placeholder="Your phone number" className="bg-black/40 border-white/10 text-white placeholder:text-white/20 focus:border-yellow-500/50 h-12 rounded-xl" />
                       </FormControl>
                     </FormItem>
                   )} />
@@ -495,7 +543,7 @@ const LivePianoServicesPage: React.FC = () => {
                   disabled={loading}
                   className="w-full bg-yellow-500 text-black hover:bg-yellow-400 font-bold text-lg py-7 rounded-xl shadow-xl shadow-yellow-500/10 transition-all duration-300 mt-4"
                 >
-                  {loading ? "Sending..." : "Send Inquiry"}
+                  {loading ? "Sending..." : "Send enquiry"}
                 </Button>
               </form>
             </Form>
