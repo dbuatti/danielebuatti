@@ -46,6 +46,8 @@ interface EventClip {
   src: string;
   poster: string;
   title: string;
+  /** Tailwind object-position, when the default centre crop cuts something off. */
+  focus?: string;
 }
 
 interface Photo {
@@ -97,7 +99,7 @@ const mediaData = {
   pressKitUrl: "https://drive.google.com/drive/folders/19kmkNG3kKZw0HABgkW2tIOuwZIz7lAui",
   instagram: "https://www.instagram.com/daniele.buatti",
   // privacy-enhanced, click-to-load YouTube embeds (see VideoCard below).
-  // The first video is featured and should be the strongest live performance.
+  // The first video should be the strongest live performance.
   videos: [
     { id: "DcVOldCIbgE", title: "Misty (Erroll Garner)" },
     { id: "vW_-D9AhZag", title: "Dangerous Woman (Ariana Grande, jazz arrangement)" },
@@ -105,6 +107,7 @@ const mediaData = {
   ] as Video[],
   // Short self-hosted clips from real events. They play with sound, on click.
   eventClips: [
+    { src: "/media/clip-wedding-vocals.mp4", poster: "/media/clip-wedding-vocals-poster.jpg", title: "Piano and vocals, wedding reception", focus: "object-top" },
     { src: "/media/clip-gala-dinner.mp4", poster: "/media/clip-gala-dinner-poster.jpg", title: "Gatsby gala dinner, solo grand piano" },
     { src: "/media/clip-event-launch.mp4", poster: "/media/clip-event-launch-poster.jpg", title: "Event launch, black-tie jazz piano" },
   ] as EventClip[],
@@ -183,7 +186,7 @@ const mediaData = {
     ] as Credit[],
     events: [
       { name: "NGV Gala 2025", role: "Piano bar, piano and vocals" },
-      { name: "Monash Children's Hospital Shine Gala 2026", role: "Pianist" },
+      { name: "Monash Children's Hospital Shine Gala 2026", role: "Musical director, pianist and vocalist · produced the backing tracks and synced audio with the video team" },
     ] as Credit[],
     ownWork: [
       { name: "Broadway Unplugged", role: "Co-creator and co-host (with Bradley Dylan)" },
@@ -439,7 +442,59 @@ const BioTabs = () => {
 /*  Video card: click-to-load YouTube (privacy-enhanced)                     */
 /* ========================================================================== */
 
-const VideoCard = ({ video, featured = false }: { video: Video; featured?: boolean }) => {
+/** Gold play button shared by the YouTube cards and the event clips. */
+const PlayBadge = () => (
+  <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[#D4A208] text-[#0B0B0B] shadow-lifted transition-transform duration-300 ease-out-expo group-hover:scale-105 group-active:scale-95">
+    <Play className="ml-1 h-7 w-7" fill="currentColor" strokeWidth={0} aria-hidden="true" />
+  </span>
+);
+
+/** Self-hosted portrait clip: poster with play button, then the native player. */
+const ClipCard = ({ clip, className }: { clip: EventClip; className?: string }) => {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <figure className={cn("m-0", className)}>
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#1F1C19]/10 bg-[#0B0B0B]">
+        {playing ? (
+          <video
+            controls
+            autoPlay
+            playsInline
+            poster={clip.poster}
+            aria-label={clip.title}
+            className={cn("absolute inset-0 h-full w-full object-cover", clip.focus)}
+          >
+            <source src={clip.src} type="video/mp4" />
+          </video>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            className="group absolute inset-0 flex h-full w-full items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D4A208]"
+            aria-label={`Play video: ${clip.title}`}
+          >
+            <img
+              src={clip.poster}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className={cn(
+                "absolute inset-0 h-full w-full object-cover brightness-[0.85] transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]",
+                clip.focus,
+              )}
+            />
+            <PlayBadge />
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-3 text-sm font-medium text-[#1F1C19]">{clip.title}</figcaption>
+    </figure>
+  );
+};
+
+const VideoCard = ({ video }: { video: Video }) => {
   const [loaded, setLoaded] = useState(false);
   const embedUrl = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`;
   const watchUrl = `https://www.youtube.com/watch?v=${video.id}`;
@@ -475,19 +530,12 @@ const VideoCard = ({ video, featured = false }: { video: Video; featured?: boole
               height={360}
               className="absolute inset-0 h-full w-full object-cover brightness-[0.72] transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
             />
-            <span
-              className={cn(
-                "relative z-10 flex items-center justify-center rounded-full bg-[#D4A208] text-[#0B0B0B] shadow-lifted transition-transform duration-300 ease-out-expo group-hover:scale-105 group-active:scale-95",
-                featured ? "h-20 w-20" : "h-16 w-16",
-              )}
-            >
-              <Play className={cn("ml-1", featured ? "h-8 w-8" : "h-7 w-7")} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-            </span>
+            <PlayBadge />
           </button>
         )}
       </div>
       {/* Title stays visible on screen and in print; the URL only prints. */}
-      <figcaption className={cn("mt-1 font-medium text-[#1F1C19]", featured ? "text-base" : "text-sm")}>
+      <figcaption className="mt-1 text-sm font-medium text-[#1F1C19]">
         <a
           href={watchUrl}
           target="_blank"
@@ -610,47 +658,19 @@ const MediaPage = () => {
           description="Solo piano and vocals, from jazz standards to contemporary songs reimagined at the piano."
           className="mb-6 md:mb-10"
         />
-        {/* First video is featured: full width on tablets, two-thirds width
-            beside the others (stacked) on desktop. */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {mediaData.videos.map((v, i) => (
-            <div key={v.id} className={cn(i === 0 && "sm:col-span-2 lg:row-span-2")}>
-              <VideoCard video={v} featured={i === 0} />
-            </div>
+        {/* Both rows share one three-column grid, so every card lines up. */}
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-3">
+          {mediaData.videos.map((v) => (
+            <VideoCard key={v.id} video={v} />
           ))}
         </div>
 
-        <div data-print="hide" className="mt-12 md:mt-16">
+        <div data-print="hide" className="mt-10 md:mt-12">
           <h3 className="text-xs font-medium uppercase tracking-[0.3em] text-[#8A6900]">At events</h3>
-          {/* Same silent footage as the live piano page hero. */}
-          <video
-            controls
-            loop
-            muted
-            playsInline
-            preload="none"
-            poster="/gatsby-gala-hero-poster.jpg"
-            aria-label="Daniele Buatti in black tie at a grand piano during a gala dinner (no sound)"
-            className="mt-5 aspect-video w-full max-w-4xl rounded-2xl border border-[#1F1C19]/10 bg-[#0B0B0B] object-cover"
-          >
-            <source src="/gatsby-gala-hero.mp4" type="video/mp4" />
-          </video>
-          <p className="mt-3 text-sm font-medium text-[#1F1C19]">Gatsby gala dinner, black tie (no sound)</p>
-          <div className="mt-8 grid max-w-2xl grid-cols-2 gap-4 sm:gap-6">
-            {mediaData.eventClips.map((clip) => (
-              <figure key={clip.src} className="m-0">
-                <video
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={clip.poster}
-                  aria-label={clip.title}
-                  className="aspect-[9/16] w-full rounded-2xl border border-[#1F1C19]/10 bg-[#0B0B0B] object-cover"
-                >
-                  <source src={clip.src} type="video/mp4" />
-                </video>
-                <figcaption className="mt-3 text-sm font-medium text-[#1F1C19]">{clip.title}</figcaption>
-              </figure>
+          {/* On phones the first clip is full width, with the other two side by side. */}
+          <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-6">
+            {mediaData.eventClips.map((clip, i) => (
+              <ClipCard key={clip.src} clip={clip} className={cn(i === 0 && "col-span-2 sm:col-span-1")} />
             ))}
           </div>
         </div>
