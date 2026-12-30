@@ -120,6 +120,7 @@ const mediaData = {
     { src: "/media/white-grand.jpg", alt: "Daniele Buatti playing a white grand piano in a bright event space", downloadName: "daniele-buatti-white-grand.jpg" },
     { src: "/media/photo-2.jpg", alt: "Guests singing around the piano as Daniele plays at a private party", downloadName: "daniele-buatti-private-party.jpg" },
     { src: "/media/gala-dinner.jpg", alt: "Daniele Buatti playing a grand piano at a candlelit gala dinner in a heritage ballroom", downloadName: "daniele-buatti-gala-dinner.jpg" },
+    { src: "/media/wedding-vocals.jpg", alt: "Daniele Buatti smiling at a red keyboard and vocal microphone at a wedding reception", credit: "Matto Lucas", downloadName: "daniele-buatti-wedding.jpg" },
     { src: "/media/photo-1.jpg", alt: "Daniele Buatti playing grand piano on stage", credit: "Paul Micallef", downloadName: "daniele-buatti-on-stage.jpg" },
     { src: "/media/photo-3.jpg", alt: "Daniele Buatti smiling at the keyboard during a live show", credit: "Vudoo Photos", downloadName: "daniele-buatti-live-show.jpg" },
   ] as Photo[],
