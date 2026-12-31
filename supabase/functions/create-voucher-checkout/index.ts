@@ -83,7 +83,7 @@ serve(async (req: Request) => {
     }
 
     // ---- create the Stripe session ----
-    const stripeSecret = env('STRIPE_SECRET_KEY');
+    const stripeSecret = env('STRIPE_SECRET_KEY_VOICE');
     if (!stripeSecret) return fail('Stripe is not configured.', 500);
 
     const stripe = new Stripe(stripeSecret, {

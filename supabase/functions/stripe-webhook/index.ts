@@ -15,15 +15,18 @@ serve(async (req: Request) => {
   }
 
   try {
-    const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', {
+    const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY_VOICE') ?? Deno.env.get('STRIPE_SECRET_KEY') ?? '', {
       apiVersion: '2024-06-20',
       httpClient: Stripe.createFetchHttpClient(),
     });
 
     const signature = req.headers.get('stripe-signature');
-    const webhookSecret = Deno.env.get('STRIPE_WEBHOOK_SECRET');
+    const webhookSecrets = [
+      Deno.env.get('STRIPE_WEBHOOK_SECRET'),
+      Deno.env.get('STRIPE_WEBHOOK_SECRET_VOICE'),
+    ].filter((secret): secret is string => Boolean(secret));
 
-    if (!signature || !webhookSecret) {
+    if (!signature || webhookSecrets.length === 0) {
       return new Response(JSON.stringify({ error: 'Missing Stripe-Signature header or webhook secret.' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -31,17 +34,24 @@ serve(async (req: Request) => {
     }
 
     const body = await req.text();
-    let event: Stripe.Event;
+    let event: Stripe.Event | null = null;
+    let lastError: any = null;
 
-    try {
-      // constructEvent is synchronous and uses SubtleCrypto, which cannot run
-      // synchronously in the Deno runtime — it throws
-      // "SubtleCryptoProvider cannot be used in a synchronous context".
-      // constructEventAsync is the supported path.
-      event = await stripe.webhooks.constructEventAsync(body, signature, webhookSecret);
-    } catch (err: any) {
-      console.error(`[stripe-webhook] Signature verification failed: ${err.message}`);
-      return new Response(JSON.stringify({ error: `Webhook Error: ${err.message}` }), {
+    for (const webhookSecret of webhookSecrets) {
+      try {
+        // constructEvent is synchronous and uses SubtleCrypto, which cannot run
+        // synchronously in the Deno runtime. constructEventAsync is the
+        // supported path.
+        event = await stripe.webhooks.constructEventAsync(body, signature, webhookSecret);
+        break;
+      } catch (err: any) {
+        lastError = err;
+      }
+    }
+
+    if (!event) {
+      console.error(`[stripe-webhook] Signature verification failed: ${lastError?.message ?? 'unknown error'}`);
+      return new Response(JSON.stringify({ error: `Webhook Error: ${lastError?.message ?? 'Verification failed'}` }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });

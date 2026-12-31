@@ -22,9 +22,9 @@ serve(async (req: Request) => {
       });
     }
 
-    const stripeSecretKey = Deno.env.get('STRIPE_SECRET_KEY');
+    const stripeSecretKey = Deno.env.get('STRIPE_SECRET_KEY_VOICE');
     if (!stripeSecretKey) {
-      throw new Error('STRIPE_SECRET_KEY is not set');
+      throw new Error('STRIPE_SECRET_KEY_VOICE is not set');
     }
 
     const stripe = new Stripe(stripeSecretKey, {
