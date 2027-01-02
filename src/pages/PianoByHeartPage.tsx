@@ -284,7 +284,7 @@ const PianoByHeartPage: React.FC = () => {
       <section className={band.magenta}>
         <div className="container grid gap-12 py-24 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20 lg:py-32">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-white/80">Listen first</p>
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-white">Listen first</p>
             <h2 className="mt-4 text-4xl md:text-5xl font-light leading-[1.08] text-white">Hear the music</h2>
             <p className="mt-5 text-lg leading-relaxed text-white/90">Get a feel for the music before you come.</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">

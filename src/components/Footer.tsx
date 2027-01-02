@@ -176,7 +176,10 @@ const Footer = () => {
           </div>
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => {
+              const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+            }}
             className="inline-flex min-h-11 items-center gap-2 px-2 hover:text-brand-light transition-colors"
           >
             Back to top <ArrowUp className="h-4 w-4" aria-hidden="true" />

@@ -249,6 +249,11 @@ function isPastDay(iso: string, now: Date): boolean {
   return parseISODay(iso) < startOfDay(now);
 }
 
+// "Jan", "Feb" and so on, so a list that runs across months reads clearly.
+function monthLabel(iso: string): string {
+  return new Date(parseISODay(iso)).toLocaleDateString("en-AU", { month: "short" });
+}
+
 const JoinCardView: React.FC<{ card: JoinCard }> = ({ card }) => (
   <li className="group relative overflow-hidden rounded-2xl border border-border bg-brand-dark">
     <a
@@ -304,13 +309,13 @@ const ListRow: React.FC<{ event: ListEvent }> = ({ event }) => {
       <div className="flex w-14 shrink-0 flex-col items-center pt-0.5">
         <span className="font-serif text-3xl leading-none text-brand-dark">{event.day}</span>
         <span className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-          {event.weekday}
+          {monthLabel(event.date)}
         </span>
       </div>
       <div className="min-w-0 flex-1">
         <h3 className="font-serif text-lg md:text-xl font-light leading-snug text-brand-dark">{event.title}</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          {event.time ? <span>{event.time} &middot; </span> : null}
+          <span>{event.weekday}{event.time ? ` ${event.time}` : ""} &middot; </span>
           <span>{event.detail}</span>
           {event.note ? <span> &middot; {event.note}</span> : null}
         </p>

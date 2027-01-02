@@ -29,7 +29,7 @@ const Login: React.FC = () => {
   const redirectUrl = currentOrigin + '/admin';
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-brand-light dark:bg-brand-dark text-brand-dark dark:text-brand-light p-4">
+    <div className="relative min-h-screen flex flex-col items-center justify-center bg-brand-light dark:bg-brand-dark text-brand-dark dark:text-brand-light p-4">
       <div className="absolute top-4 left-4">
         <Button asChild variant="ghost" className="text-brand-dark dark:text-brand-light hover:text-brand-primary transition-colors duration-200 px-0 py-0 h-auto">
           <Link to="/">
@@ -56,7 +56,7 @@ const Login: React.FC = () => {
         />
       </div>
       <div className="w-full max-w-md p-8 bg-brand-light dark:bg-brand-dark-alt rounded-lg shadow-xl border border-brand-secondary/50">
-        <h2 className="text-3xl font-bold text-center text-brand-primary mb-6">Admin Login</h2>
+        <h1 className="text-3xl font-bold text-center text-brand-primary mb-6">Admin Login</h1>
         <Auth
           supabaseClient={supabase}
           providers={['google']}
@@ -71,6 +71,7 @@ const Login: React.FC = () => {
                   inputBorder: 'hsl(var(--border))',
                   inputPlaceholder: 'hsl(var(--muted-foreground))',
                   inputText: 'hsl(var(--foreground))',
+                  inputLabelText: 'hsl(var(--muted-foreground))',
                   defaultButtonBackground: 'hsl(var(--brand-primary))',
                   defaultButtonBackgroundHover: 'hsl(var(--brand-primary)/90%)',
                   defaultButtonBorder: 'hsl(var(--brand-primary))',
@@ -88,6 +89,7 @@ const Login: React.FC = () => {
                   inputBorder: 'hsl(var(--brand-secondary))',
                   inputPlaceholder: 'hsl(var(--muted-foreground))',
                   inputText: 'hsl(var(--brand-light))',
+                  inputLabelText: 'hsl(var(--muted-foreground))',
                   defaultButtonBackground: 'hsl(var(--brand-primary))',
                   defaultButtonBackgroundHover: 'hsl(var(--brand-primary)/90%)',
                   defaultButtonBorder: 'hsl(var(--brand-primary))',

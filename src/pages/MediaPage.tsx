@@ -32,7 +32,7 @@ import { ClipCard, PlayBadge, type EventClip } from "@/components/media/ClipCard
  *   ivory      #F7F3EA   page background
  *   gold       #D4A208   accents, rules, primary buttons
  *   charcoal   #1F1C19   body text on ivory
- *   gold ink   #8A6900   small gold text on ivory (AA contrast)
+ *   gold ink   #7A5C00   small gold text on ivory (AA contrast)
  * ------------------------------------------------------------------------- */
 
 type BioKey = "short" | "medium" | "long";
@@ -232,7 +232,7 @@ const SectionHeading = ({
   className?: string;
 }) => (
   <div className={cn("mb-10 max-w-2xl", className)}>
-    <p className="text-xs font-medium uppercase tracking-[0.3em] text-[#8A6900]">{eyebrow}</p>
+    <p className="text-xs font-medium uppercase tracking-[0.3em] text-[#7A5C00]">{eyebrow}</p>
     <h2 className="mt-3 text-3xl font-light text-[#1F1C19] md:text-4xl">{title}</h2>
     {description && <p className="mt-4 leading-relaxed text-[#1F1C19]/70">{description}</p>}
   </div>
@@ -314,7 +314,7 @@ const OfferCard = ({ offer }: { offer: Offer }) => {
 
   const body = (
     <>
-      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#D4A208]/15 text-[#8A6900]">
+      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#D4A208]/15 text-[#7A5C00]">
         <Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
       </div>
       <h3 className="mb-2 text-lg font-medium text-[#1F1C19]">{offer.title}</h3>
@@ -333,7 +333,7 @@ const OfferCard = ({ offer }: { offer: Offer }) => {
         className={cn(base, "group transition-colors hover:border-[#D4A208]")}
       >
         {body}
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#8A6900]">
+        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#7A5C00]">
           {new URL(offer.link).hostname}
           <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </span>
@@ -418,7 +418,7 @@ const BioTabs = () => {
             <button
               type="button"
               onClick={() => handleCopy(key)}
-              className="bio-copy absolute right-3 top-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#D4A208]/15 px-4 text-xs font-medium text-[#8A6900] transition-colors hover:bg-[#D4A208]/25"
+              className="bio-copy absolute right-3 top-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#D4A208]/15 px-4 text-xs font-medium text-[#7A5C00] transition-colors hover:bg-[#D4A208]/25"
             >
               <Copy className="h-3.5 w-3.5" />
               Copy
@@ -480,7 +480,7 @@ const VideoCard = ({ video }: { video: Video }) => {
           href={watchUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center transition-colors hover:text-[#8A6900]"
+          className="inline-flex min-h-11 items-center transition-colors hover:text-[#7A5C00]"
         >
           {video.title}
         </a>
@@ -560,7 +560,7 @@ const MediaPage = () => {
       <section aria-label="Downloads" data-print="hide" className="border-b border-[#1F1C19]/10 bg-[#D4A208]/10">
         <div className="container flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.3em] text-[#8A6900]">Downloads</p>
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-[#7A5C00]">Downloads</p>
             <p className="mt-1 text-sm text-[#1F1C19]/70">
               The full press kit, plus a formal photo set for weddings, galas and corporate listings.
             </p>
@@ -606,7 +606,7 @@ const MediaPage = () => {
         </div>
 
         <div data-print="hide" className="mt-10 md:mt-12">
-          <h3 className="text-xs font-medium uppercase tracking-[0.3em] text-[#8A6900]">At events</h3>
+          <h3 className="text-xs font-medium uppercase tracking-[0.3em] text-[#7A5C00]">At events</h3>
           {/* On phones the first clip is full width, with the other two side by side. */}
           <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-x-6">
             {mediaData.eventClips.map((clip, i) => (
@@ -622,7 +622,7 @@ const MediaPage = () => {
         <ul className="booking-options grid gap-x-10 gap-y-1 rounded-2xl border border-[#1F1C19]/10 bg-white/60 p-6 sm:grid-cols-2 md:p-8">
           {mediaData.bookingOptions.map((option) => (
             <li key={option.title} className="flex items-start gap-3 border-b border-[#1F1C19]/10 py-3 last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0">
-              <Check className="mt-1 h-4 w-4 shrink-0 text-[#8A6900]" aria-hidden="true" />
+              <Check className="mt-1 h-4 w-4 shrink-0 text-[#7A5C00]" aria-hidden="true" />
               <p>
                 <span className="font-medium text-[#1F1C19]">{option.title}</span>
                 <span className="text-[#1F1C19]/65">: {option.description}</span>
@@ -653,13 +653,13 @@ const MediaPage = () => {
                 />
               </div>
               <figcaption className="flex items-center justify-between gap-2 border-t border-[#1F1C19]/10 px-3">
-                <span className="truncate text-xs text-[#1F1C19]/60">
+                <span className="truncate text-xs text-[#1F1C19]/70">
                   {photo.credit ? `Photo: ${photo.credit}` : "Daniele Buatti"}
                 </span>
                 <a
                   href={photo.src}
                   download={photo.downloadName}
-                  className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-medium text-[#8A6900] transition-colors hover:text-[#1F1C19]"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-medium text-[#7A5C00] transition-colors hover:text-[#1F1C19]"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   Download
@@ -673,7 +673,7 @@ const MediaPage = () => {
             href={mediaData.photosArchiveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 font-medium text-[#8A6900] underline-offset-4 transition-colors hover:text-[#1F1C19] hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 font-medium text-[#7A5C00] underline-offset-4 transition-colors hover:text-[#1F1C19] hover:underline"
           >
             {mediaData.photosArchiveLabel}
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -710,12 +710,12 @@ const MediaPage = () => {
             <div key={groups[0][0]} className="space-y-10">
               {groups.map(([label, items]) => (
                 <div key={label}>
-                  <h3 className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#8A6900]">{label}</h3>
+                  <h3 className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#7A5C00]">{label}</h3>
                   <ul className="space-y-4">
                     {items.map((credit) => (
                       <li key={credit.name} className="border-b border-[#1F1C19]/10 pb-3">
                         <p className="font-medium text-[#1F1C19]">{credit.name}</p>
-                        <p className="mt-0.5 text-sm text-[#1F1C19]/60">{credit.role}</p>
+                        <p className="mt-0.5 text-sm text-[#1F1C19]/70">{credit.role}</p>
                       </li>
                     ))}
                   </ul>
@@ -736,7 +736,7 @@ const MediaPage = () => {
                 <blockquote className="text-base italic leading-relaxed text-[#1F1C19]/85">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
-                <figcaption className="mt-4 text-sm text-[#8A6900]">{t.attribution}</figcaption>
+                <figcaption className="mt-4 text-sm text-[#7A5C00]">{t.attribution}</figcaption>
               </figure>
             ))}
           </div>
@@ -768,23 +768,23 @@ const MediaPage = () => {
             <div className="flex flex-col gap-1">
               <a
                 href={`mailto:${mediaData.contact.email}`}
-                className="inline-flex min-h-11 w-fit items-center gap-3 text-[#1F1C19] transition-colors hover:text-[#8A6900]"
+                className="inline-flex min-h-11 w-fit items-center gap-3 text-[#1F1C19] transition-colors hover:text-[#7A5C00]"
               >
-                <Mail className="h-5 w-5 text-[#8A6900]" aria-hidden="true" />
+                <Mail className="h-5 w-5 text-[#7A5C00]" aria-hidden="true" />
                 {mediaData.contact.email}
               </a>
               <a
                 href={`tel:${mediaData.contact.phone.replace(/\s/g, "")}`}
-                className="inline-flex min-h-11 w-fit items-center gap-3 text-[#1F1C19] transition-colors hover:text-[#8A6900]"
+                className="inline-flex min-h-11 w-fit items-center gap-3 text-[#1F1C19] transition-colors hover:text-[#7A5C00]"
               >
-                <Phone className="h-5 w-5 text-[#8A6900]" aria-hidden="true" />
+                <Phone className="h-5 w-5 text-[#7A5C00]" aria-hidden="true" />
                 {mediaData.contact.phone}
               </a>
               <a
                 href={mediaData.contact.servicesPage}
-                className="inline-flex min-h-11 w-fit items-center gap-3 text-[#1F1C19] transition-colors hover:text-[#8A6900]"
+                className="inline-flex min-h-11 w-fit items-center gap-3 text-[#1F1C19] transition-colors hover:text-[#7A5C00]"
               >
-                <ArrowRight className="h-5 w-5 text-[#8A6900]" aria-hidden="true" />
+                <ArrowRight className="h-5 w-5 text-[#7A5C00]" aria-hidden="true" />
                 {mediaData.contact.servicesLabel}
               </a>
             </div>
